@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import polars as pl
+from ctr_loader.ctr_coerce import as_float
 
 from .helpers_common import (
     _apply_industry,
@@ -190,16 +191,12 @@ def _fc_apply_namibia_rate_cut_and_rate_basic(df, spec, ctx):
     nam_cut_key = spec.get("namibia_rate_cut_global", "namibia_competitive_factor")
     country = str(getattr(ctx.scheme, "country_scale", "") or "").strip().lower()
     if country in ("namibia", "nam", "2") and ctx is not None:
-        nam_cut = ctx.globals.get(nam_cut_key)
+        nam_cut = as_float(ctx.globals.get(nam_cut_key))
         if nam_cut is not None:
-            try:
-                nam_cut = float(nam_cut)
-                df = df.with_columns(
-                    (pl.col("basic_technical_premium") * (1.0 + nam_cut))
-                    .alias("basic_technical_premium")
-                )
-            except (TypeError, ValueError):
-                pass
+            df = df.with_columns(
+                (pl.col("basic_technical_premium") * (1.0 + nam_cut))
+                .alias("basic_technical_premium")
+            )
 
     df = df.with_columns(
         pl.when(pl.col("total_cover") > 0)
@@ -221,10 +218,7 @@ def _fc_compute_ctc_premium(df, assump_tables, ctx):
             (pl.col("product") == "fc") & (pl.col("param_name") == "ctc_cost")
         )
         if row.height:
-            try:
-                ctc_scalar = float(row["param_value"][0])
-            except (TypeError, ValueError):
-                ctc_scalar = 0.0
+            ctc_scalar = as_float(row["param_value"][0], 0.0)
 
     include_map = getattr(ctx.scheme, "fc_include_ctc", {}) or {}
     ctc_yes_cats = [int(c) for c, v in include_map.items()
@@ -254,10 +248,7 @@ def _fc_compute_waiver_premium(df, assump_tables, ctx):
             (pl.col("product") == "fc") & (pl.col("param_name") == param_name)
         )
         if r.height:
-            try:
-                return float(r["param_value"][0])
-            except (TypeError, ValueError):
-                return 0.0
+            return as_float(r["param_value"][0], 0.0)
         return 0.0
 
     pup_death      = _pl_scalar("pup_cost_death")
@@ -287,10 +278,7 @@ def _fc_compute_prb_premium(df, ctx):
     prb_map = getattr(ctx.scheme, "profit_refund_loading_by_product", {}) or {}
     fc_prb_rate = 0.0
     if prb_map.get("fc") is not None:
-        try:
-            fc_prb_rate = float(prb_map["fc"])
-        except (TypeError, ValueError):
-            fc_prb_rate = 0.0
+        fc_prb_rate = as_float(prb_map["fc"], 0.0)
 
     if fc_prb_rate > 0:
         prb_base = (pl.col("basic_technical_premium").fill_null(0.0)
@@ -386,10 +374,7 @@ def _fc_second_spouse_loading(df: pl.DataFrame,
         )
         if pl_tbl.height:
             raw = pl_tbl["param_value"][0]
-            try:
-                loading_scalar = float(raw)
-            except (TypeError, ValueError):
-                loading_scalar = 0.0
+            loading_scalar = as_float(raw, 0.0)
 
     max_spouses_map = (
         getattr(ctx.scheme, "fc_max_no_of_spouses", {}) or {} if ctx else {}
@@ -426,10 +411,7 @@ def _fc_db_loading(df: pl.DataFrame, adj: dict,
         if isinstance(gate_raw, bool):
             gate_on = gate_raw
         else:
-            try:
-                gate_on = gate_raw is not None and float(gate_raw) == 1.0
-            except (TypeError, ValueError):
-                gate_on = False
+            gate_on = as_float(gate_raw) == 1.0
 
     if not gate_on or assump_tables is None or "fc_db_loading" not in assump_tables:
         return df.with_columns(pl.lit(1.0).alias("db_loading"))

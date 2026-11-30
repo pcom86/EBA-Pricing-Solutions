@@ -14,9 +14,8 @@ from pathlib import Path
 import openpyxl
 import polars as pl
 import pytest
-from ctr_loader.ctr_schemas import CTRBundle
-
 from ctr_loader import ctr_loader_v2 as cl
+from ctr_loader.ctr_schemas import CTRBundle
 
 pytestmark = pytest.mark.unit
 

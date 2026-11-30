@@ -14,6 +14,7 @@ from pathlib import Path
 from types import MappingProxyType, SimpleNamespace
 
 import pytest
+from gap_config import ConfigurationError, get_settings, load_settings, storage
 from gap_config.settings import resolve_location, validate_location
 from gap_config.storage import (
     Storage,
@@ -24,8 +25,6 @@ from gap_config.storage import (
     select_snapshot,
 )
 from tests.fake_s3 import FakeS3, S3Error
-
-from gap_config import ConfigurationError, get_settings, load_settings, storage
 
 
 @pytest.fixture(autouse=True)

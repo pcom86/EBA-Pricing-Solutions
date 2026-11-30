@@ -10,6 +10,14 @@ import xlrd
 logger = logging.getLogger(__name__)
 
 
+def as_float(v, default=None):
+    """Coerce v to float; return default when v cannot be converted."""
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return default
+
+
 def clean_text(v):
     if v is None or v == "":
         return None

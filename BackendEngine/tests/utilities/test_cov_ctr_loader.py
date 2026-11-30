@@ -11,9 +11,6 @@ from types import MappingProxyType, SimpleNamespace
 
 import polars as pl
 import pytest
-from ctr_loader.assumption_loader import AssumptionsBundle
-from ctr_loader.basis_loader import BasisBundle
-
 from ctr_loader import (
     assumption_loader,
     basis_loader,
@@ -23,6 +20,8 @@ from ctr_loader import (
 )
 from ctr_loader import products_registry as registry
 from ctr_loader import snapshot_bundle_utils as sbu
+from ctr_loader.assumption_loader import AssumptionsBundle
+from ctr_loader.basis_loader import BasisBundle
 from gap_config import get_settings
 
 pytestmark = pytest.mark.unit

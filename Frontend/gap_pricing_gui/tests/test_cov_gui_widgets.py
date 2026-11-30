@@ -16,9 +16,8 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 import polars as pl
 import pytest
-from PySide6 import QtCore, QtGui, QtWidgets
-
 from gap_config import ConfigurationError, load_settings
+from PySide6 import QtCore, QtGui, QtWidgets
 
 
 @pytest.fixture(scope="session")

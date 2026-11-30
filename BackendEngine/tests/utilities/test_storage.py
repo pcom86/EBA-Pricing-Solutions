@@ -7,6 +7,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from unittest.mock import Mock, patch
 
+from gap_config import ConfigurationError
 from gap_config.storage import (
     Storage,
     join_location,
@@ -15,7 +16,6 @@ from gap_config.storage import (
     select_snapshot,
 )
 
-from gap_config import ConfigurationError
 from tests.utilities.fake_s3 import FakeS3, S3Error
 
 

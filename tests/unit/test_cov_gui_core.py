@@ -16,7 +16,6 @@ from types import SimpleNamespace
 
 import polars as pl
 import pytest
-
 from gap_config import ConfigurationError, load_settings
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")

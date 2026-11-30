@@ -4,10 +4,9 @@ import os
 import tempfile
 from pathlib import Path
 
+from gap_config import ConfigurationError, Settings, get_settings
 from gap_config.settings import resolve_location, validate_location
 from gap_config.storage import is_s3
-
-from gap_config import ConfigurationError, Settings, get_settings
 
 
 def _filesystem_path(location: str | Path, label: str) -> Path:

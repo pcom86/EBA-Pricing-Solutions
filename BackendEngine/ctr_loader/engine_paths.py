@@ -3,10 +3,9 @@ from __future__ import annotations
 import logging
 from pathlib import Path
 
+from gap_config import get_settings
 from gap_config.settings import APPLICATION_ROOT
 from gap_config.storage import select_snapshot
-
-from gap_config import get_settings
 
 logger = logging.getLogger(__name__)
 

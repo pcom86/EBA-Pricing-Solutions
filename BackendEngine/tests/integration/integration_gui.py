@@ -17,10 +17,9 @@ class GuiIntegrationTests(unittest.TestCase):
     def test_mounted_gui_pricing_views_and_reports(self):
         import openpyxl
         import polars as pl
+        from gap_config import get_settings
         from gap_pricing_gui.file_access import batch_ctr_files, validate_gui_settings
         from PySide6 import QtWidgets
-
-        from gap_config import get_settings
 
         self.assertEqual(os.environ.get("QT_QPA_PLATFORM"), "offscreen")
         self.assertIn("GAP_GUI_TEST_CTR", os.environ, "Supply an approved mounted CTR via GAP_GUI_TEST_CTR")

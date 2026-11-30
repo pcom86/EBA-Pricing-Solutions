@@ -7,9 +7,8 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from gap_config.settings import APPLICATION_ROOT, validate_location
-
 from gap_config import ConfigurationError, get_settings, load_settings
+from gap_config.settings import APPLICATION_ROOT, validate_location
 
 
 class ConfigurationTests(unittest.TestCase):

@@ -10,9 +10,9 @@ from dataclasses import replace
 from pathlib import Path
 from unittest.mock import Mock, patch
 
+from gap_config import load_settings
 from gap_config.storage import Storage
 
-from gap_config import load_settings
 from tests.utilities.fake_s3 import FakeS3
 
 

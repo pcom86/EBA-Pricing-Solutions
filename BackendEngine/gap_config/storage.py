@@ -184,7 +184,8 @@ def select_snapshot(root: str, name: str | None, client=None) -> Path:
                 modified[version] = max(modified.get(version, timestamp), timestamp)
         if not modified:
             raise FileNotFoundError(f"No non-empty snapshot under {root}")
-        folder = local_directory(join_location(root, max(modified, key=lambda k: modified[k])), client)
+        latest_version = max(modified.items(), key=lambda kv: kv[1])[0]
+        folder = local_directory(join_location(root, latest_version), client)
     else:
         base = Path(root)
         candidates = [p for p in base.iterdir() if p.is_dir() and any(p.glob("*.parquet"))]

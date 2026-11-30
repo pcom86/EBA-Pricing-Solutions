@@ -3,7 +3,6 @@ from __future__ import annotations
 from functools import lru_cache
 
 from ctr_loader.engine_paths import snapshot_dir
-
 from gap_config import get_settings
 
 

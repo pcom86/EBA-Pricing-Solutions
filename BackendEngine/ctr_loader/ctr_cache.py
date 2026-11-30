@@ -8,9 +8,8 @@ import shutil
 import threading
 from pathlib import Path
 
-from gap_config.storage import local_file
-
 from gap_config import get_settings
+from gap_config.storage import local_file
 
 logger = logging.getLogger(__name__)
 

@@ -11,6 +11,7 @@ from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
 
+from ctr_loader.ctr_coerce import as_float
 from ctr_loader.ctr_schemas import SchemeRecord
 from gap_config.storage import Storage
 from rapidfuzz import fuzz
@@ -373,20 +374,8 @@ def _load_category_config(cur, scheme_id: str, ctr) -> int:
         core = {k: field_map.get(k) for k in CORE_CATEGORY_FIELDS}
         tail = {k: v for k, v in field_map.items() if k not in CORE_CATEGORY_FIELDS}
 
-        cat_flag_raw = core.get("category_flag")
-        cat_flag = None
-        if cat_flag_raw is not None:
-            try:
-                cat_flag = float(cat_flag_raw)
-            except (TypeError, ValueError):
-                cat_flag = None
-        bmult_raw = core.get("benefit_multiple")
-        bmult = None
-        if bmult_raw is not None:
-            try:
-                bmult = float(bmult_raw)
-            except (TypeError, ValueError):
-                bmult = None
+        cat_flag = as_float(core.get("category_flag"))
+        bmult = as_float(core.get("benefit_multiple"))
 
         if key not in existing:
             to_insert.append((

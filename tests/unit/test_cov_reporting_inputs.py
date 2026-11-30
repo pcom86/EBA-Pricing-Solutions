@@ -6,7 +6,6 @@ from types import SimpleNamespace
 
 import polars as pl
 import pytest
-
 from reporting import inputs as inp
 
 # --------------------------------------------------------------------------
