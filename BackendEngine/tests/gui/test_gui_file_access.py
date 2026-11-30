@@ -6,8 +6,9 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from gap_config import ConfigurationError, load_settings
 from gap_pricing_gui import file_access
+
+from gap_config import ConfigurationError, load_settings
 
 
 class GuiFileAccessTests(unittest.TestCase):

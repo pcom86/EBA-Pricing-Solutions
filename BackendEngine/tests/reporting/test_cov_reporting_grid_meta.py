@@ -8,9 +8,7 @@ from types import SimpleNamespace
 import openpyxl
 import polars as pl
 import pytest
-import reporting
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
-from reporting import constants
 from reporting.grid_extract import GridCell, GridSheet, _format_value, sheet_to_grid
 from reporting.grid_sections import group_grid_by_sections
 from reporting.meta_engine import (
@@ -23,6 +21,9 @@ from reporting.meta_engine import (
     write_engine_sheet,
     write_meta_sheet,
 )
+
+import reporting
+from reporting import constants
 
 # --------------------------------------------------------------------------
 # reporting/__init__.py lazy attribute loading

@@ -3,8 +3,9 @@ from __future__ import annotations
 import logging
 from pathlib import Path
 
-from gap_config import ConfigurationError
 from PySide6 import QtCore, QtWidgets
+
+from gap_config import ConfigurationError
 
 from .batch_detail_dialog import BatchDetailDialog
 from .category_split_bar import CategorySplitBar

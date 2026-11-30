@@ -9,6 +9,7 @@ from pathlib import Path
 from gap_config import get_settings
 from gap_config.storage import local_directory, local_file
 
+
 logger = logging.getLogger(__name__)
 
 
@@ -49,8 +50,7 @@ def main(argv: list[str] | None = None) -> int:
             raise ValueError("No CTR input files found")
         from .concurrent_runner import load_shared_snapshots, run_quotes_concurrent
         basis, assumptions = load_shared_snapshots(basis_dir, assumption_dir)
-        _mode_map: dict[str, bool | str] = {"xlsx": True, "html": "html", "parquet": False}
-        report_mode = _mode_map[args.report]
+        report_mode = {"xlsx": True, "html": "html", "parquet": False}[args.report]
         summary = run_quotes_concurrent(
             inputs, basis, assumptions, args.output_dir or settings.output_dir,
             basis_snapshot=basis_dir.name, assump_snapshot=assumption_dir.name,

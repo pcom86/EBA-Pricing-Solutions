@@ -12,9 +12,10 @@ import polars as pl
 from ctr_loader.assumption_loader import get_assumptions
 from ctr_loader.basis_loader import get_basis
 from ctr_loader.ctr_loader_v2 import load_ctr
-from gap_config import get_settings
 from gap_config.storage import Storage, is_s3, join_location
 from pricing_engine.engine import build_context, price_all_products
+
+from gap_config import get_settings
 
 from .config import snapshot_folders
 from .file_access import input_file, output_directory

@@ -16,8 +16,9 @@ logger = logging.getLogger(__name__)
 from concurrent.futures import ThreadPoolExecutor as _ThreadPoolExecutor
 
 import polars as pl
-from gap_config import get_settings
 from gap_config.storage import Storage, is_s3, join_location, local_file
+
+from gap_config import get_settings
 
 _db_executor: _ThreadPoolExecutor | None = None
 _db_reachable: bool | None = None

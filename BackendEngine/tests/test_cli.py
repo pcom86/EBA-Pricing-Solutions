@@ -9,9 +9,9 @@ import unittest
 from pathlib import Path
 from unittest.mock import Mock, patch
 
-from gap_config import get_settings
 from pricing_engine.cli import main
 
+from gap_config import get_settings
 from tests.fake_s3 import FakeS3
 
 
