@@ -400,10 +400,13 @@ def save_report(
             raise
 
     if write_xlsx:
-        return xlsx_path
-    if write_html:
-        return html_path
-    return parquet_path
+        saved_path = xlsx_path
+    elif write_html:
+        saved_path = html_path
+    else:
+        saved_path = parquet_path
+    logger.info("Report saved to %s", saved_path)
+    return saved_path
 
 
 def _slug(s: str) -> str:

@@ -1,0 +1,27 @@
+I would add these sections, grouped so you can prune without losing the essentials.
+
+Section	Add?	Why it earns a place	Safe to prune?
+Environment bootstrap	Yes	A fresh session will otherwise use the wrong interpreter or dependencies. Specify Python 3.12, .venv\Scripts\python.exe, and the relevant requirements files.	No
+Repository map	Yes	It prevents edits in the wrong GUI or engine tree. Explain BackendEngine/, Frontend/, tests/, Documentation/, and whether the two GUI copies are mirrored or independent.	Only if ownership is still intentionally ambiguous
+Source of truth	Yes	This is the highest-value section. Identify the authoritative engine, GUI, test, snapshot, and documentation locations.	No
+Validation commands	Yes	Link the exact PowerShell entry points and explain focused versus full validation. This is cheaper and more reliable than reproducing commands ad hoc.	No
+Test strategy	Yes	Distinguish unit, integration, Docker, GUI, smoke, and golden regression tests. Also state when extra environment variables or Docker are required.	Condense heavily, not remove
+Working conventions	Yes	Capture mypy from inside BackendEngine/, Ruff at the root, pytest paths, and relevant Python naming/import patterns.	Remove only generic style rules already covered by the guardrails
+Dirty-worktree discipline	Yes	It prevents automated sessions from reverting existing work or contaminating diffs. One sentence about inspecting git status and preserving unrelated modifications is enough.	Not for this repository
+Generated-data warning	Yes	Parquet snapshots, Excel sources, notebooks, archives, logs, and pricing outputs are easy to mistake for editable source. Tell sessions not to modify or commit generated artifacts unless explicitly requested.	No
+Domain/sensitivity warning	Yes	The guardrails already cover PII and audit history, but a short pointer to pricing reconciliation and the golden baseline would catch domain mistakes.	No, even in short form
+Native and Docker entry points	Add briefly	A session may need to launch the GUI or engine. Link run-docker-app.ps1, run-local.cmd, and native PySide6 launch without documenting every option.	Expandable, but retain at least the entry-point names
+Handover document pointer	Add briefly	It contains hard-earned pricing reconciliation decisions that should not be rediscovered or contradicted.	No for pricing changes
+Approval boundaries	Already adequate as a pointer	The guardrails and CLAUDE.md clearly require escalation for uncertain or approval-dependent work. Keep a compact reminder, but do not duplicate the full framework.	Do not prune the reminder entirely
+Governance boilerplate	Probably prune	Detailed explainability, SOLID, refusal, and ownership rules belong in the guardrails rather than .github/copilot-instructions.md. Keep only a pointer and any repository-specific operational nuance.	Yes
+README migration task	Remove as policy	It is not a prerequisite for normal repository work and creates noise. If documentation cleanup is an active project objective, keep it in a one-line open-work list.	Yes
+Pruning recommendation
+Keep the file focused on orientation and executable facts:
+
+Mandatory documentation pointers.
+Environment setup.
+Repository map and source-of-truth rules.
+Validation commands.
+Test categories and golden baseline.
+Data and worktree cautions.
+Brief approval boundary.

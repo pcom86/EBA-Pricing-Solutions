@@ -123,7 +123,10 @@ def _cap_gla_and_lsdb_max_multiple(df, cap, ctx, prior_results):
     df = df.join(gla_cover, on="member_no", how="left")
 
     limits = ctx.limits_for("lsdb")
-    max_mul = float(limits.get("max_multiple", 5))
+    try:
+        max_mul = float(limits.get("max_multiple", 5))
+    except (TypeError, ValueError):
+        max_mul = 5
 
     df = df.with_columns(
         pl.min_horizontal([

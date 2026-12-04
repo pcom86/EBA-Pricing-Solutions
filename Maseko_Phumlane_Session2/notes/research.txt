@@ -1,0 +1,116 @@
+GitHub Copilot: .github/copilot-instructions.md
+Where it lives
+It belongs at:
+
+
+The GitHub documentation defines three repository instruction types:
+
+Repository-wide: .github/copilot-instructions.md
+Path-specific: .github/instructions/**/*.instructions.md, activated by frontmatter such as applyTo
+Agent instructions: nested AGENTS.md; nearest file wins, or root-level CLAUDE.md/GEMINI.md
+Sources:
+
+Adding repository custom instructions
+Custom instructions concept
+When it loads
+Instructions become available as soon as the file is saved.
+Copilot automatically adds applicable repository instructions to relevant chat/agent requests.
+In IDEs, it is discovered from the opened workspace/repository; VS Code generally requires starting a new chat to verify a change cleanly.
+On GitHub.com, attach the repository to Copilot Chat; the instruction file then appears in the response references when used.
+Copilot code review reads repository instructions from the pull request’s head branch, not the base branch.
+In VS Code, these instructions guide chat/agents; they do not apply to inline suggestions as you type.
+Sources:
+
+Repository instructions in use
+VS Code custom instructions
+GitHub Copilot also has personal and organization instructions. Support varies between GitHub.com, CLI, IDEs, code review, and cloud agents.
+
+Scoping and precedence
+For repository-wide instructions:
+
+One file applies to all requests made in the repository context.
+Path-specific .instructions.md files add instructions when the relevant files are being worked on.
+Repository-wide and matching path-specific instructions are combined.
+On GitHub.com, the documented precedence from highest to lowest is:
+
+Personal instructions
+Path-specific repository instructions
+Repository-wide .github/copilot-instructions.md
+Agent instructions such as AGENTS.md
+Organization instructions
+For CLI, VS Code, Visual Studio, and many IDE surfaces, GitHub says applicable files are combined and does not define a general precedence order. Avoid contradictions rather than relying on “last one wins.”
+
+Source: Precedence of custom instructions
+
+Claude Code: CLAUDE.md
+Where it lives
+Claude supports several scopes:
+
+Scope	Location
+Managed policy	OS-specific system location
+Personal/user	~/.claude/CLAUDE.md
+Project	./CLAUDE.md or ./.claude/CLAUDE.md
+Personal project	./CLAUDE.local.md
+Path-specific rules	./.claude/rules/*.md with paths: frontmatter
+Source:
+
+Claude Code memory documentation
+Managed policy locations
+When it loads
+Claude Code loads:
+
+Root/project memory and memory from every directory above the current working directory at launch.
+CLAUDE.md files in subdirectories on demand, when Claude reads, writes, or edits a file in that subdirectory.
+Path-specific .claude/rules/*.md files when Claude works with matching files.
+Unscoped .claude/rules/*.md files at launch.
+CLAUDE.local.md as personal, project-specific context.
+Thus, Claude is more hierarchical and launch/directory-aware than GitHub Copilot’s conventional repository-root file.
+
+Source: How CLAUDE.md files load
+
+Scoping and precedence
+Claude concatenates discovered instructions instead of treating one file as an override:
+
+Files run from filesystem root toward the current working directory.
+A closer CLAUDE.md is read later and therefore appears later in context.
+Within one directory, CLAUDE.local.md follows CLAUDE.md.
+Subdirectory instructions load when work enters that subdirectory.
+User-level rules load before project rules.
+The documentation does not define a strict winner for conflicts. It warns that conflicting user and project instructions may cause Claude to follow either one, and recommends keeping them consistent.
+
+Source: Loading precedence and conflicts
+
+Main differences
+Aspect	GitHub Copilot .github/copilot-instructions.md	Claude Code CLAUDE.md
+Location	Fixed repository-wide location: .github/copilot-instructions.md	Project root, .claude/, parent directories, user home, managed locations, or subdirectories
+Normal scope	Entire repository	Hierarchical from launch directory upward, plus on-demand subdirectories
+Path scoping	.github/instructions/**/*.instructions.md using applyTo	.claude/rules/*.md using paths:
+Loading	Automatically included for applicable repository requests	Loaded at session launch or on demand when entering matching directories/files
+Repository + path files	Combined	Combined plus all ancestor/nested files
+Explicit precedence	GitHub.com has a documented precedence list	Concatenation, with closer/later content; conflicts are not strictly resolved
+Personal instructions	GitHub personal settings or client-local mechanisms	~/.claude/CLAUDE.md and CLAUDE.local.md
+Organization scope	GitHub organization custom instructions	Centrally managed system CLAUDE.md
+Enforcement	Guidance/context, not a security guarantee	Guidance/context, not enforced behavior
+1:59 AM
+1m 25s
+•
+Auto (mai-code-2-flash) • 1.7 credits
+Name 3–4 public repositories with well-known instruction files (CLAUDE.md, AGENTS.md,
+or .github/copilot-instructions.md) I can read, with file paths.
+
+1:59 AM
+
+
+Public repositories with substantial instruction files:
+
+Microsoft VS Code — .github/copilot-instructions.md
+Covers repository architecture, code locations, testing, debugging, and code-review conventions.
+
+Anthropic Claude Code — CLAUDE.md
+Includes repository-specific security and GitHub Actions guidance.
+
+Vercel Next.js — AGENTS.md
+Documents monorepo structure, build commands, testing, and development workflows.
+
+Apache Airflow — AGENTS.md
+Provides environment setup, testing constraints, naming rules, and documentation conventions.

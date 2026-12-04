@@ -1417,6 +1417,19 @@ def test_cap_gla_and_lsdb_max_multiple_accelerator():
     assert out["pre_tax_cover"].to_list() == [300_000.0, 250_000.0, 500_000.0]
 
 
+def test_cap_gla_and_lsdb_max_multiple_invalid_limit_uses_default():
+    df = pl.DataFrame({"member_no": [1], "pre_tax_cover": [900_000.0],
+                       "annual_salary": [100_000.0]})
+    prior = {"gla": pl.DataFrame(
+        {"member_no": [1], "total_cover": [900_000.0]})}
+    ctx = _ctx(rating={"lsdb": "Accelerator"},
+               limits={"lsdb": {"max_multiple": "invalid"}})
+
+    out = _cap_gla_and_lsdb_max_multiple(df, {}, ctx, prior)
+
+    assert out["pre_tax_cover"].to_list() == [500_000.0]
+
+
 def test_cap_gla_and_lsdb_max_multiple_non_accelerator_noop():
     df = pl.DataFrame({"member_no": [1], "pre_tax_cover": [600_000.0],
                        "annual_salary": [1.0]})
