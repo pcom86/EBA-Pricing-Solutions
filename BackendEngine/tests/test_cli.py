@@ -72,6 +72,134 @@ class CliTests(unittest.TestCase):
 		self.assertEqual(call.args[0][0].name, "example.CTR")
 		self.assertEqual(call.kwargs["basis_folder"], str(self.root / "basis" / "v1"))
 
+	def persistence_manifest(self, *, quote_name="example.CTR"):
+	        path = self.root / "persistence-manifest.json"
+	        payload = {
+	                "schema_version": "1.0",
+	                "quotes": {
+	                        quote_name: {
+	                                "identity": {
+	                                        "scheme_business_key": "SCHEME-001",
+	                                        "scheme_name": "Test Scheme",
+	                                        "quote_sequence": 1,
+	                                        "quote_type_code": "New Business",
+	                                        "quote_group_code": "GAP Core",
+	                                        "tender_number": "TENDER-001",
+	                                },
+	                                "versions": {
+	                                        "git_commit_hash": "a" * 40,
+	                                        "image_tag": None,
+	                                        "basis_version_code": "basis-test",
+	                                        "assumption_version_code": "assumption-test",
+	                                },
+	                                "source_objects": {
+	                                        "gla_sheet": {
+	                                                "bucket": "test",
+	                                                "object_key": "gla.parquet",
+	                                                "version_id": "v1",
+	                                                "zone": "INPUT",
+	                                                "object_type_code": "MEMBER_SOURCE",
+	                                                "size_bytes": 1,
+	                                                "sha256": "b" * 64,
+	                                        },
+	                                },
+	                        },
+	                },
+	        }
+	        path.write_text(
+	                json.dumps(payload),
+	                encoding="utf-8",
+	        )
+	        return path
+
+	def test_persistence_enabled_requires_manifest_before_pricing(self):
+	        with patch.dict(
+	                os.environ,
+	                {
+	                        "GAP_PRICING_PERSISTENCE_ENABLED": "true",
+	                        "GAP_PRICING_PERSISTENCE_CONNECTION_STRING": "secret",
+	                },
+	        ), self.assertLogs(
+	                "pricing_engine.cli",
+	                level="ERROR",
+	        ):
+	                self.assertEqual(main([]), 1)
+
+	        self.runner.load_shared_snapshots.assert_not_called()
+	        self.runner.run_quotes_concurrent.assert_not_called()
+
+	def test_manifest_rejected_when_persistence_is_disabled(self):
+	        manifest_path = self.persistence_manifest()
+
+	        with self.assertLogs(
+	                "pricing_engine.cli",
+	                level="ERROR",
+	        ):
+	                self.assertEqual(
+	                        main([
+	                                "--persistence-manifest",
+	                                str(manifest_path),
+	                        ]),
+	                        1,
+	                )
+
+	        self.runner.load_shared_snapshots.assert_not_called()
+	        self.runner.run_quotes_concurrent.assert_not_called()
+
+	def test_manifest_requires_entry_for_every_ctr(self):
+	        manifest_path = self.persistence_manifest(
+	                quote_name="different.ctr"
+	        )
+
+	        with patch.dict(
+	                os.environ,
+	                {
+	                        "GAP_PRICING_PERSISTENCE_ENABLED": "true",
+	                        "GAP_PRICING_PERSISTENCE_CONNECTION_STRING": "secret",
+	                },
+	        ), self.assertLogs(
+	                "pricing_engine.cli",
+	                level="ERROR",
+	        ):
+	                self.assertEqual(
+	                        main([
+	                                "--persistence-manifest",
+	                                str(manifest_path),
+	                        ]),
+	                        1,
+	                )
+
+	        self.runner.load_shared_snapshots.assert_not_called()
+	        self.runner.run_quotes_concurrent.assert_not_called()
+
+	def test_enabled_persistence_passes_validated_manifest_to_runner(self):
+	        manifest_path = self.persistence_manifest()
+
+	        with patch.dict(
+	                os.environ,
+	                {
+	                        "GAP_PRICING_PERSISTENCE_ENABLED": "true",
+	                        "GAP_PRICING_PERSISTENCE_CONNECTION_STRING": "secret",
+	                },
+	        ):
+	                self.assertEqual(
+	                        main([
+	                                "--persistence-manifest",
+	                                str(manifest_path),
+	                        ]),
+	                        0,
+	                )
+
+	        call = self.runner.run_quotes_concurrent.call_args
+	        manifest_argument = call.kwargs[
+	                "persistence_manifest"
+	        ]
+
+	        self.assertEqual(
+	                manifest_argument,
+	                manifest_path.resolve(),
+	        )
+
 	def test_report_failure_returns_nonzero(self):
 		self.runner.run_quotes_concurrent.return_value = Summary(failed=True)
 		with self.assertLogs("pricing_engine.cli", level="ERROR"):

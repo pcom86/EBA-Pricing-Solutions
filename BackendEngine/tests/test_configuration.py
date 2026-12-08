@@ -27,6 +27,13 @@ class ConfigurationTests(unittest.TestCase):
 		settings = load_settings(self.config, {})
 		self.assertEqual(settings.output_dir, str(self.root / "pricing_output"))
 		self.assertFalse(settings.db_enabled)
+		self.assertFalse(
+			settings.pricing_persistence_enabled
+		)
+		self.assertEqual(
+			settings.pricing_persistence_connection_string,
+			"",
+		)
 		self.assertTrue(settings.cache_dir.is_absolute())
 		self.assertTrue(settings.staging_dir.is_absolute())
 		self.assertFalse((self.root / "pricing_output").exists())
@@ -73,6 +80,93 @@ class ConfigurationTests(unittest.TestCase):
 		self.assertNotIn("secret-value", repr(settings))
 		disabled = load_settings(self.config, {"GAP_DB_ENABLED": "false"})
 		self.assertFalse(disabled.db_enabled)
+
+	def test_pricing_persistence_requires_environment_secret(self):
+		self.write({"pricing_persistence": {"enabled": True}})
+
+		with self.assertRaises(ConfigurationError):
+			load_settings(self.config, {})
+
+		settings = load_settings(
+			self.config,
+			{
+				"GAP_PRICING_PERSISTENCE_CONNECTION_STRING": "pricing-secret",
+			},
+		)
+
+		self.assertTrue(
+			settings.pricing_persistence_enabled
+		)
+		self.assertEqual(
+			settings.pricing_persistence_connection_string,
+			"pricing-secret",
+		)
+		self.assertNotIn(
+			"pricing-secret",
+			repr(settings),
+		)
+
+	def test_pricing_persistence_is_independent_of_legacy_database(self):
+		persistence = load_settings(
+			self.config,
+			{
+				"GAP_PRICING_PERSISTENCE_ENABLED": "true",
+				"GAP_PRICING_PERSISTENCE_CONNECTION_STRING": "pricing-secret",
+			},
+		)
+
+		self.assertTrue(
+			persistence.pricing_persistence_enabled
+		)
+		self.assertFalse(persistence.db_enabled)
+		self.assertEqual(
+			persistence.db_connection_string,
+			"",
+		)
+
+		legacy = load_settings(
+			self.config,
+			{
+				"GAP_DB_ENABLED": "true",
+				"GAP_DB_CONNECTION_STRING": "legacy-secret",
+			},
+		)
+
+		self.assertTrue(legacy.db_enabled)
+		self.assertFalse(
+			legacy.pricing_persistence_enabled
+		)
+
+	def test_pricing_persistence_can_be_explicitly_disabled(self):
+		self.write(
+			{
+				"pricing_persistence": {"enabled": True}
+			}
+		)
+
+		settings = load_settings(
+			self.config,
+			{
+				"GAP_PRICING_PERSISTENCE_ENABLED": "false",
+			},
+		)
+
+		self.assertFalse(
+			settings.pricing_persistence_enabled
+		)
+
+	def test_pricing_persistence_secret_is_rejected_from_json(self):
+		self.write(
+			{
+				"pricing_persistence": {
+					"enabled": False,
+					"connection_string": "secret",
+				}
+			}
+		)
+
+		with self.assertRaises(ConfigurationError):
+			load_settings(self.config, {})
 
 	def test_secrets_import_paths_and_unknown_settings_rejected(self):
 		for data in ({"aws_access_key_id": "secret"}, {"sys_path": []},

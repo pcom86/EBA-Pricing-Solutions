@@ -1,0 +1,34 @@
+@using TenderTool.Application.Schemes
+@using TenderTool.Domain.Schemes
+
+<section class="tt-form-section" aria-label="Fees">
+    <h2>Fees</h2>
+    <div class="tt-form-grid tt-scheme-fees-grid">
+    <SchemeChoice Id="scheme-frequency" Label="Premium frequency" Value="@Value.PremiumFrequency"
+                  Options="@Choices.PremiumFrequencies.Select(o => o.Value).ToArray()"
+                  ValueChanged="v => Changed.InvokeAsync(Value with { PremiumFrequency = v })" />
+    <SchemeChoice Id="scheme-fee-structure" Label="Fee structure" Value="@Value.Structure"
+                  Options="@Choices.FeeStructures.Select(o => o.Value).ToArray()"
+                  ValueChanged="v => Changed.InvokeAsync(Value with { Structure = v })" />
+    <div class="tt-form-field">
+    <label class="form-label" for="scheme-annual-fee">GLA annual Rand fee per scheme</label>
+    <InputNumber id="scheme-annual-fee" class="form-control" TValue="decimal?" step="any"
+                 @bind-Value:get="Value.GlaAnnualRandFee"
+                 @bind-Value:set="v => Changed.InvokeAsync(Value with { GlaAnnualRandFee = v })" />
+    <ValidationMessage For="() => Value.GlaAnnualRandFee" />
+    </div>
+    <div class="tt-form-field">
+    <label class="form-label" for="scheme-admin-fee">GLA admin fee % of API</label>
+    <InputNumber id="scheme-admin-fee" class="form-control" TValue="decimal?" step="any"
+                 @bind-Value:get="Value.GlaAdminFeePercentageOfApi"
+                 @bind-Value:set="v => Changed.InvokeAsync(Value with { GlaAdminFeePercentageOfApi = v })" />
+    <ValidationMessage For="() => Value.GlaAdminFeePercentageOfApi" />
+    </div>
+    </div>
+</section>
+
+@code {
+    [Parameter, EditorRequired] public FeeSettings Value { get; set; } = default!;
+    [Parameter, EditorRequired] public SchemeReferenceOptions Choices { get; set; } = default!;
+    [Parameter] public EventCallback<FeeSettings> Changed { get; set; }
+}

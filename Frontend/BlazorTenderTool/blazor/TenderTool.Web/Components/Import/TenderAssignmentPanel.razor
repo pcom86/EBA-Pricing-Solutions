@@ -1,0 +1,115 @@
+@using TenderTool.Application.Import
+@using TenderTool.Domain.Core
+
+<div class="modal-backdrop fade show tt-workflow-backdrop" aria-hidden="true"></div>
+<div class="modal fade show d-block tt-dialog tt-assignment-dialog" role="dialog" aria-modal="true"
+     aria-labelledby="assignment-dialog-title" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="assignment-dialog-title">Assign imported products</h2>
+            </div>
+            <div class="modal-body">
+                <section class="tt-panel tt-assignment-content" aria-label="Assign imported products to categories">
+                    <p>Choose a category slot or explicitly exclude each recognized product for every quote.</p>
+                    @if (_status is not null)
+                    {
+                        <p class="tt-feedback-status" role="status">@_status</p>
+                    }
+                    @if (_error is not null)
+                    {
+                        <div class="alert alert-danger" role="alert">@_error</div>
+                    }
+
+                    <label class="form-label" for="assignment-slot-count">Category slots</label>
+                    <input id="assignment-slot-count" class="form-control" type="number" min="1"
+                           max="@Constants.MAX_CATEGORIES" value="@_slotCount" disabled="@_busy"
+                           aria-describedby="assignment-slot-count-help" @onchange="ChangeSlotCount" />
+                    <small id="assignment-slot-count-help" class="form-text text-muted">
+                        Choose between 1 and @Constants.MAX_CATEGORIES slots.
+                    </small>
+
+                    @if (Groups.Count == 0)
+                    {
+                        <p>No recognized product tiles are available to assign.</p>
+                    }
+                    else
+                    {
+                        @foreach (var group in Groups)
+                        {
+                            <div class="mt-3" @key="group.Product.Code">
+                                <h3>@group.Product.Name</h3>
+                                @if (group.Product.HasVariants())
+                                {
+                                    @for (var quoteIndex = 0; quoteIndex < State.Quotes.Count; quoteIndex++)
+                                    {
+                                        var currentQuoteIndex = quoteIndex;
+                                        <label class="form-label" for="@VariantId(group.Product.Code, currentQuoteIndex)">
+                                            @GetQuoteLabel(currentQuoteIndex) variant
+                                        </label>
+                                        <select id="@VariantId(group.Product.Code, currentQuoteIndex)" class="form-select"
+                                                value="@VariantValue(group.Product.Code, currentQuoteIndex)"
+                                                aria-label="@($"{group.Product.Name} variant for {GetQuoteLabel(currentQuoteIndex)}")"
+                                                disabled="@_busy"
+                                                @onchange="args => ChangeVariant(group.Product.Code, currentQuoteIndex, args)">
+                                            @foreach (var variant in group.Product.Variants)
+                                            {
+                                                <option @key="variant.Key" value="@variant.Key">@variant.Label</option>
+                                            }
+                                        </select>
+                                    }
+                                }
+
+                                <div class="table-responsive mt-2">
+                                    <table class="table table-sm">
+                                        <thead>
+                                            <tr>
+                                                <th scope="col">Extracted category</th>
+                                                @for (var quoteIndex = 0; quoteIndex < State.Quotes.Count; quoteIndex++)
+                                                {
+                                                    <th scope="col" @key="quoteIndex">@GetQuoteLabel(quoteIndex)</th>
+                                                }
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var allocationIndex in group.AllocationIndexes)
+                                            {
+                                                <tr @key="allocationIndex">
+                                                    <th scope="row">@Import.Allocations[allocationIndex].CategoryName</th>
+                                                    @for (var quoteIndex = 0; quoteIndex < State.Quotes.Count; quoteIndex++)
+                                                    {
+                                                        var currentQuoteIndex = quoteIndex;
+                                                        <td>
+                                                            <select class="form-select"
+                                                                    value="@SlotValue(allocationIndex, currentQuoteIndex)"
+                                                                    aria-label="@($"{Import.Allocations[allocationIndex].CategoryName}, {group.Product.Name}, {GetQuoteLabel(currentQuoteIndex)}")"
+                                                                    disabled="@_busy"
+                                                                    @onchange="args => ChangeSlot(allocationIndex, currentQuoteIndex, args)">
+                                                                <option value="">Exclude from quote</option>
+                                                                @for (var slot = 0; slot < _slotCount; slot++)
+                                                                {
+                                                                    <option value="@slot">Category @(slot + 1)</option>
+                                                                }
+                                                            </select>
+                                                        </td>
+                                                    }
+                                                </tr>
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        }
+                    }
+
+                </section>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" disabled="@_busy"
+                        @onclick="CancelAsync">Cancel</button>
+                <button type="button" class="btn btn-primary" disabled="@_busy"
+                        @onclick="ApplyAsync">@ApplyButtonLabel</button>
+            </div>
+        </div>
+    </div>
+</div>

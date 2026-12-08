@@ -1,0 +1,14 @@
+@implements IDisposable
+@using Microsoft.AspNetCore.Components
+
+@code {
+    [Inject] private TenderTool.Web.Navigation.EditorNavigationGuard Guard { get; set; } = default!;
+    [Parameter, EditorRequired] public Func<Task<bool>> Prepare { get; set; } = default!;
+
+    private IDisposable? _registration;
+
+    protected override void OnInitialized() =>
+        _registration = Guard.Register(Prepare);
+
+    public void Dispose() => _registration?.Dispose();
+}

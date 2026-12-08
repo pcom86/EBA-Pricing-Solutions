@@ -590,6 +590,18 @@ def test_build_ext_fc_rate_card_product_not_selected(ext_fc_tables):
     assert out.height == 0
 
 
+def test_ext_fc_distribution_flags_currently_use_assumed_distribution(ext_fc_tables):
+    ctr = SimpleNamespace(active_categories={"ext_fc": (1,)},
+                          members={"ext_fc_sheet": pl.DataFrame({"age": [55]})})
+    no_dist = build_ext_fc_rate_card(_ext_scheme(), ctr, ext_fc_tables)
+    flagged_dist = build_ext_fc_rate_card(
+        _ext_scheme(ext_fc_parent_dist_available={1: "Yes"},
+                    ext_fc_family_dist_available={1: "Yes"}),
+        ctr, ext_fc_tables,
+    )
+    assert no_dist.equals(flagged_dist)
+
+
 @pytest.mark.unit
 def test_ext_fc_salary_factor_lookup():
     tbl = pl.DataFrame({

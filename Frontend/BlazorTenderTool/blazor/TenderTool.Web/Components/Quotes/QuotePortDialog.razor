@@ -1,0 +1,50 @@
+<div class="modal-backdrop fade show" aria-hidden="true"></div>
+<div class="modal fade show d-block tt-dialog"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="quote-port-title"
+     tabindex="-1"
+     @onkeydown="HandleKeyDown">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title fs-5" id="quote-port-title">New quote</h2>
+                <button type="button" class="btn-close" aria-label="Close" disabled="@Busy"
+                        @onclick="CancelAsync"></button>
+            </div>
+            <div class="modal-body">
+                <p>Choose what to bring into the new quote. Each can come from any existing quote, or start clean.</p>
+                @if (Error is not null)
+                {
+                    <div class="alert alert-danger" role="alert">@Error</div>
+                }
+                <div class="mb-3">
+                    <label class="form-label" for="benefit-source">Benefit structure</label>
+                    <select id="benefit-source" class="form-select" @bind="_benefitsFromIndex" disabled="@Busy">
+                        <option value="">Start fresh</option>
+                        @for (var index = 0; index < Quotes.Count; index++)
+                        {
+                            <option value="@index">Copy from @Quotes[index].Name</option>
+                        }
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="member-source">Member data</label>
+                    <select id="member-source" class="form-select" @bind="_membersFromIndex" disabled="@Busy">
+                        <option value="">Start empty</option>
+                        @for (var index = 0; index < Quotes.Count; index++)
+                        {
+                            <option value="@index">Copy from @Quotes[index].Name</option>
+                        }
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" disabled="@Busy"
+                        @onclick="CancelAsync">Cancel</button>
+                <button type="button" class="btn btn-primary" disabled="@Busy"
+                        @onclick="CreateAsync">Create quote</button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,139 @@
+@page "/"
+@using TenderTool.Web.Components.Validation
+
+<PageTitle>Overview | Tender Tool</PageTitle>
+
+<div class="tt-page tt-summary-page">
+    @if (ValidationIssues.Count > 0)
+    {
+        <section class="tt-panel" aria-label="Scheme and setup validation">
+            <h2>Scheme and setup validation issues</h2>
+            <FieldValidationSummary Issues="@ValidationIssues" ShowFirstError="true" />
+        </section>
+    }
+    <div id="import-json" class="tt-summary-import">
+        <TenderTool.Web.Components.Import.TenderImportPanel OnImported="HandleImported" />
+    </div>
+    @if (_assignmentStatus is not null)
+    {
+        <p class="tt-summary-status tt-feedback-status" role="status">@_assignmentStatus</p>
+    }
+    @if (_pendingImport is not null && _showAssignment)
+    {
+        <TenderTool.Web.Components.Import.TenderAssignmentPanel @key="_assignmentVersion"
+            Import="_pendingImport" OnApplied="HandleAssignmentApplied" OnCancelled="HandleAssignmentCancelled" />
+    }
+    else if (_pendingImport is not null)
+    {
+        <section class="tt-panel tt-dashboard-card">
+            <p>The imported tender is still awaiting category assignments.</p>
+            <button type="button" class="btn btn-primary" @onclick="ReopenAssignment">
+                Continue assignments
+            </button>
+        </section>
+    }
+
+    @if (Summary.IsEmpty)
+    {
+        <section class="tt-dashboard-hero tt-dashboard-hero-empty" aria-label="Tender facts">
+            <p>No tender imported yet. Use Import JSON to load a tender. This page is a read-only reflection of the imported tender.</p>
+        </section>
+    }
+    else
+    {
+        <section class="tt-dashboard-hero" aria-label="Tender facts">
+            <dl class="tt-dashboard-facts">
+                @foreach (var header in Summary.Headers)
+                {
+                    <div class="tt-dashboard-fact" @key="header.Label">
+                        <dt>@header.Label</dt>
+                        <dd>@header.Value</dd>
+                    </div>
+                }
+            </dl>
+        </section>
+    }
+
+    <section class="tt-dashboard-section" aria-label="Extracted structure">
+        <h2>Extracted structure (as read from the tender)</h2>
+        <div class="table-responsive">
+            <table class="table table-sm tt-dashboard-table">
+                <thead><tr><th scope="col">Category (member group)</th>
+                    @foreach (var code in Summary.ProductCodes) { <th scope="col" @key="code">@(code)</th> }
+                </tr></thead>
+                <tbody>
+                    @foreach (var row in Summary.Matrix)
+                    {
+                        <tr @key="row"><th scope="row">@row.Category</th>
+                            @foreach (var code in Summary.ProductCodes)
+                            {
+                                <td>@(row.Products.Contains(code) ? "✓" : "")</td>
+                            }
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <p>A snapshot of which product was extracted for which category. This does not change; adjust the live allocation on the Setup page.</p>
+        @if (Summary.UnrecognizedProducts.Count > 0)
+        {
+            <p>Unrecognised product tiles: @string.Join(", ", Summary.UnrecognizedProducts).</p>
+        }
+    </section>
+
+    @if (Summary.Mappings.Count > 0)
+    {
+        <section class="tt-dashboard-section" aria-label="Category cross-reference">
+            <h2>Category cross-reference</h2>
+            <div class="table-responsive">
+                <table class="table table-sm tt-dashboard-table">
+                    <thead><tr><th scope="col">Extracted category</th><th scope="col">In this quote</th></tr></thead>
+                    <tbody>
+                        @foreach (var mapping in Summary.Mappings)
+                        {
+                            <tr @key="mapping"><td>@mapping.Extracted</td><td>@mapping.Current</td></tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <p>What each extracted category is now called in the quote, and its member-data flag.</p>
+        </section>
+    }
+
+    @if (Summary.Variations.Count > 0)
+    {
+        <section class="tt-dashboard-section tt-dashboard-notices" aria-label="Quote variations">
+            <h2>Quote variations</h2>
+            @foreach (var notice in Summary.Variations)
+            {
+                <p class="tt-dashboard-notice" @key="notice">
+                    <strong>@notice.Label</strong><span>@notice.Detail</span>
+                </p>
+            }
+        </section>
+    }
+    @if (Summary.Assumptions.Count > 0)
+    {
+        <section class="tt-dashboard-section tt-dashboard-notices" aria-label="Assumptions applied">
+            <h2>Assumptions applied</h2>
+            @foreach (var notice in Summary.Assumptions)
+            {
+                <p class="tt-dashboard-notice tt-dashboard-notice-warning" @key="notice">
+                    <strong>@notice.Label</strong><span>@notice.Detail</span>
+                </p>
+            }
+        </section>
+    }
+    @if (Summary.Attention.Count > 0)
+    {
+        <section class="tt-dashboard-section tt-dashboard-notices" aria-label="Needs analyst attention">
+            <h2>Needs analyst attention</h2>
+            @foreach (var notice in Summary.Attention)
+            {
+                <p class="tt-dashboard-notice tt-dashboard-notice-danger" @key="notice">
+                    <strong>@notice.Label</strong><span>@notice.Detail</span>
+                </p>
+            }
+        </section>
+    }
+</div>

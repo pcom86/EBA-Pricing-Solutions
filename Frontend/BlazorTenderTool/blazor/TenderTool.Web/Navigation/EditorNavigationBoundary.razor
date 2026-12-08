@@ -1,0 +1,23 @@
+@using Microsoft.AspNetCore.Components.Routing
+@using TenderTool.Web.Navigation
+@implements IDisposable
+
+@code {
+    [Inject] private NavigationManager Navigation { get; set; } = default!;
+    [Inject] private EditorNavigationGuard Guard { get; set; } = default!;
+
+    private IDisposable? _registration;
+
+    protected override void OnInitialized() =>
+        _registration = Navigation.RegisterLocationChangingHandler(OnLocationChangingAsync);
+
+    private async ValueTask OnLocationChangingAsync(LocationChangingContext context)
+    {
+        if (!await Guard.CanLeaveAsync())
+        {
+            context.PreventNavigation();
+        }
+    }
+
+    public void Dispose() => _registration?.Dispose();
+}

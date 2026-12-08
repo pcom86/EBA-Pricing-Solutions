@@ -70,10 +70,8 @@ class QuoteResult:
 
     total_runtime_s: float | None = None
 
-    xlsx_path:    str | Path | None = None
-    parquet_path: str | Path | None = None
-    html_path:    str | Path | None = None
-    _db_load_started: bool = False
+    xlsx_path:    Path | None = None
+    parquet_path: Path | None = None
 
     def summary_text(self) -> str:
         lines: list[str] = [
@@ -285,7 +283,13 @@ def save_report(
     write_xlsx: bool = True,
     write_parquet: bool = True,
     write_html: bool = False,
+    persistence_callback: Callable[[str], None] | None = None,
 ) -> Path | str:
+    """Publish a report and optionally notify a thread-safe DB outcome callback.
+
+    The callback receives pending on the caller thread, then complete or failed
+    on the worker thread (or on the caller if the worker could not start).
+    """
     from reporting import write_pricing_report
     settings = get_settings()
     out_dir = output_directory(out_dir)
@@ -302,9 +306,9 @@ def save_report(
     fname_parts.append(ts)
 
     filename = "_".join(fname_parts)
-    xlsx_path: str | Path = join_location(out_dir, filename + ".xlsx")
-    parquet_path: str | Path = join_location(out_dir, filename + "_calc.parquet")
-    html_path: str | Path = join_location(out_dir, filename + ".html")
+    xlsx_path = join_location(out_dir, filename + ".xlsx")
+    parquet_path = join_location(out_dir, filename + "_calc.parquet")
+    html_path = join_location(out_dir, filename + ".html")
     if not is_s3(out_dir):
         xlsx_path, parquet_path, html_path = map(Path, (xlsx_path, parquet_path, html_path))
 
@@ -365,7 +369,7 @@ def save_report(
                         ctr_bundle=result.ctr_bundle,
                         scheme_name=result.scheme_name):
             from gap_pricing_gui import warm_state
-            warm_state.db_write_started()
+            outcome = "failed"
             try:
                 import pandas as pd
                 from pricing_engine.db_loader import load_run_to_db
@@ -380,33 +384,43 @@ def save_report(
                     assumption_snapshot_folder=ASSUMP_SNAP,
                 )
                 if db_summary["status"] == "success":
+                    outcome = "complete"
                     _t = db_summary.get("timing", {})
                     _breakdown = " | ".join(f"{k}={v:.2f}s" for k, v in _t.items())
                     logger.info(f"[db_loader] run {db_summary['run_id']} loaded "
                           f"({db_summary.get('rows', 0)} rows) -- {_breakdown}")
                 else:
-                    logger.info(f"[db_loader] load failed for {scheme_name}: {db_summary['error']}")
-            except Exception as e:  # noqa: BLE001 - DB load is best-effort; quote save must not fail
-                logger.warning(f"[db_loader] unexpected error (quote save unaffected): {e}")
+                    logger.warning(f"[db_loader] load failed for {scheme_name}: {db_summary['error']}")
+            except Exception:
+                logger.exception("[db_loader] unexpected error (report publication unaffected)")
             finally:
                 warm_state.db_write_finished()
                 warm_state.release_local_dir(str(local_dir))
+                if persistence_callback is not None:
+                    persistence_callback(outcome)
 
+        counted = False
         try:
+            if persistence_callback is not None:
+                persistence_callback("pending")
+            _warm_state_cleanup.db_write_started()
+            counted = True
             threading.Thread(target=_db_worker, name="gap-db-load", daemon=True).start()
         except Exception:
             result._db_load_started = False
+            if counted:
+                _warm_state_cleanup.db_write_finished()
             _warm_state_cleanup.register_local_dir(str(local_dir), 0)
-            raise
+            if persistence_callback is None:
+                raise
+            logger.exception("[db_loader] could not start database worker")
+            persistence_callback("failed")
 
     if write_xlsx:
-        saved_path = xlsx_path
-    elif write_html:
-        saved_path = html_path
-    else:
-        saved_path = parquet_path
-    logger.info("Report saved to %s", saved_path)
-    return saved_path
+        return xlsx_path
+    if write_html:
+        return html_path
+    return parquet_path
 
 
 def _slug(s: str) -> str:

@@ -1,0 +1,145 @@
+@using TenderTool.Domain.Benefits
+@using TenderTool.Web.Components.Validation
+
+<section class="tt-panel" aria-label="Premium Refund Option">
+    <div class="tt-section-heading">
+        <ValidationField Target='@Target("enabled")' Issues='@IssuesFor("enabled")' Context="validation">
+        <label class="form-check">
+            <input @attributes='validation.Attributes("form-check-input")'
+                   type="checkbox"
+                   checked="@_enabled"
+                   disabled="@Disabled"
+                   @onchange="ChangeEnabledAsync" />
+            <span class="form-check-label">Premium Refund Option</span>
+        </label>
+        </ValidationField>
+    </div>
+
+    @if (_enabled)
+    {
+        <FieldValidationSummary Issues="@_issues" />
+        <div class="row g-4" aria-label="Premium Refund settings">
+            <div class="col-lg-7">
+                <h2>Settings</h2>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <ValidationField Target='@Target("period")' Issues='@IssuesFor("period")' Context="validation">
+                        <label class="form-label" for="premium-refund-period">Period</label>
+                        <select id="premium-refund-period"
+                                @attributes='validation.Attributes("form-select")'
+                                value="@_period"
+                                disabled="@Disabled"
+                                @onchange="ChangePeriodAsync">
+                            <option value="" disabled></option>
+                            @foreach (var option in _periodOptions)
+                            {
+                                <option @key="option" value="@option">@option</option>
+                            }
+                        </select>
+                        </ValidationField>
+                    </div>
+                    <div class="col-md-6">
+                        <ValidationField Target='@Target("premium_definition")' Issues='@IssuesFor("premium_definition")' Context="validation">
+                        <label class="form-label" for="premium-refund-definition">Premium definition</label>
+                        <select id="premium-refund-definition"
+                                @attributes='validation.Attributes("form-select")'
+                                value="@_premiumDefinition"
+                                disabled="@Disabled"
+                                @onchange="ChangePremiumDefinitionAsync">
+                            <option value="" disabled></option>
+                            @foreach (var option in _premiumDefinitionOptions)
+                            {
+                                <option @key="option" value="@option">@option</option>
+                            }
+                        </select>
+                        </ValidationField>
+                    </div>
+                    <div class="col-md-6">
+                        <ValidationField Target='@Target("share_pct")' Issues='@IssuesFor("share_pct")' Context="validation">
+                        <label class="form-label" for="premium-refund-share">Share %</label>
+                        <select id="premium-refund-share"
+                                @attributes='validation.Attributes("form-select")'
+                                value="@_sharePct"
+                                disabled="@Disabled"
+                                @onchange="ChangeSharePctAsync">
+                            @foreach (var option in _sharePctOptions)
+                            {
+                                <option @key="option" value="@($"{option}%")">@($"{option}%")</option>
+                            }
+                        </select>
+                        </ValidationField>
+                    </div>
+                    <div class="col-md-6">
+                        <ValidationField Target='@Target("pct_of_premium")' Issues='@IssuesFor("pct_of_premium")' Context="validation">
+                        <label class="form-label" for="premium-refund-pct">% of premium</label>
+                        <select id="premium-refund-pct"
+                                @attributes='validation.Attributes("form-select")'
+                                value="@_pctOfPremium"
+                                disabled="@Disabled"
+                                @onchange="ChangePctOfPremiumAsync">
+                            @foreach (var option in _pctOfPremiumOptions)
+                            {
+                                <option @key="option" value="@($"{option}%")">@($"{option}%")</option>
+                            }
+                        </select>
+                        </ValidationField>
+                    </div>
+                    <div class="col-md-6">
+                        <ValidationField Target='@Target("losses_carried_forward")' Issues='@IssuesFor("losses_carried_forward")' Context="validation">
+                        <label class="form-label" for="premium-refund-lcf">Losses carried forward</label>
+                        <select id="premium-refund-lcf"
+                                @attributes='validation.Attributes("form-select")'
+                                value="@_lossesCarriedForward"
+                                disabled="@Disabled"
+                                @onchange="ChangeLossesCarriedForwardAsync">
+                            <option value="" disabled></option>
+                            @foreach (var option in _lossesCarriedForwardOptions)
+                            {
+                                <option @key="option" value="@option">@option</option>
+                            }
+                        </select>
+                        </ValidationField>
+                    </div>
+                    <div class="col-md-6">
+                        <ValidationField Target='@Target("pro_loading")' Issues='@IssuesFor("pro_loading")' Context="validation">
+                        <label class="form-label" for="premium-refund-loading">PRO loading</label>
+                        <div class="input-group">
+                            <input id="premium-refund-loading"
+                                   @attributes='validation.Attributes("form-control")'
+                                   type="number"
+                                   min="0"
+                                   max="100"
+                                   step="0.01"
+                                   value="@LoadingText"
+                                   disabled="@Disabled"
+                                   @onchange="ChangeLoadingAsync" />
+                            <span class="input-group-text">%</span>
+                        </div>
+                        </ValidationField>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-5" aria-label="PRO applies to">
+                <h2>PRO applies to</h2>
+                <div class="row g-2">
+                    @foreach (var code in ProProducts)
+                    {
+                        <div class="col-6" @key="code">
+                            <ValidationField Target='@Target($"applies.{code}")' Issues='@IssuesFor($"applies.{code}")' Context="validation">
+                            <label class="form-check">
+                                <input @attributes='validation.Attributes("form-check-input")'
+                                       type="checkbox"
+                                       checked="@IsApplicable(code)"
+                                       disabled="@Disabled"
+                                       @onchange="args => ChangeApplicabilityAsync(code, args)" />
+                                <span class="form-check-label">@(code)</span>
+                            </label>
+                            </ValidationField>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+</section>

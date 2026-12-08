@@ -15,6 +15,9 @@
   "database": {
     "enabled": false
   },
+  "pricing_persistence": {
+    "enabled": false
+  },
   "workers": {
     "pricing": 6,
     "reports": 3,

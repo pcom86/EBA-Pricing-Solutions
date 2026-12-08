@@ -1,0 +1,21 @@
+@using Microsoft.AspNetCore.Components.Forms
+
+<section class="tt-panel tt-import-panel" aria-label="Import tender JSON">
+    <h2>Import tender JSON</h2>
+    <p>Import replaces the current tender. Extracted products are not allocated to category slots.</p>
+    <label class="form-label" for="tender-json">Choose a UTF-8 tender JSON file</label>
+    <InputFile @key="_selectionVersion" id="tender-json" class="form-control" accept=".json,.txt"
+               disabled="@_busy" OnChange="SelectFile" />
+    <button type="button" class="btn btn-primary mt-2" disabled="@(_busy || _selected is null)" @onclick="ImportAsync">
+        Import tender
+    </button>
+    @if (_selected is not null)
+    {
+        <button type="button" class="btn btn-outline-secondary mt-2" disabled="@_busy" @onclick="Cancel">Cancel</button>
+    }
+    <p class="tt-feedback-status" role="status">@_status</p>
+    @if (_error is not null)
+    {
+        <div class="alert alert-danger" role="alert">@_error</div>
+    }
+</section>

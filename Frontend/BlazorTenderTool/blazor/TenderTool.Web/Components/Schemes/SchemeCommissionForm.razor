@@ -1,0 +1,52 @@
+@using TenderTool.Application.Schemes.Editing
+@using TenderTool.Domain.Schemes
+
+<section class="tt-form-section" aria-label="Commission">
+    <h2>Commission</h2>
+    <div class="tt-form-grid tt-scheme-commission-grid">
+    <SchemeChoice Id="scheme-scale" Label="Commission scale (country)" Value="@Value.ScaleCountry"
+                  Options="@Choices.Reference.CommissionScales.Select(o => o.Value).ToArray()"
+                  ValueChanged="v => Changed.InvokeAsync(Value with { ScaleCountry = v })" />
+    <div class="tt-form-field">
+    <label class="form-label" for="scheme-commission-percentage">% of commission applied</label>
+    <InputNumber id="scheme-commission-percentage" class="form-control" TValue="decimal?" step="any"
+                 @bind-Value:get="Value.PercentageApplied"
+                 @bind-Value:set="v => Changed.InvokeAsync(Value with { PercentageApplied = v })" />
+    <ValidationMessage For="() => Value.PercentageApplied" />
+    </div>
+    <div class="tt-checkbox-field">
+    <label class="form-check-label" for="scheme-initial">Initial commission</label>
+    <InputCheckbox id="scheme-initial" class="form-check-input" @bind-Value:get="Value.InitialCommission"
+                   @bind-Value:set="v => Changed.InvokeAsync(Value with { InitialCommission = v })" />
+    </div>
+    <div class="tt-checkbox-field">
+    <label class="form-check-label" for="scheme-collection">Collection commission</label>
+    <InputCheckbox id="scheme-collection" class="form-check-input" @bind-Value:get="Value.CollectionCommission"
+                   @bind-Value:set="v => Changed.InvokeAsync(Value with { CollectionCommission = v })" />
+    </div>
+    <div class="tt-form-field">
+    <label class="form-label" for="scheme-collection-fee">Collection fee % of API</label>
+    <InputNumber id="scheme-collection-fee" class="form-control" TValue="decimal?" step="any"
+                 @bind-Value:get="Value.CollectionFeePercentageOfApi"
+                 @bind-Value:set="v => Changed.InvokeAsync(Value with { CollectionFeePercentageOfApi = v })" />
+    <ValidationMessage For="() => Value.CollectionFeePercentageOfApi" />
+    </div>
+    <div class="tt-checkbox-field">
+    <label class="form-check-label" for="scheme-vat">Include VAT on commission</label>
+    <InputCheckbox id="scheme-vat" class="form-check-input" @bind-Value:get="Value.IncludeVat"
+                   @bind-Value:set="v => Changed.InvokeAsync(Value with { IncludeVat = v })" />
+    </div>
+    <div class="tt-checkbox-field">
+    <label class="form-check-label" for="scheme-stamp">Namibian stamp duty</label>
+    <InputCheckbox id="scheme-stamp" class="form-check-input" @bind-Value:get="Value.NamibianStampDuty"
+                   @bind-Value:set="v => Changed.InvokeAsync(Value with { NamibianStampDuty = v })" />
+    </div>
+    </div>
+    <SchemeCommissionPreview Bands="@Choices.CommissionBands" />
+</section>
+
+@code {
+    [Parameter, EditorRequired] public CommissionSettings Value { get; set; } = default!;
+    [Parameter, EditorRequired] public SchemeEditorOptions Choices { get; set; } = default!;
+    [Parameter] public EventCallback<CommissionSettings> Changed { get; set; }
+}

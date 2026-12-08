@@ -1,0 +1,47 @@
+@using TenderTool.Domain.Rules
+
+<section class="tt-panel" aria-label="Review member cleanup">
+    <h3 id="member-cleanup-title">Review suggested fixes and duplicates</h3>
+    <p>Changes apply only after confirmation. Unticked suggestions are recorded as rejected.</p>
+    @if (_suggestions.Count > 0)
+    {
+        <h4>Suggested fixes</h4>
+        <table class="table">
+            <thead><tr><th>Apply</th><th>Row</th><th>Field</th><th>Current</th><th>Suggested</th><th>Reason</th></tr></thead>
+            <tbody>
+                @foreach (var (key, suggestion) in _suggestions)
+                {
+                    <tr @key="key">
+                        <td><input type="checkbox" aria-label="@($"Apply {key.Field} suggestion for row {key.RowIndex + 1}")"
+                                   checked="@_accepted.Contains(key)" disabled="@Disabled"
+                                   @onchange="args => SetSuggestion(key, args)" /></td>
+                        <td>@(key.RowIndex + 1)</td><td>@key.Field</td><td>@suggestion.Current</td>
+                        <td>@suggestion.Proposed</td><td>@suggestion.Reason</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    @if (_duplicates.Count > 0)
+    {
+        <h4>Duplicate groups</h4>
+        <p>Select only the rows to remove.</p>
+        @foreach (var group in _duplicates)
+        {
+            <fieldset>
+                <legend>@group.Kind</legend>
+                @foreach (var index in group.Rows)
+                {
+                    var row = Editor.Rows(Sheet)[index];
+                    <label class="d-block">
+                        <input type="checkbox" checked="@_deleted.Contains(index)" disabled="@Disabled"
+                               @onchange="args => SetDeleted(index, args)" />
+                        Remove row @(index + 1): @row.Name (@row.MemberId)
+                    </label>
+                }
+            </fieldset>
+        }
+    }
+    <button type="button" class="btn btn-primary" disabled="@Disabled" @onclick="ApplyAsync">Apply cleanup</button>
+    <button type="button" class="btn btn-outline-secondary" disabled="@Disabled" @onclick="OnCancel">Cancel cleanup</button>
+</section>

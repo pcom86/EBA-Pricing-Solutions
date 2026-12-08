@@ -1,9 +1,9 @@
 # GAP Pricing Engine Developer Handover
 
-**Project:** EBA Pricing Solutions / GAP Pricing Engine  
-**Branch:** `Mohamed/sql-database-integration`  
-**Certified checkpoint:** `2501b69` (`Add reconciled golden pricing regression baseline`)  
-**Handover status:** Pricing-engine reconciliation complete and ready for software-development ownership  
+**Project:** EBA Pricing Solutions / GAP Pricing Engine
+**Branch:** `Mohamed/sql-database-integration`
+**Certified checkpoint:** `2501b69` (`Add reconciled golden pricing regression baseline`)
+**Handover status:** Pricing-engine reconciliation complete and ready for software-development ownership
 
 ## 1. Executive summary
 

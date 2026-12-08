@@ -1,0 +1,58 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TenderTool.Domain", "TenderTool.Domain\TenderTool.Domain.csproj", "{4F7CFBA7-377F-428D-8A47-49E74FC03164}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TenderTool.Application", "TenderTool.Application\TenderTool.Application.csproj", "{43466446-B8B2-4F0E-BFC4-E1D6813F1600}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TenderTool.Infrastructure", "TenderTool.Infrastructure\TenderTool.Infrastructure.csproj", "{91C7E109-7789-43C7-A87E-205561CC399E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TenderTool.Web", "TenderTool.Web\TenderTool.Web.csproj", "{4114025E-5355-473C-9FC1-128ADAD61711}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TenderTool.Tests", "TenderTool.Tests\TenderTool.Tests.csproj", "{BDA6F032-BDFC-4527-858A-C3850BF129CB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TenderTool.StateGraph", "TenderTool.StateGraph\TenderTool.StateGraph.csproj", "{D8DB6170-AB3E-43D7-824B-FB028635DDFD}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TenderTool.ReferenceBootstrap", "TenderTool.ReferenceBootstrap\TenderTool.ReferenceBootstrap.csproj", "{2E7486FB-7B98-4713-988C-5BB56118448A}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{4F7CFBA7-377F-428D-8A47-49E74FC03164}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4F7CFBA7-377F-428D-8A47-49E74FC03164}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4F7CFBA7-377F-428D-8A47-49E74FC03164}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4F7CFBA7-377F-428D-8A47-49E74FC03164}.Release|Any CPU.Build.0 = Release|Any CPU
+		{43466446-B8B2-4F0E-BFC4-E1D6813F1600}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{43466446-B8B2-4F0E-BFC4-E1D6813F1600}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{43466446-B8B2-4F0E-BFC4-E1D6813F1600}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{43466446-B8B2-4F0E-BFC4-E1D6813F1600}.Release|Any CPU.Build.0 = Release|Any CPU
+		{91C7E109-7789-43C7-A87E-205561CC399E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{91C7E109-7789-43C7-A87E-205561CC399E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{91C7E109-7789-43C7-A87E-205561CC399E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{91C7E109-7789-43C7-A87E-205561CC399E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4114025E-5355-473C-9FC1-128ADAD61711}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4114025E-5355-473C-9FC1-128ADAD61711}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4114025E-5355-473C-9FC1-128ADAD61711}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4114025E-5355-473C-9FC1-128ADAD61711}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BDA6F032-BDFC-4527-858A-C3850BF129CB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BDA6F032-BDFC-4527-858A-C3850BF129CB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BDA6F032-BDFC-4527-858A-C3850BF129CB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BDA6F032-BDFC-4527-858A-C3850BF129CB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D8DB6170-AB3E-43D7-824B-FB028635DDFD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D8DB6170-AB3E-43D7-824B-FB028635DDFD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D8DB6170-AB3E-43D7-824B-FB028635DDFD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D8DB6170-AB3E-43D7-824B-FB028635DDFD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2E7486FB-7B98-4713-988C-5BB56118448A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2E7486FB-7B98-4713-988C-5BB56118448A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2E7486FB-7B98-4713-988C-5BB56118448A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2E7486FB-7B98-4713-988C-5BB56118448A}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

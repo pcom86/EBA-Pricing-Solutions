@@ -1,0 +1,18 @@
+@inject TenderTool.Application.Benefits.BenefitCategoryCopyAction CopyAction
+@inject ILogger<BenefitCategoryCopyControl> Logger
+
+<button type="button" class="btn btn-outline-primary tt-benefit-copy-next"
+        disabled="@(Disabled || _busy || Target is null)" @onclick="CopyAsync">
+    @if (Target is { } target)
+    {
+        <text>Copy to next category -&gt; @Label(target)</text>
+    }
+    else
+    {
+        <text>Copy to next category</text>
+    }
+</button>
+@if (_error is not null)
+{
+    <p class="alert alert-danger tt-benefit-copy-error" role="alert">@_error</p>
+}

@@ -1,0 +1,31 @@
+@using System.Globalization
+@using TenderTool.Application.Schemes
+
+<section aria-label="Resolved commission bands" class="tt-commission-preview">
+    <h3>Resolved commission bands</h3>
+    @if (Bands.Count == 0)
+    {
+        <p>No commission band data for this combination.</p>
+    }
+    @foreach (var band in Bands)
+    {
+        <p @key="band.Id">@Describe(band)</p>
+    }
+</section>
+
+@code {
+    [Parameter] public IReadOnlyList<CommissionBand> Bands { get; set; } = [];
+
+    private static string Describe(CommissionBand band)
+    {
+        var percentage = (band.Rate * 100).ToString("F2", CultureInfo.InvariantCulture) + "%";
+        if (band.Threshold is not { } threshold)
+        {
+            return $"{percentage}  of balance";
+        }
+
+        var amount = decimal.Round(threshold, 0, MidpointRounding.ToEven)
+            .ToString("N0", CultureInfo.InvariantCulture);
+        return $"{percentage}  of {(band.BandNumber == 1 ? "first" : "next")} R{amount}";
+    }
+}

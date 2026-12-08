@@ -86,6 +86,9 @@ The application validates readable directories and probes output/cache/staging
 writability. GUI single saves report publication errors to the user, and batch
 completion now waits for reports in its background worker. This does not make
 multi-file exports transactional, nor redesign shutdown during active pricing.
+Single-quote report publication and database persistence are separate: when
+database loading is enabled, the GUI shows its pending and final state. Closing
+the window waits for pending single-quote database work to finish.
 
 On Linux, CTRs from filesystems identified as network-backed by
 `/proc/self/mountinfo` (including NFS, CIFS/SMB, SSHFS, and Ceph mounts) are

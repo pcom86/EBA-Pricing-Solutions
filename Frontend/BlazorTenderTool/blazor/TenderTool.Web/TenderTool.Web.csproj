@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <ProjectReference Include="..\TenderTool.Domain\TenderTool.Domain.csproj" />
+    <ProjectReference Include="..\TenderTool.Application\TenderTool.Application.csproj" />
+    <ProjectReference Include="..\TenderTool.Infrastructure\TenderTool.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+</Project>

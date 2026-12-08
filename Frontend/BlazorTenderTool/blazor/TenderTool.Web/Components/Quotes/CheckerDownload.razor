@@ -1,0 +1,15 @@
+<section class="tt-panel" aria-label="Checker package">
+    <h2>Checker package</h2>
+    <p>The checker package contains sensitive member data. It does not include final pricing results.</p>
+    <button type="button" class="btn btn-outline-primary" disabled="@_busy" @onclick="DownloadAsync">
+        Download checker package
+    </button>
+    @if (_status is not null)
+    {
+        <p role="status">@_status</p>
+    }
+    @if (_error is not null)
+    {
+        <p role="alert">@_error</p>
+    }
+</section>

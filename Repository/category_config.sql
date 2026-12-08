@@ -1,37 +1,17 @@
-USE [GapPricingPoC]
-GO
-/****** Object:  Table [dbo].[category_config]    Script Date: 11/14/2026 10:12:51 AM ******/
-SET ANSI_NULLS ON
-GO
-SET QUOTED_IDENTIFIER ON
-GO
-CREATE TABLE [dbo].[category_config](
-	[scheme_id] [uniqueidentifier] NOT NULL,
-	[product] [nvarchar](100) NOT NULL,
-	[variant] [nvarchar](100) NOT NULL,
-	[category_number] [int] NOT NULL,
-	[category_name] [nvarchar](200) NULL,
-	[category_flag] [float] NULL,
-	[cover_type] [nvarchar](100) NULL,
-	[benefit_multiple] [float] NULL,
-	[fields] [nvarchar](max) NOT NULL,
- CONSTRAINT [PK_category_config_v2] PRIMARY KEY CLUSTERED 
-(
-	[scheme_id] ASC,
-	[product] ASC,
-	[variant] ASC,
-	[category_number] ASC
-)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
-) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
-GO
-ALTER TABLE [dbo].[category_config] ADD  DEFAULT ('{}') FOR [fields]
-GO
-ALTER TABLE [dbo].[category_config]  WITH CHECK ADD  CONSTRAINT [FK_category_config_v2_scheme] FOREIGN KEY([scheme_id])
-REFERENCES [dbo].[scheme] ([scheme_id])
-GO
-ALTER TABLE [dbo].[category_config] CHECK CONSTRAINT [FK_category_config_v2_scheme]
-GO
-ALTER TABLE [dbo].[category_config]  WITH CHECK ADD  CONSTRAINT [CK_category_config_v2_json] CHECK  ((isjson([fields])=(1)))
-GO
-ALTER TABLE [dbo].[category_config] CHECK CONSTRAINT [CK_category_config_v2_json]
-GO
+CREATE TABLE IF NOT EXISTS pricing.category_config (
+    category_config_id uuid NOT NULL CONSTRAINT DF_category_config_id DEFAULT gen_random_uuid(),
+    quote_product_id uuid NOT NULL,
+    scheme_category_id uuid NOT NULL,
+    member_type_code varchar(50) NULL,
+    benefit_type_code varchar(50) NULL,
+    config_json jsonb NOT NULL,
+    config_schema_version varchar(30) NOT NULL,
+    config_hash char(64) NOT NULL,
+    created_at timestamp with time zone NOT NULL CONSTRAINT DF_category_config_created DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT PK_category_config PRIMARY KEY (category_config_id),
+    CONSTRAINT UQ_category_config UNIQUE (quote_product_id, scheme_category_id),
+    CONSTRAINT FK_category_config_product FOREIGN KEY (quote_product_id) REFERENCES pricing.quote_product(quote_product_id),
+    CONSTRAINT FK_category_config_category FOREIGN KEY (scheme_category_id) REFERENCES pricing.scheme_category(scheme_category_id),
+    CONSTRAINT CK_category_config_json CHECK (jsonb_typeof(config_json) IN ('object', 'array')),
+    CONSTRAINT CK_category_config_hash CHECK (config_hash !~ '[^0-9A-Fa-f]' AND length(config_hash) = 64)
+);

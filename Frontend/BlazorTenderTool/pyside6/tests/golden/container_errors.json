@@ -1,0 +1,77 @@
+{
+ "change_count": {
+  "cause": null,
+  "message": "state_persistence: damaged version-3 lineage entry",
+  "raised": "ValueError"
+ },
+ "change_file_missing": {
+  "cause": null,
+  "message": "state_persistence: damaged version-3 lineage entry",
+  "raised": "ValueError"
+ },
+ "initial_hash_mismatch": {
+  "cause": null,
+  "message": "state_persistence: damaged version-3 lineage entry",
+  "raised": "ValueError"
+ },
+ "initial_meta_missing": {
+  "cause": null,
+  "message": "state_persistence: damaged version-3 lineage entry",
+  "raised": "ValueError"
+ },
+ "lineage_quote_out_of_range": {
+  "cause": null,
+  "message": "state_persistence: damaged version-3 lineage entry",
+  "raised": "ValueError"
+ },
+ "lineage_schema_2": {
+  "cause": null,
+  "message": "state_persistence: invalid lineage index schema_version; supported version is 1",
+  "raised": "ValueError"
+ },
+ "member_file_missing": {
+  "cause": "KeyError",
+  "message": "state_persistence: damaged container, member entry {'quote': 0, 'sheet': 'Member Data', 'file': 'members/q0_s0.parquet', 'rows': 40} (KeyError: \"There is no item named 'members/q0_s0.parquet' in the archive\")",
+  "raised": "ValueError"
+ },
+ "member_quote_out_of_range": {
+  "cause": "IndexError",
+  "message": "state_persistence: damaged container, member entry {'quote': 99, 'sheet': 'Member Data', 'file': 'members/q0_s0.parquet', 'rows': 40} (IndexError: list index out of range)",
+  "raised": "ValueError"
+ },
+ "member_row_count": {
+  "cause": null,
+  "message": "members/q0_s0.parquet has 40 rows, expected 41",
+  "raised": "ValueError"
+ },
+ "missing_payload": {
+  "cause": null,
+  "message": "'payload'",
+  "raised": "KeyError"
+ },
+ "no_lineage_index": {
+  "cause": null,
+  "message": "state_persistence: unreadable lineage index",
+  "raised": "ValueError"
+ },
+ "no_state_entry": {
+  "cause": "KeyError",
+  "message": "state_persistence: not a readable save container (KeyError: \"There is no item named 'state.json' in the archive\")",
+  "raised": "ValueError"
+ },
+ "not_a_zip": {
+  "cause": "BadZipFile",
+  "message": "state_persistence: not a readable save container (BadZipFile: File is not a zip file)",
+  "raised": "ValueError"
+ },
+ "state_not_json": {
+  "cause": "JSONDecodeError",
+  "message": "state_persistence: not a readable save container (JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1))",
+  "raised": "ValueError"
+ },
+ "unsupported_version": {
+  "cause": null,
+  "message": "state_persistence: container format version 9 is not supported by this app (supports versions 2 and 3).",
+  "raised": "ValueError"
+ }
+}

@@ -1,0 +1,106 @@
+.quote-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: var(--tt-quote-bar-height);
+    min-height: var(--tt-quote-bar-height);
+    padding: 8px 14px;
+    border-bottom: 1px solid var(--tt-border);
+    background: var(--tt-surface);
+    overflow-x: auto;
+    position: sticky;
+    top: var(--tt-header-height);
+    z-index: 9;
+}
+
+.shell-file-actions,
+.quote-tabs,
+.quote-management {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.quote-tabs {
+    flex: 1;
+    min-width: max-content;
+}
+
+.shell-action,
+.quote-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--tt-input-height);
+    border: 1px solid var(--tt-control-border);
+    border-radius: var(--tt-pill-radius);
+    padding: 5px 14px;
+    background: var(--tt-surface);
+    color: var(--tt-text);
+    font: inherit;
+    line-height: 1.25;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.shell-action:hover,
+.quote-tab:hover:not(:disabled) {
+    background: var(--tt-surface-alt);
+    color: var(--tt-text);
+}
+
+.shell-action-primary,
+.quote-tab.active {
+    border-color: var(--tt-primary);
+    background: var(--tt-primary);
+    color: white;
+}
+
+.shell-action-primary:hover {
+    border-color: var(--tt-primary-hover);
+    background: var(--tt-primary-hover);
+    color: white;
+}
+
+.quote-tab:disabled:not(.active),
+.shell-action:disabled {
+    color: var(--tt-muted);
+    border-color: var(--tt-border);
+    cursor: default;
+}
+
+.quote-status,
+.quote-error {
+    margin: 0;
+    padding: 5px 14px;
+    background: var(--tt-surface);
+    color: var(--tt-secondary);
+    font-size: 0.8rem;
+}
+
+.quote-error {
+    color: var(--tt-danger);
+}
+
+@media (max-width: 800px) {
+    .quote-bar {
+        align-items: flex-start;
+        flex-wrap: wrap;
+        height: auto;
+        min-height: var(--tt-quote-bar-height);
+        position: relative;
+        top: auto;
+        z-index: auto;
+    }
+
+    .quote-tabs {
+        order: 3;
+        flex-basis: 100%;
+        overflow-x: auto;
+    }
+
+    .quote-management {
+        margin-left: auto;
+    }
+}

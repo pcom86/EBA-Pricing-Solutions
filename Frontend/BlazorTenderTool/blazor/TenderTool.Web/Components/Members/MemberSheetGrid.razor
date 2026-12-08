@@ -1,0 +1,108 @@
+@using TenderTool.Domain.Rules
+@using TenderTool.Domain.Validation
+
+<div @ref="_grid" class="tt-member-grid">
+    <p class="tt-member-paste-error" data-paste-error role="alert" hidden></p>
+    @{
+        var memberCount = Rows.Count(row => !row.IsBlank());
+    }
+    <div class="tt-member-grid-toolbar">
+        <p role="status">@memberCount member@(memberCount == 1 ? "" : "s")</p>
+        <button type="button" class="btn btn-outline-primary" disabled="@(Disabled || OnlyAttention)" @onclick="AddRowAsync">Add row</button>
+    </div>
+    @if (OnlyAttention)
+    {
+        <p class="tt-member-filter-note">Turn off the attention filter to add a row.</p>
+    }
+    <div class="table-responsive">
+        <table class="table table-sm tt-member-table" aria-label="@Sheet">
+            <thead>
+                <tr>
+                    <th scope="col">Row</th>
+                    @foreach (var column in Columns)
+                    {
+                        <th scope="col">@column.Header</th>
+                    }
+                    <th scope="col">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <Virtualize Items="@IndexedRows" Context="item" SpacerElement="tr">
+                    @{ var rowIndex = item.Index; var row = item.Row; }
+                    <tr @key="row" data-position="@item.Position">
+                        <th scope="row">@(rowIndex + 1)</th>
+                        @for (var indexColumn = 0; indexColumn < Columns.Count; indexColumn++)
+                        {
+                            var columnIndex = indexColumn;
+                            var column = Columns[indexColumn];
+                            var value = InputValue(row, columnIndex, Editor.Display(row, column));
+                            var choices = Choices(column);
+                            var validation = ValidationFor(row, column, rowIndex, columnIndex);
+                            var issue = validation.Issues.LastOrDefault(item => item.Severity == ValidationSeverity.Error)
+                                ?? validation.Issues.LastOrDefault();
+                            <td data-row="@rowIndex" data-column="@columnIndex" data-editable="@(Editable(column) ? "true" : "false")" tabindex="-1"
+                                class="@(issue is null ? null : issue.Severity == ValidationSeverity.Error ? "table-danger" : "table-warning")"
+                                title="@issue?.Message">
+                                @if (issue is not null)
+                                {
+                                    <span id="@($"member-validation-{rowIndex}-{columnIndex}")" class="visually-hidden">@string.Join(" ", validation.Issues.Select(item => item.Message))</span>
+                                }
+                                @if (!Editable(column))
+                                {
+                                    <span>@value</span>
+                                }
+                                else if (choices is not null)
+                                {
+                                    <select @attributes='validation.Attributes("tt-member-cell-input")' aria-label="@($"{column.Header} row {rowIndex + 1}")"
+                                            data-row="@rowIndex" data-column="@columnIndex"
+                                            disabled="@Disabled" value="@value"
+                                            @onkeydown="args => ClearChoiceAsync(rowIndex, columnIndex, args)"
+                                            @onchange="args => EditAsync(rowIndex, columnIndex, args)">
+                                        @if (!choices.Contains(value, StringComparer.Ordinal))
+                                        {
+                                            <option value="@value" disabled>@value</option>
+                                        }
+                                        @foreach (var choice in choices)
+                                        {
+                                            <option @key="choice" value="@choice">@choice</option>
+                                        }
+                                    </select>
+                                }
+                                else
+                                {
+                                    <input @attributes='validation.Attributes("tt-member-cell-input")' aria-label="@($"{column.Header} row {rowIndex + 1}")"
+                                           data-row="@rowIndex" data-column="@columnIndex"
+                                           disabled="@Disabled" value="@value"
+                                           @oninput="_inputEvents.Stage(args => StageInputAsync(row, columnIndex, args))"
+                                           @onchange="args => EditAsync(rowIndex, columnIndex, args)" />
+                                }
+                            </td>
+                        }
+                        <td class="tt-member-row-actions"><button type="button" class="btn btn-outline-danger" disabled="@(Disabled || _pendingRemoval is not null)"
+                                    @onclick="() => RequestRemovalAsync(rowIndex)">Remove</button></td>
+                    </tr>
+                </Virtualize>
+            </tbody>
+        </table>
+    </div>
+    @if (_pendingRemoval is not null)
+    {
+        <div class="modal-backdrop fade show" aria-hidden="true"></div>
+        <div class="modal fade show d-block tt-dialog tt-members-dialog" role="dialog" aria-modal="true" aria-labelledby="remove-member-row-title" tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2 class="modal-title fs-5" id="remove-member-row-title">Remove member row</h2>
+                    </div>
+                    <div class="modal-body">
+                        <p>Delete row @(_pendingRemoval.Value + 1) with data? This cannot be undone.</p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline-secondary" disabled="@Disabled" @onclick="CancelRemoval">Cancel</button>
+                        <button type="button" class="btn btn-outline-danger" disabled="@Disabled" @onclick="ConfirmRemovalAsync">Delete row</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

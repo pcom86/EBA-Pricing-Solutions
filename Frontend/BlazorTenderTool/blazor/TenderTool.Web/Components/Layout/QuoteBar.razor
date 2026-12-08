@@ -1,0 +1,113 @@
+@using TenderTool.Application.Quotes
+@using TenderTool.Web.Components.Quotes
+
+<section class="quote-bar" aria-label="Quote controls">
+    <nav class="shell-file-actions" aria-label="Tender file actions">
+        <a class="shell-action shell-action-primary" href="/#import-json">Import JSON</a>
+        <a class="shell-action" href="/quotes#ctr-download">Save CTR</a>
+    </nav>
+
+    <div class="quote-tabs" role="group" aria-label="Active quote">
+        @for (var index = 0; index < Quotes.Quotes.Count; index++)
+        {
+            var quoteIndex = index;
+            var quote = Quotes.Quotes[index];
+            var active = quoteIndex == Quotes.ActiveIndex;
+            <button type="button"
+                    class="quote-tab @(active ? "active" : null)"
+                    @key="quote"
+                    aria-pressed="@active"
+                    disabled="@(_busy || active)"
+                    @onclick="() => SwitchQuoteAsync(quoteIndex)">
+                @quote.Name
+            </button>
+        }
+    </div>
+
+    <div class="quote-management" aria-label="Manage active quote">
+        <button type="button" class="shell-action" disabled="@_busy"
+                @onclick="OpenRenameDialog">Rename</button>
+        <button type="button" class="shell-action" disabled="@(_busy || Quotes.Quotes.Count <= 1)"
+                @onclick="OpenDeleteDialog">Delete</button>
+        <button type="button" class="shell-action" disabled="@(_busy || !Quotes.CanAddQuote)"
+                @onclick="OpenPortDialog">New quote</button>
+    </div>
+</section>
+
+@if (!string.IsNullOrWhiteSpace(_status))
+{
+    <p class="quote-status tt-feedback-status" role="status">@_status</p>
+}
+@if (_error is not null)
+{
+    <div class="quote-error alert alert-danger" role="alert">@_error</div>
+}
+
+@if (_showPortDialog)
+{
+    <QuotePortDialog Quotes="@Quotes.Quotes"
+                     Busy="@_busy"
+                     Error="@_error"
+                     OnCreate="CreatePortedQuote"
+                     OnCancel="ClosePortDialog" />
+}
+@if (_showRenameDialog)
+{
+    <div class="modal-backdrop fade show" aria-hidden="true"></div>
+    <div class="modal fade show d-block tt-dialog" role="dialog" aria-modal="true"
+         aria-labelledby="rename-quote-title" tabindex="-1" @onkeydown="HandleRenameKeyDown">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title fs-5" id="rename-quote-title">Rename quote</h2>
+                    <button type="button" class="btn-close" aria-label="Close" disabled="@_busy"
+                            @onclick="CloseRenameDialog"></button>
+                </div>
+                <div class="modal-body">
+                    @if (_error is not null)
+                    {
+                        <div class="alert alert-danger" role="alert">@_error</div>
+                    }
+                    <label class="form-label" for="quote-name">Quote name</label>
+                    <input id="quote-name" class="form-control" @bind="_quoteName"
+                           @bind:event="oninput" disabled="@_busy" />
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" disabled="@_busy"
+                            @onclick="CloseRenameDialog">Cancel</button>
+                    <button type="button" class="btn btn-primary" disabled="@_busy"
+                            @onclick="RenameQuoteAsync">Rename</button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+@if (_showDeleteDialog)
+{
+    <div class="modal-backdrop fade show" aria-hidden="true"></div>
+    <div class="modal fade show d-block tt-dialog" role="dialog" aria-modal="true"
+         aria-labelledby="delete-quote-title" tabindex="-1" @onkeydown="HandleDeleteKeyDown">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title fs-5" id="delete-quote-title">Delete quote</h2>
+                    <button type="button" class="btn-close" aria-label="Close" disabled="@_busy"
+                            @onclick="CloseDeleteDialog"></button>
+                </div>
+                <div class="modal-body">
+                    @if (_error is not null)
+                    {
+                        <div class="alert alert-danger" role="alert">@_error</div>
+                    }
+                    Delete “@Quotes.ActiveQuote.Name”? This cannot be undone.
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" disabled="@_busy"
+                            @onclick="CloseDeleteDialog">Cancel</button>
+                    <button type="button" class="btn btn-outline-danger" disabled="@_busy"
+                            @onclick="DeleteQuoteAsync">Delete quote</button>
+                </div>
+            </div>
+        </div>
+    </div>
+}

@@ -1,0 +1,17 @@
+@using TenderTool.Domain.Rules
+
+<section class="tt-panel" aria-label="Copy master to product sheets">
+    <h3 id="member-sheet-copy-title">Copy master to product sheets</h3>
+    <p>Selected product sheets will be replaced. Disability claimants are excluded; the spouse sheet includes only married members.</p>
+    <button type="button" class="btn btn-outline-secondary" disabled="@Disabled" @onclick="SelectAll">Select all</button>
+    <button type="button" class="btn btn-outline-secondary" disabled="@Disabled" @onclick="SelectNone">Select none</button>
+    @foreach (var family in MemberData.FamilyCodes)
+    {
+        <label class="d-block">
+            <input type="checkbox" checked="@_selected.Contains(family)" disabled="@Disabled"
+                   @onchange="args => SetFamily(family, args)" /> @family
+        </label>
+    }
+    <button type="button" class="btn btn-primary" disabled="@Disabled" @onclick="CopyAsync">Copy selected sheets</button>
+    <button type="button" class="btn btn-outline-secondary" disabled="@Disabled" @onclick="OnCancel">Cancel copy</button>
+</section>

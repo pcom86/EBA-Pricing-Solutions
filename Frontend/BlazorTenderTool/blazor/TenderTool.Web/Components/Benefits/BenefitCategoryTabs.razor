@@ -1,0 +1,30 @@
+@using System.Globalization
+@using TenderTool.Domain.Categories
+
+<div class="tt-benefit-category-tabs" role="group" aria-label="Allocated categories">
+    @foreach (var category in Categories)
+    {
+        var selected = category.Id.Value == SelectedCategoryCode;
+        <button @key="category.Id"
+                type="button"
+                class="tt-benefit-category-tab"
+                aria-pressed="@(selected ? "true" : "false")"
+                disabled="@Disabled"
+                @onclick="() => SelectCategoryAsync(category)">
+            @(string.IsNullOrEmpty(category.Name) ? $"Category {category.Id.Value}" : category.Name)
+        </button>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired] public IReadOnlyList<Category> Categories { get; set; } = [];
+    [Parameter] public int? SelectedCategoryCode { get; set; }
+    [Parameter] public bool Disabled { get; set; }
+    [Parameter, EditorRequired] public EventCallback<ChangeEventArgs> SelectionChanged { get; set; }
+
+    private Task SelectCategoryAsync(Category category) =>
+        SelectionChanged.InvokeAsync(new ChangeEventArgs
+        {
+            Value = category.Id.Value.ToString(CultureInfo.InvariantCulture)
+        });
+}

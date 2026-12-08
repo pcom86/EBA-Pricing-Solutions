@@ -1,7 +1,7 @@
 
 from __future__ import annotations
 
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 import polars as pl
@@ -42,7 +42,7 @@ def build_meta_rows(
         if all_results[pkey] is not None and all_results[pkey].height > 0
     )
 
-    generated_at = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+    generated_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
     ctr_path_str = str(ctr_path) if ctr_path is not None else ""
 

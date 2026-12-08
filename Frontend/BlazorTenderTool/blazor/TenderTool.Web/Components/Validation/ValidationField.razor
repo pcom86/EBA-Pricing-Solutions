@@ -1,0 +1,14 @@
+@using TenderTool.Domain.Validation
+@using TenderTool.Web.Validation
+@implements IDisposable
+
+@ChildContent(_context)
+@if (_context.Issues.Count > 0)
+{
+    <ul id="@_descriptionId" class="tt-validation-messages" aria-live="polite">
+        @foreach (var issue in _context.Issues)
+        {
+            <li class="@(issue.Severity == ValidationSeverity.Error ? "tt-validation-error" : "tt-validation-warning")">@issue.Message</li>
+        }
+    </ul>
+}

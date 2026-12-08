@@ -1,0 +1,22 @@
+CREATE TABLE IF NOT EXISTS pricing.quote_product (
+    quote_product_id uuid NOT NULL CONSTRAINT DF_quote_product_id DEFAULT gen_random_uuid(),
+    quote_version_id uuid NOT NULL,
+    product_id int NOT NULL,
+    product_variant_id smallint NULL,
+    is_priced boolean NOT NULL CONSTRAINT DF_quote_product_priced DEFAULT TRUE,
+    experience_rated boolean NOT NULL CONSTRAINT DF_quote_product_exp DEFAULT FALSE,
+    expressed_over_gla boolean NULL,
+    policy_code varchar(50) NULL,
+    rating_code varchar(50) NULL,
+    config_json jsonb NOT NULL CONSTRAINT DF_quote_product_json DEFAULT '{}'::jsonb,
+    config_schema_version varchar(30) NOT NULL,
+    config_hash char(64) NOT NULL,
+    created_at timestamp with time zone NOT NULL CONSTRAINT DF_quote_product_created DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT PK_quote_product PRIMARY KEY (quote_product_id),
+    CONSTRAINT UQ_quote_product UNIQUE (quote_version_id, product_id, product_variant_id),
+    CONSTRAINT FK_quote_product_version FOREIGN KEY (quote_version_id) REFERENCES pricing.quote_version(quote_version_id),
+    CONSTRAINT FK_quote_product_product FOREIGN KEY (product_id) REFERENCES pricing.product(product_id),
+    CONSTRAINT FK_quote_product_variant FOREIGN KEY (product_variant_id) REFERENCES pricing.product_variant(product_variant_id),
+    CONSTRAINT CK_quote_product_json CHECK (jsonb_typeof(config_json) IN ('object', 'array')),
+    CONSTRAINT CK_quote_product_hash CHECK (config_hash !~ '[^0-9A-Fa-f]' AND length(config_hash) = 64)
+);

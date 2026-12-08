@@ -1,20 +1,10 @@
-USE [GapPricingPoC]
-GO
-/****** Object:  Table [dbo].[case_]    Script Date: 11/14/2026 10:12:51 AM ******/
-SET ANSI_NULLS ON
-GO
-SET QUOTED_IDENTIFIER ON
-GO
-CREATE TABLE [dbo].[case_](
-	[case_id] [uniqueidentifier] NOT NULL,
-	[chorus_quote_number] [nvarchar](20) NULL,
-	[chorus_gapq] [nvarchar](20) NULL,
-	[created_at] [datetime2](7) NOT NULL,
-PRIMARY KEY CLUSTERED 
-(
-	[case_id] ASC
-)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
-) ON [PRIMARY]
-GO
-ALTER TABLE [dbo].[case_] ADD  DEFAULT (sysutcdatetime()) FOR [created_at]
-GO
+CREATE TABLE IF NOT EXISTS pricing.case_ (
+    case_id uuid NOT NULL CONSTRAINT DF_case_id DEFAULT gen_random_uuid(),
+    chorus_quote_number varchar(30) NULL,
+    chorus_gapq varchar(30) NULL,
+    tender_number varchar(50) NULL,
+    created_at timestamp with time zone NOT NULL CONSTRAINT DF_case_created DEFAULT CURRENT_TIMESTAMP,
+    created_by uuid NULL,
+    CONSTRAINT PK_case PRIMARY KEY (case_id),
+    CONSTRAINT FK_case_created_by FOREIGN KEY (created_by) REFERENCES pricing.staff(staff_id)
+);

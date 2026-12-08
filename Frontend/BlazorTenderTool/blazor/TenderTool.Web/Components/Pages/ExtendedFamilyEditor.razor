@@ -1,0 +1,48 @@
+@page "/benefits/extended-family"
+@page "/benefits/extended-family-cover"
+@using TenderTool.Domain.Categories
+@using TenderTool.Web.Components.Benefits
+
+<PageTitle>Extended Family Cover | Tender Tool</PageTitle>
+<TenderTool.Web.Components.Layout.EditorNavigationRegistration Prepare="WaitForSaveAsync" />
+
+<div class="tt-page tt-benefit-editor">
+    <header class="tt-page-header">
+        <div>
+            <p class="tt-eyebrow">Quote benefits</p>
+            <h1>Extended Family Cover</h1>
+            <p class="text-muted">Edit details for allocated categories in the active quote.</p>
+        </div>
+        <button class="btn btn-outline-primary" disabled="@_busy" @onclick="RetrySaveAsync">Retry local save</button>
+    </header>
+    <p role="status">@_status</p>
+    @if (_error is not null)
+    {
+        <div class="alert alert-danger" role="alert">@_error</div>
+    }<section class="tt-panel tt-benefit-content" aria-label="Extended Family categories">
+        @if (_categories.Count == 0)
+        {
+            <p role="status">Not allocated to any category yet — tick some on the Setup page.</p>
+        }
+        else
+        {
+            <div class="tt-benefit-category-row">
+                <TenderTool.Web.Components.Benefits.BenefitCategoryTabs
+                    Categories="@_categories" SelectedCategoryCode="@_selectedCategoryCode"
+                    Disabled="@_busy" SelectionChanged="SelectCategoryAsync" />
+                <BenefitCategoryCopyControl ProductCode="@CopyProductCode" SourceCode="@_selectedCategoryCode"
+                                            Disabled="@_busy" Prepare="WaitForSaveAsync"
+                                            Execute="RunAsync" Copied="CopyCompletedAsync" />
+            </div>
+            @if (_selectedCategoryCode is { } code)
+            {
+                <h2 class="tt-benefit-section-heading">Benefit structure</h2>
+                <ExtendedFamilyDetailEditor @ref="_detail" CategoryId="new CategoryId(code)" />
+            }
+        }
+    </section>
+    <nav class="tt-actions" aria-label="Quote navigation">
+        <a class="btn btn-outline-primary" href="/quotes">Quotes</a>
+        <a class="btn btn-outline-primary" href="/scheme">Scheme</a>
+    </nav>
+</div>

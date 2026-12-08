@@ -1,0 +1,232 @@
+{
+ "entries": [
+  [
+   "state.json",
+   8
+  ],
+  [
+   "lineage/index.json",
+   8
+  ],
+  [
+   "members/q0_s0.parquet",
+   0
+  ],
+  [
+   "members/q0_s1.parquet",
+   0
+  ],
+  [
+   "members/q0_s2.parquet",
+   0
+  ],
+  [
+   "members/q0_s3.parquet",
+   0
+  ],
+  [
+   "members/q0_s4.parquet",
+   0
+  ],
+  [
+   "members/q0_s5.parquet",
+   0
+  ],
+  [
+   "lineage/initial/dataset_122ba92aaf1d410193a44bd5a8da6358.parquet",
+   0
+  ],
+  [
+   "lineage/changes/q0.parquet",
+   0
+  ],
+  [
+   "members/q1_s0.parquet",
+   0
+  ],
+  [
+   "members/q1_s1.parquet",
+   0
+  ],
+  [
+   "members/q1_s2.parquet",
+   0
+  ],
+  [
+   "members/q1_s3.parquet",
+   0
+  ],
+  [
+   "members/q1_s4.parquet",
+   0
+  ],
+  [
+   "members/q1_s5.parquet",
+   0
+  ],
+  [
+   "lineage/changes/q1.parquet",
+   0
+  ]
+ ],
+ "lineage_index": {
+  "initial_datasets": [
+   {
+    "file": "lineage/initial/dataset_<hex>.parquet",
+    "imported_at": "<timestamp>",
+    "initial_hash": "<hex>",
+    "initial_row_count": 40,
+    "source_dataset_id": "dataset_<hex>",
+    "source_name": "synthetic_census.csv",
+    "source_type": "csv"
+   }
+  ],
+  "quote_lineage": [
+   {
+    "change_count": 1,
+    "changes_file": "lineage/changes/q0.parquet",
+    "created_at": "<timestamp>",
+    "derived_from_dataset_id": null,
+    "final_snapshot": {
+     "capture_reason": "durable_save",
+     "captured_at": "<timestamp>",
+     "member_book_hash": "<hex>",
+     "quote_dataset_id": "quote_dataset_<hex>",
+     "sheet_hashes": {
+      "Member Data": "<hex>",
+      "Member Data - FC": "<hex>",
+      "Member Data - GIP": "<hex>",
+      "Member Data - GLA": "<hex>",
+      "Member Data - SP": "<hex>",
+      "Member Data - TIP": "<hex>"
+     },
+     "sheet_row_counts": {
+      "Member Data": 40,
+      "Member Data - FC": 0,
+      "Member Data - GIP": 0,
+      "Member Data - GLA": 0,
+      "Member Data - SP": 0,
+      "Member Data - TIP": 0
+     },
+     "source_dataset_id": "dataset_<hex>",
+     "total_row_count": 40
+    },
+    "initial_file": "lineage/initial/dataset_<hex>.parquet",
+    "lineage_status": "active",
+    "quote": 0,
+    "quote_dataset_id": "quote_dataset_<hex>",
+    "source_dataset_id": "dataset_<hex>"
+   },
+   {
+    "change_count": 1,
+    "changes_file": "lineage/changes/q1.parquet",
+    "created_at": "<timestamp>",
+    "derived_from_dataset_id": "quote_dataset_<hex>",
+    "final_snapshot": {
+     "capture_reason": "durable_save",
+     "captured_at": "<timestamp>",
+     "member_book_hash": "<hex>",
+     "quote_dataset_id": "quote_dataset_<hex>",
+     "sheet_hashes": {
+      "Member Data": "<hex>",
+      "Member Data - FC": "<hex>",
+      "Member Data - GIP": "<hex>",
+      "Member Data - GLA": "<hex>",
+      "Member Data - SP": "<hex>",
+      "Member Data - TIP": "<hex>"
+     },
+     "sheet_row_counts": {
+      "Member Data": 40,
+      "Member Data - FC": 0,
+      "Member Data - GIP": 0,
+      "Member Data - GLA": 0,
+      "Member Data - SP": 0,
+      "Member Data - TIP": 0
+     },
+     "source_dataset_id": "dataset_<hex>",
+     "total_row_count": 40
+    },
+    "initial_file": null,
+    "lineage_status": "active",
+    "quote": 1,
+    "quote_dataset_id": "quote_dataset_<hex>",
+    "source_dataset_id": "dataset_<hex>"
+   }
+  ],
+  "schema_version": 1
+ },
+ "members_index": [
+  {
+   "file": "members/q0_s0.parquet",
+   "quote": 0,
+   "rows": 40,
+   "sheet": "Member Data"
+  },
+  {
+   "file": "members/q0_s1.parquet",
+   "quote": 0,
+   "rows": 0,
+   "sheet": "Member Data - GLA"
+  },
+  {
+   "file": "members/q0_s2.parquet",
+   "quote": 0,
+   "rows": 0,
+   "sheet": "Member Data - FC"
+  },
+  {
+   "file": "members/q0_s3.parquet",
+   "quote": 0,
+   "rows": 0,
+   "sheet": "Member Data - GIP"
+  },
+  {
+   "file": "members/q0_s4.parquet",
+   "quote": 0,
+   "rows": 0,
+   "sheet": "Member Data - TIP"
+  },
+  {
+   "file": "members/q0_s5.parquet",
+   "quote": 0,
+   "rows": 0,
+   "sheet": "Member Data - SP"
+  },
+  {
+   "file": "members/q1_s0.parquet",
+   "quote": 1,
+   "rows": 40,
+   "sheet": "Member Data"
+  },
+  {
+   "file": "members/q1_s1.parquet",
+   "quote": 1,
+   "rows": 0,
+   "sheet": "Member Data - GLA"
+  },
+  {
+   "file": "members/q1_s2.parquet",
+   "quote": 1,
+   "rows": 0,
+   "sheet": "Member Data - FC"
+  },
+  {
+   "file": "members/q1_s3.parquet",
+   "quote": 1,
+   "rows": 0,
+   "sheet": "Member Data - GIP"
+  },
+  {
+   "file": "members/q1_s4.parquet",
+   "quote": 1,
+   "rows": 0,
+   "sheet": "Member Data - TIP"
+  },
+  {
+   "file": "members/q1_s5.parquet",
+   "quote": 1,
+   "rows": 0,
+   "sheet": "Member Data - SP"
+  }
+ ]
+}

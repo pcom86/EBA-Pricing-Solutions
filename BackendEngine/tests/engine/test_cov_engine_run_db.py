@@ -13,8 +13,10 @@ import io
 import json
 import tempfile
 import uuid
+from dataclasses import replace
 from datetime import date
 from pathlib import Path
+from types import SimpleNamespace
 
 import pandas as pd
 import polars as pl
@@ -675,8 +677,10 @@ class TestLoadRunToDb:
         basis_folder.mkdir()
         (basis_folder / "_snapshot_bundle.zip").write_bytes(b"b-zip")
 
+        gla = _ctr().members["gla_sheet"]
         result = dbl.load_run_to_db(
-            "DRIVER={X};SERVER=none", s3, _ctr(), self._df_result(), parquet,
+            "DRIVER={X};SERVER=none", s3, _ctr(members={"gla_sheet": gla, "gip_sheet": gla}),
+            self._df_result(), parquet,
             basis_snapshot="basis_v1", assumption_snapshot="assump_v1",
             basis_snapshot_folder=basis_folder,
             assumption_snapshot_folder=tmp_path / "no-such-dir",
@@ -723,8 +727,10 @@ class TestLoadRunToDb:
         _patch_pyodbc(monkeypatch, conn)
         parquet = tmp_path / "p.parquet"
         pl.DataFrame({"a": [1]}).write_parquet(parquet)
+        gla = _ctr().members["gla_sheet"]
         result = dbl.load_run_to_db(
-            "cs", FakeS3(), _ctr(), self._df_result(), parquet)
+            "cs", FakeS3(), _ctr(members={"gla_sheet": gla, "gip_sheet": gla}),
+            self._df_result(), parquet)
         assert result["status"] == "success", result["error"]
         assert result["scheme_id"] == "sid-x"
         assert not any("INSERT INTO scheme (" in s for s in cur.sql_texts())
@@ -820,3 +826,229 @@ class TestReconstructCtrBundle:
         with pytest.raises(ValueError, match="No scheme_snapshot"):
             dbl.reconstruct_ctr_bundle("cs", FakeS3(), "run-x")
         assert conn.closed is True
+
+
+class TestPersistenceIntegrityP1:
+    @pytest.mark.parametrize(
+        "failure", ["scheme", "first_sheet", "middle_sheet", "last_sheet", "manifest"]
+    )
+    def test_required_snapshot_failure_rolls_back(self, tmp_path, monkeypatch, failure):
+        class FaultCursor(FakeCursor):
+            def executemany(self, sql, rows):
+                if failure == "manifest" and "INSERT INTO member_sheet_manifest" in sql:
+                    raise RuntimeError("manifest failure")
+                return super().executemany(sql, rows)
+
+        class FaultStorage(FakeS3):
+            def put_file(self, key, local_path):
+                sheet = {
+                    "first_sheet": "gla_sheet",
+                    "middle_sheet": "gip_sheet",
+                    "last_sheet": "tip_sheet",
+                }.get(failure)
+                if sheet and key.endswith(f"/{sheet}.parquet"):
+                    raise OSError(f"{sheet} upload failure")
+                return super().put_file(key, local_path)
+
+        cur = FaultCursor(
+            fetchone_map={"COUNT(*) FROM run": (0,)},
+            fail_on="INSERT INTO scheme_snapshot" if failure == "scheme" else None,
+        )
+        conn = FakeConn(cur)
+        _patch_pyodbc(monkeypatch, conn)
+        monkeypatch.setattr(tempfile, "gettempdir", lambda: str(tmp_path))
+        gla = _ctr().members["gla_sheet"]
+        ctr = _ctr(members={"gla_sheet": gla, "gip_sheet": gla, "tip_sheet": gla})
+        parquet = tmp_path / "result.parquet"
+        pl.DataFrame({"value": [1]}).write_parquet(parquet)
+        result = dbl.load_run_to_db(
+            "fake", FaultStorage(), ctr,
+            pd.DataFrame({"member_no": [1], "product": ["gla"]}), parquet,
+        )
+        assert result["status"] == "failed"
+        assert result["error"]
+        assert conn.rollbacks == 1
+        assert conn.commits == 0
+        assert not any("UPDATE run SET status='success'" in sql for sql in cur.sql_texts())
+
+    def test_queue_insert_follows_run_insert(self, tmp_path, monkeypatch):
+        class OrderedCursor(FakeCursor):
+            def __init__(self):
+                super().__init__(
+                    fetchone_map={
+                        "FROM scheme WHERE ctr_fingerprint": ("sid", "case", "business"),
+                        "COUNT(*) FROM run": (0,),
+                    },
+                    fetchall_map={
+                        "FROM member_identity": [
+                            ("existing", "Jane Doe", "1990-05-05", "F", 700_000.0),
+                        ],
+                    },
+                )
+                self.operations = []
+
+            def execute(self, sql, *params):
+                self.operations.append((sql, params))
+                return super().execute(sql, *params)
+
+            def executemany(self, sql, rows):
+                rows = list(rows)
+                self.operations.append((sql, rows))
+                return super().executemany(sql, rows)
+
+        cur = OrderedCursor()
+        conn = FakeConn(cur)
+        _patch_pyodbc(monkeypatch, conn)
+        parquet = tmp_path / "result.parquet"
+        pl.DataFrame({"value": [1]}).write_parquet(parquet)
+        gla = _ctr().members["gla_sheet"]
+        result = dbl.load_run_to_db(
+            "fake", FakeS3(), _ctr(members={"gla_sheet": gla, "gip_sheet": gla}),
+            pd.DataFrame({"member_no": [1, 2], "product": ["gla", "gla"]}),
+            parquet,
+        )
+        assert result["status"] == "success", result["error"]
+        run_index = next(i for i, (sql, _) in enumerate(cur.operations) if "INSERT INTO run (" in sql)
+        queue_index = next(i for i, (sql, _) in enumerate(cur.operations) if "INSERT INTO member_match_queue" in sql)
+        assert run_index < queue_index
+        assert cur.operations[queue_index][1][0][1] == cur.operations[run_index][1][0]
+
+    def test_persistence_rejects_missing_required_sheet(self, tmp_path, monkeypatch):
+        cur = FakeCursor(fetchone_map={"COUNT(*) FROM run": (0,)})
+        conn = FakeConn(cur)
+        _patch_pyodbc(monkeypatch, conn)
+        parquet = tmp_path / "result.parquet"
+        pl.DataFrame({"value": [1]}).write_parquet(parquet)
+        result = dbl.load_run_to_db(
+            "fake", FakeS3(), _ctr(),
+            pd.DataFrame({"member_no": [1], "product": ["gla"]}), parquet,
+        )
+        assert result["status"] == "failed"
+        assert "gip_sheet" in result["error"]
+        assert conn.rollbacks == 1
+        assert conn.commits == 0
+        assert not any("UPDATE run SET status='success'" in sql for sql in cur.sql_texts())
+
+    def test_ext_fc_scheme_round_trip_prices_category(self):
+        from pricing_engine.helpers_fc import build_ext_fc_rate_card
+
+        scheme = replace(
+            _scheme(),
+            ext_fc_extended_family_selected={1: "Yes"},
+            ext_fc_parents_selected={1: "Yes"},
+            ext_fc_pct_male={1: 0.6},
+            ext_fc_avg_salary={1: 180_000.0},
+            ext_fc_parent_dist_available={1: "No"},
+            ext_fc_family_dist_available={1: "No"},
+            ext_fc_age_bands={1: {
+                "parents": [{"start_age": 60, "end_age": 60, "cover": 20_000.0}],
+                "extended_family": [{"start_age": 60, "end_age": 60, "cover": 10_000.0}],
+            }},
+        )
+        decoded = dbl.decode_scheme_record(dbl.encode_scheme_record(scheme))
+        for field in (
+            "ext_fc_extended_family_selected", "ext_fc_parents_selected",
+            "ext_fc_pct_male", "ext_fc_avg_salary", "ext_fc_parent_dist_available",
+            "ext_fc_family_dist_available", "ext_fc_age_bands",
+        ):
+            assert getattr(decoded, field) == getattr(scheme, field), field
+        assert decoded.gip_nra == scheme.gip_nra
+        assert decoded.rating == scheme.rating
+        tables = {
+            "ext_fc_base_rates": pl.DataFrame({
+                "relative_type": ["parents", "extended_family"], "age": [60, 60],
+                "basic_rate": [0.1, 0.2], "aids_base_rate": [0.01, 0.02],
+            }),
+            "ext_fc_salary_factors": pl.DataFrame({
+                "rate_type": ["basic"] * 4 + ["aids"] * 4,
+                "gender": ["male", "male", "female", "female"] * 2,
+                "salary_band_from": [0.0, 150_000.0] * 4,
+                "factor": [1.0, 3.0, 1.0, 2.0, 1.0, 1.0, 1.0, 1.0],
+            }),
+            "ext_fc_basis_params": pl.DataFrame({
+                "param_name": ["assumed_avg_sal"], "param_value": [120_000.0],
+            }),
+            "ext_fc_assumed_age_dist": pl.DataFrame({
+                "relative_type": ["parents", "extended_family"], "age": [60, 60],
+                "assumed_age_dist_weight": [1.0, 1.0],
+            }),
+        }
+        ctr = SimpleNamespace(active_categories={"ext_fc": (1,)}, members={})
+        expected = build_ext_fc_rate_card(scheme, ctr, tables)
+        actual = build_ext_fc_rate_card(decoded, ctr, tables)
+        assert expected.height == 2
+        assert (expected["risk_premium_per_life_pm"] > 0).all()
+        assert actual.equals(expected)
+        default_salary = build_ext_fc_rate_card(replace(scheme, ext_fc_avg_salary={}), ctr, tables)
+        default_sex_mix = build_ext_fc_rate_card(replace(scheme, ext_fc_pct_male={}), ctr, tables)
+        assert not actual.equals(default_salary)
+        assert not actual.equals(default_sex_mix)
+
+    @pytest.mark.parametrize(
+        "products,spouse_sheet,manifest_sheets,missing",
+        [
+            (["gla"], False, [], "gla_sheet"),
+            (["gla", "gip"], False, ["gla_sheet"], "gip_sheet"),
+            (["gla", "spouse_gla"], True, ["gla_sheet"], "sp_sheet"),
+            (["gla", "fc", "tip"], False, ["gla_sheet", "fc_sheet"], "tip_sheet"),
+        ],
+    )
+    def test_reconstruction_rejects_missing_required_sheets(
+            self, tmp_path, monkeypatch, products, spouse_sheet, manifest_sheets, missing):
+        from gap_config.storage import Storage
+
+        scheme = replace(_scheme(), spouse_use_sp_sheet=spouse_sheet)
+        cur = TestReconstructCtrBundle()._cursor(scheme)
+        snapshot = list(cur.fetchone_map["FROM scheme_snapshot"])
+        snapshot[2] = json.dumps(products)
+        cur.fetchone_map["FROM scheme_snapshot"] = tuple(snapshot)
+        cur.fetchall_map["FROM member_sheet_manifest"] = [
+            (sheet, f"members/{sheet}.parquet") for sheet in manifest_sheets
+        ]
+        conn = FakeConn(cur)
+        _patch_pyodbc(monkeypatch, conn)
+        store = Storage(tmp_path)
+        for sheet in manifest_sheets:
+            path = tmp_path / "members" / f"{sheet}.parquet"
+            path.parent.mkdir(exist_ok=True)
+            pl.DataFrame({"value": [1]}).write_parquet(path)
+        with pytest.raises(ValueError, match=missing):
+            dbl.reconstruct_ctr_bundle("fake", store, "run-1")
+        assert conn.closed is True
+
+    def test_reconstruction_reports_missing_manifest_object(self, tmp_path, monkeypatch):
+        from gap_config.storage import Storage
+
+        cur = TestReconstructCtrBundle()._cursor(_scheme())
+        conn = FakeConn(cur)
+        _patch_pyodbc(monkeypatch, conn)
+        with pytest.raises(FileNotFoundError, match="gla_sheet"):
+            dbl.reconstruct_ctr_bundle("fake", Storage(tmp_path), "run-1")
+        assert conn.closed is True
+
+    @pytest.mark.parametrize(
+        "products,spouse_sheet,sheets",
+        [
+            (["gla", "gip"], False, ["gla_sheet", "gip_sheet"]),
+            (["gla", "spouse_gla"], False, ["gla_sheet"]),
+            (["gla", "ext_fc"], False, ["gla_sheet"]),
+        ],
+    )
+    def test_reconstruction_accepts_only_sheets_needed_for_pricing(
+            self, tmp_path, monkeypatch, products, spouse_sheet, sheets):
+        from gap_config.storage import Storage
+
+        cur = TestReconstructCtrBundle()._cursor(replace(_scheme(), spouse_use_sp_sheet=spouse_sheet))
+        snapshot = list(cur.fetchone_map["FROM scheme_snapshot"])
+        snapshot[2] = json.dumps(products)
+        cur.fetchone_map["FROM scheme_snapshot"] = tuple(snapshot)
+        cur.fetchall_map["FROM member_sheet_manifest"] = [
+            (sheet, f"members/{sheet}.parquet") for sheet in sheets
+        ]
+        _patch_pyodbc(monkeypatch, FakeConn(cur))
+        for sheet in sheets:
+            path = tmp_path / "members" / f"{sheet}.parquet"
+            path.parent.mkdir(exist_ok=True)
+            pl.DataFrame({"value": [1]}).write_parquet(path)
+        result = dbl.reconstruct_ctr_bundle("fake", Storage(tmp_path), "run-1")
+        assert set(result.members) == set(sheets)

@@ -3,7 +3,7 @@ from __future__ import annotations
 import tempfile
 import types
 import unittest
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from unittest.mock import Mock, patch
 
@@ -117,8 +117,8 @@ class StorageTests(unittest.TestCase):
             Storage("s3://bucket").exists("missing")
 
     def test_pinned_and_latest_s3_snapshots(self):
-        self.client.seed("bucket", "basis/v1/table.parquet", modified=datetime(2025, 1, 1, tzinfo=UTC))
-        self.client.seed("bucket", "basis/v2/table.parquet", b"latest", datetime(2026, 1, 1, tzinfo=UTC))
+        self.client.seed("bucket", "basis/v1/table.parquet", modified=datetime(2025, 1, 1, tzinfo=timezone.utc))
+        self.client.seed("bucket", "basis/v2/table.parquet", b"latest", datetime(2026, 1, 1, tzinfo=timezone.utc))
         self.client.seed("bucket", "basis/not-a-snapshot/note.txt")
         self.assertEqual(select_snapshot("s3://bucket/basis", "v1", self.client).name, "v1")
         latest = select_snapshot("s3://bucket/basis", None, self.client)
@@ -145,3 +145,4 @@ class StorageTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

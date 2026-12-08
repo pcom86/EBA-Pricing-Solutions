@@ -1,0 +1,22 @@
+CREATE TABLE IF NOT EXISTS pricing.stored_object (
+    object_id uuid NOT NULL CONSTRAINT DF_stored_object_id DEFAULT gen_random_uuid(),
+    bucket varchar(255) NOT NULL,
+    object_key varchar(1024) NOT NULL,
+    version_id varchar(255) NOT NULL,
+    object_locator_hash bytea NOT NULL CONSTRAINT CK_stored_object_locator_hash_length CHECK (octet_length(object_locator_hash) = 32),
+    zone varchar(30) NOT NULL,
+    object_type_code varchar(50) NOT NULL,
+    content_type varchar(255) NULL,
+    size_bytes bigint NOT NULL,
+    sha256 char(64) NOT NULL,
+    original_name varchar(260) NULL,
+    created_at timestamp with time zone NOT NULL CONSTRAINT DF_stored_object_created DEFAULT CURRENT_TIMESTAMP,
+    created_by uuid NULL,
+    deleted_at timestamp with time zone NULL,
+    CONSTRAINT PK_stored_object PRIMARY KEY (object_id),
+    CONSTRAINT UQ_stored_object_locator_hash UNIQUE (object_locator_hash),
+    CONSTRAINT FK_stored_object_created_by FOREIGN KEY (created_by) REFERENCES pricing.staff(staff_id),
+    CONSTRAINT CK_stored_object_zone CHECK (zone IN ('LANDING','QUARANTINE','REFERENCE','INPUT','RUN','OUTPUT')),
+    CONSTRAINT CK_stored_object_size CHECK (size_bytes >= 0),
+    CONSTRAINT CK_stored_object_hash CHECK (sha256 !~ '[^0-9A-Fa-f]' AND length(sha256) = 64)
+);

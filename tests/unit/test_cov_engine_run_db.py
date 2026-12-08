@@ -675,8 +675,13 @@ class TestLoadRunToDb:
         basis_folder.mkdir()
         (basis_folder / "_snapshot_bundle.zip").write_bytes(b"b-zip")
 
+        gla = _ctr().members["gla_sheet"]
         result = dbl.load_run_to_db(
-            "DRIVER={X};SERVER=none", s3, _ctr(), self._df_result(), parquet,
+            "DRIVER={X};SERVER=none",
+            s3,
+            _ctr(members={"gla_sheet": gla, "gip_sheet": gla}),
+            self._df_result(),
+            parquet,
             basis_snapshot="basis_v1", assumption_snapshot="assump_v1",
             basis_snapshot_folder=basis_folder,
             assumption_snapshot_folder=tmp_path / "no-such-dir",
@@ -723,8 +728,13 @@ class TestLoadRunToDb:
         _patch_pyodbc(monkeypatch, conn)
         parquet = tmp_path / "p.parquet"
         pl.DataFrame({"a": [1]}).write_parquet(parquet)
+        gla = _ctr().members["gla_sheet"]
         result = dbl.load_run_to_db(
-            "cs", FakeS3(), _ctr(), self._df_result(), parquet)
+            "cs", FakeS3(),
+            _ctr(members={"gla_sheet": gla, "gip_sheet": gla}),
+            self._df_result(),
+            parquet,
+        )
         assert result["status"] == "success", result["error"]
         assert result["scheme_id"] == "sid-x"
         assert not any("INSERT INTO scheme (" in s for s in cur.sql_texts())
@@ -732,6 +742,31 @@ class TestLoadRunToDb:
         run_insert = next(p for s, p in cur.executed
                       if "INSERT INTO run (" in s)
         assert run_insert[11] == 4
+
+    def test_persistence_rejects_missing_required_member_sheet(
+            self, tmp_path, monkeypatch):
+        cur = FakeCursor(fetchone_map={"COUNT(*) FROM run": (0,)})
+        conn = FakeConn(cur)
+        _patch_pyodbc(monkeypatch, conn)
+        parquet = tmp_path / "result.parquet"
+        pl.DataFrame({"value": [1]}).write_parquet(parquet)
+
+        result = dbl.load_run_to_db(
+            "fake",
+            FakeS3(),
+            _ctr(),
+            pd.DataFrame({"member_no": [1], "product": ["gla"]}),
+            parquet,
+        )
+
+        assert result["status"] == "failed"
+        assert "gip_sheet" in result["error"]
+        assert conn.rollbacks == 1
+        assert conn.commits == 0
+        assert not any(
+            "UPDATE run SET status='success'" in sql
+            for sql in cur.sql_texts()
+        )
 
     def test_connect_failure_returns_failed(self, monkeypatch):
         _patch_pyodbc(monkeypatch, RuntimeError("cannot connect"))

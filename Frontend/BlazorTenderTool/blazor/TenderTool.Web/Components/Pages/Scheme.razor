@@ -1,0 +1,48 @@
+@page "/scheme"
+@using TenderTool.Web.Components.Schemes
+@using TenderTool.Web.Components.Validation
+@using TenderTool.Web.Validation
+
+<PageTitle>Scheme | Tender Tool</PageTitle>
+
+<div class="tt-page tt-scheme-page">
+    <header class="tt-page-header">
+        <div>
+            <h1>Scheme</h1>
+            <p class="text-muted">
+                Scheme setup for this quote — the Main Menu inputs from the Combined Tech Tool.
+                Each quote has its own scheme sheet; products are chosen on the Setup page.
+            </p>
+        </div>
+        <div class="tt-actions">
+            <p class="tt-status tt-scheme-status" role="status">@_saveStatus</p>
+            <button class="btn btn-outline-secondary" disabled="@_busy" @onclick="ReloadAsync">Reload Scheme</button>
+            <button class="btn btn-primary" disabled="@(_busy || _draft is null)" @onclick="RetrySaveAsync">
+                Retry local save
+            </button>
+        </div>
+    </header>
+    @if (_error is not null)
+    {
+        <div class="alert alert-danger" role="alert">@_error</div>
+    }
+    @if (_draft is { } draft && Editor.Options is { } options)
+    {
+        <p class="tt-reference-version">Published reference-data version: @options.Reference.Version.Version</p>
+        <FieldValidationSummary Issues="@_issues.Select(SchemeValidationPresentation.Present).ToArray()" />
+        <EditForm Model="@draft.Value" OnSubmit="RetrySaveAsync" @key="draft.EditId" @ref="_form">
+            <fieldset disabled="@_busy">
+                <SchemeDetailsForm Value="@draft.Value.Details" Choices="@options" Issues="@_issues"
+                                   Changed="ChangeDetailsAsync" />
+                <SchemeCommissionForm Value="@draft.Value.Commission" Choices="@options" Changed="ChangeCommissionAsync" />
+                <SchemeFeesForm Value="@draft.Value.Fees" Choices="@options.Reference" Changed="ChangeFeesAsync" />
+                <SchemeRatingForm Value="@draft.Value.Rating" Choices="@options" Issues="@_issues"
+                                  Changed="ChangeRatingAsync" />
+            </fieldset>
+        </EditForm>
+    }
+    else if (_busy)
+    {
+        <p role="status">Loading published Scheme reference data...</p>
+    }
+</div>

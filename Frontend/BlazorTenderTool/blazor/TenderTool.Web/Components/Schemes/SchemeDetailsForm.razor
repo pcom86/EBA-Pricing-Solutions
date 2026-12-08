@@ -1,0 +1,115 @@
+@using System.Globalization
+@using TenderTool.Application.Schemes.Editing
+@using TenderTool.Domain.Schemes
+@using TenderTool.Domain.Validation
+@using TenderTool.Web.Components.Validation
+
+<section class="tt-form-section" aria-label="Scheme Details">
+    <h2>Scheme Details</h2>
+    <div class="tt-form-grid tt-scheme-details-grid">
+    <SchemeChoice Id="scheme-quote-type" Label="Quote type" Value="@Value.QuoteType"
+                  Options="@Choices.Reference.QuoteTypes.Select(o => o.Value).ToArray()"
+                  ValueChanged="v => Changed.InvokeAsync(Value with { QuoteType = v })" />
+    <SchemeChoice Id="scheme-quote-group" Label="Quote group" Value="@Value.QuoteGroup" Editable="true"
+                  Options="@Choices.Reference.QuoteGroups.Select(o => o.Value).ToArray()"
+                  ValueChanged="v => Changed.InvokeAsync(Value with { QuoteGroup = v })" />
+    <div class="tt-form-field">
+    <ValidationField Target="@Target(nameof(SchemeDetails.QuoteNumber))" Issues="@FieldIssues(nameof(SchemeDetails.QuoteNumber))" Context="validation">
+    <label class="form-label" for="scheme-quote-number">Quote number</label>
+    <ValidationInputSelect id="scheme-quote-number" @attributes='validation.Attributes("form-select")' TValue="int"
+                 HasPresentationError="@validation.Issues.Any(i => i.Severity == ValidationSeverity.Error)"
+                 @bind-Value:get="Value.QuoteNumber"
+                 @bind-Value:set="v => Changed.InvokeAsync(Value with { QuoteNumber = v })">
+        @if (!Choices.Reference.QuoteNumbers.Contains(Value.QuoteNumber))
+        {
+            <option value="@Value.QuoteNumber">@Value.QuoteNumber (saved value)</option>
+        }
+        @foreach (var number in Choices.Reference.QuoteNumbers)
+        {
+            <option @key="number" value="@number">@number</option>
+        }
+    </ValidationInputSelect>
+    </ValidationField>
+    </div>
+    <SchemeChoice Id="scheme-doer" Label="Doer" Value="@Value.Doer" Editable="true"
+                  ValidationPath="@nameof(SchemeDetails.Doer)"
+                  Options="@Choices.Doers" Error="@Error(nameof(SchemeDetails.Doer))"
+                  ValueChanged="v => Changed.InvokeAsync(Value with { Doer = v })" />
+    <SchemeChoice Id="scheme-checker" Label="Checker" Value="@Value.Checker" Editable="true"
+                  ValidationPath="@nameof(SchemeDetails.Checker)"
+                  Options="@Choices.Checkers" Error="@Error(nameof(SchemeDetails.Checker))"
+                  ValueChanged="v => Changed.InvokeAsync(Value with { Checker = v })" />
+    <div class="tt-form-field">
+    <ValidationField Target="@Target(nameof(SchemeDetails.SchemeName))" Issues="@FieldIssues(nameof(SchemeDetails.SchemeName))" Context="validation">
+    <label class="form-label" for="scheme-name">Scheme name</label>
+    <ValidationInputText id="scheme-name" @attributes='validation.Attributes("form-control")'
+               HasPresentationError="@validation.Issues.Any(i => i.Severity == ValidationSeverity.Error)" @bind-Value:get="Value.SchemeName"
+               @bind-Value:set="v => Changed.InvokeAsync(Value with { SchemeName = v ?? string.Empty })" />
+    </ValidationField>
+    </div>
+    <div class="tt-form-field">
+    <label class="form-label" for="scheme-effective">Effective date of data</label>
+    <InputDate id="scheme-effective" class="form-control" TValue="DateOnly?"
+               min="@DateText(Choices.Reference.EffectiveDataMinimumDate)"
+               @bind-Value:get="Value.EffectiveDateOfData"
+               @bind-Value:set="v => Changed.InvokeAsync(Value with { EffectiveDateOfData = v })" />
+    <ValidationMessage For="() => Value.EffectiveDateOfData" />
+    </div>
+    <div class="tt-form-field">
+    <label class="form-label" for="scheme-calculation">Calculation date</label>
+    <InputDate id="scheme-calculation" class="form-control" TValue="DateOnly?"
+               min="@DateText(Choices.Reference.CalculationMinimumDate)"
+               @bind-Value:get="Value.CalculationDate"
+               @bind-Value:set="v => Changed.InvokeAsync(Value with { CalculationDate = v })" />
+    <ValidationMessage For="() => Value.CalculationDate" />
+    </div>
+    <div class="tt-form-field">
+    <ValidationField Target="@Target(nameof(SchemeDetails.CommencementDate))" Issues="@FieldIssues(nameof(SchemeDetails.CommencementDate))" Context="validation">
+    <label class="form-label" for="scheme-commencement">Commencement date</label>
+    <ValidationInputDate id="scheme-commencement" @attributes='validation.Attributes("form-control")' TValue="DateOnly?"
+               HasPresentationError="@validation.Issues.Any(i => i.Severity == ValidationSeverity.Error)"
+               min="@DateText(Choices.Reference.CommencementMinimumDate)"
+               @bind-Value:get="Value.CommencementDate"
+               @bind-Value:set="v => Changed.InvokeAsync(Value with { CommencementDate = v })" />
+    <ValidationMessage For="() => Value.CommencementDate" />
+    </ValidationField>
+    </div>
+    <SchemeChoice Id="scheme-intermediary" Label="Intermediary" Value="@Value.Intermediary"
+                  Options="@Choices.Reference.Intermediaries.Select(o => o.Value).ToArray()"
+                  ValueChanged="v => Changed.InvokeAsync(Value with { Intermediary = v })" />
+    <div class="tt-form-field">
+    <ValidationField Target="@Target(nameof(SchemeDetails.Broker))" Issues="@FieldIssues(nameof(SchemeDetails.Broker))" Context="validation">
+    <label class="form-label" for="scheme-broker">Broker name</label>
+    <ValidationInputText id="scheme-broker" @attributes='validation.Attributes("form-control")'
+               HasPresentationError="@validation.Issues.Any(i => i.Severity == ValidationSeverity.Error)" @bind-Value:get="Value.Broker"
+               @bind-Value:set="v => Changed.InvokeAsync(Value with { Broker = v ?? string.Empty })" />
+    </ValidationField>
+    </div>
+    <div class="tt-form-field">
+    <label class="form-label" for="scheme-manager">Client manager</label>
+    <InputText id="scheme-manager" class="form-control" @bind-Value:get="Value.ClientManager"
+               @bind-Value:set="v => Changed.InvokeAsync(Value with { ClientManager = v ?? string.Empty })" />
+    </div>
+    <SchemeChoice Id="scheme-branch" Label="Branch" Value="@Value.Branch" Editable="true"
+                  Options="@Choices.Reference.Branches.Select(o => o.Value).ToArray()"
+                  ValueChanged="v => Changed.InvokeAsync(Value with { Branch = v })" />
+    <div class="tt-checkbox-field">
+    <label class="form-check-label" for="scheme-af">Alexander Forbes scheme</label>
+    <InputCheckbox id="scheme-af" class="form-check-input" @bind-Value:get="Value.IsAlexanderForbesScheme"
+                   @bind-Value:set="v => Changed.InvokeAsync(Value with { IsAlexanderForbesScheme = v })" />
+    </div>
+    </div>
+</section>
+
+@code {
+    [Parameter, EditorRequired] public SchemeDetails Value { get; set; } = default!;
+    [Parameter, EditorRequired] public SchemeEditorOptions Choices { get; set; } = default!;
+    [Parameter] public IReadOnlyList<ValidationIssue> Issues { get; set; } = [];
+    [Parameter] public EventCallback<SchemeDetails> Changed { get; set; }
+
+    private string? Error(string field) => Issues.FirstOrDefault(i => i.Field == field)?.Message;
+    private static ValidationTarget Target(string field) => new("scheme", field);
+    private IReadOnlyList<ValidationIssue> FieldIssues(string field) =>
+        Issues.Where(issue => issue.Field == field).ToArray();
+    private static string DateText(DateOnly value) => value.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+}

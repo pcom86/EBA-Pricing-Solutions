@@ -1,0 +1,31 @@
+@using TenderTool.Application.Quotes
+
+<section class="tt-panel" aria-label="Import member data from another quote">
+    <h3 id="member-book-copy-title">Import member data from another quote</h3>
+    @if (Quotes.Quotes.Count <= 1)
+    {
+        <p>There are no other quotes to import from.</p>
+        <button type="button" class="btn btn-outline-secondary" disabled="@Disabled" @onclick="OnCancel">Close</button>
+    }
+    else if (!_confirming)
+    {
+        <label for="member-copy-source">Copy member data from</label>
+        <select id="member-copy-source" class="form-select" disabled="@Disabled" @bind="_sourceIndex">
+            @for (var index = 0; index < Quotes.Quotes.Count; index++)
+            {
+                if (index != Quotes.ActiveIndex)
+                {
+                    <option value="@index">@Quotes.Quotes[index].Name</option>
+                }
+            }
+        </select>
+        <button type="button" class="btn btn-primary" disabled="@Disabled" @onclick="RequestConfirmation">Continue</button>
+        <button type="button" class="btn btn-outline-secondary" disabled="@Disabled" @onclick="OnCancel">Cancel import</button>
+    }
+    else
+    {
+        <p class="tt-feedback-status" role="status">Replace this quote's member data with a copy from '@Quotes.Quotes[_sourceIndex].Name'? All member sheets will be overwritten.</p>
+        <button type="button" class="btn btn-outline-danger" disabled="@Disabled" @onclick="ConfirmAsync">Confirm member import</button>
+        <button type="button" class="btn btn-outline-secondary" disabled="@Disabled" @onclick="OnCancel">Cancel import</button>
+    }
+</section>

@@ -1,0 +1,59 @@
+@page "/benefits/spouse-gla"
+@using TenderTool.Web.Components.Benefits
+
+<PageTitle>Spouse - GLA | Tender Tool</PageTitle>
+<TenderTool.Web.Components.Layout.EditorNavigationRegistration Prepare="WaitForSaveBeforeNavigationAsync" />
+
+<div class="tt-page tt-benefit-editor">
+    <header class="tt-page-header">
+        <div>
+            <p class="tt-eyebrow">Quote benefits</p>
+            <h1>Spouse - GLA</h1>
+            <p class="text-muted">Edit the flat benefit values for allocated categories in the active quote.</p>
+        </div>
+        <button class="btn btn-outline-primary" disabled="@(_busy || _fieldValidationFailed)"
+                @onclick="RetrySaveAsync">Retry local save</button>
+    </header>
+    <p class="tt-status" role="status">@_saveStatus</p>
+    @if (_error is not null)
+    {
+        <div class="alert alert-danger" role="alert">@_error</div>
+    }<section class="tt-panel tt-benefit-content" aria-label="Spouse - GLA categories">
+        @if (_categories.Count == 0)
+        {
+            <p role="status">Not allocated to any category yet — tick some on the Setup page.</p>
+        }
+        else
+        {
+            <div class="tt-benefit-category-row">
+                <BenefitCategoryTabs Categories="@_categories" SelectedCategoryCode="@_selectedCategoryCode"
+                                     Disabled="@(_busy || _fieldValidationFailed)" SelectionChanged="SelectCategoryAsync" />
+                <BenefitCategoryCopyControl ProductCode="@CopyProductCode" SourceCode="@_selectedCategoryCode"
+                                            Disabled="@(_busy || _fieldValidationFailed)"
+                                            Prepare="WaitForSaveBeforeNavigationAsync" Execute="RunAsync" Copied="CopyCompletedAsync" />
+            </div>
+            <h2 class="tt-benefit-section-heading">Category inputs</h2>
+            @foreach (var fieldGroup in _fields.GroupBy(field => field.Field.Section))
+            {
+                <section class="mt-4" aria-label="@fieldGroup.Key">
+                    <h2>@fieldGroup.Key</h2>
+                    @foreach (var field in fieldGroup)
+                    {
+                        <BenefitField @key="field.Field.Key"
+                                      Field="field.Field"
+                                      Value="@(_retryableDrafts.TryGetValue(field.Field.Key, out var draft) ? draft : field.Value)"
+                                      IsEnabled="field.IsEnabled"
+                                      Disabled="@(_busy || _fieldValidationFailed && !_retryableDrafts.ContainsKey(field.Field.Key))"
+                                      Issues="IssuesFor(field.Field.Key)"
+                                      CommitPendingChanged="commit => SetFieldCommitPendingAsync(field.Field.Key, commit)"
+                                      Changed="value => ChangeFieldAsync(field.Field.Key, value)" />
+                    }
+                </section>
+            }
+        }
+    </section>
+    <nav class="tt-actions" aria-label="Quote navigation">
+        <a class="btn btn-outline-primary" href="/quotes">Quotes</a>
+        <a class="btn btn-outline-primary" href="/scheme">Scheme</a>
+    </nav>
+</div>

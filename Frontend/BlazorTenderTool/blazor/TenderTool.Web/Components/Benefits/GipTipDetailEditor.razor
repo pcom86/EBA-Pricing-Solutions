@@ -1,0 +1,165 @@
+@using TenderTool.Domain.Benefits
+@using TenderTool.Web.Components.Validation
+@using DetailEditor = TenderTool.Application.Benefits.GipTipDetailEditor
+@implements IAsyncDisposable
+
+@if (_draft is not null)
+{
+    <section class="tt-panel tt-benefit-detail tt-benefit-detail--income" aria-label="Income protection details">
+        @if (_error is not null)
+        {
+            <div class="alert alert-danger" role="alert">@_error</div>
+        }
+        <p role="status">@_status</p>
+        @if (_issues.Count > 0)
+        {
+            <ul class="text-danger">
+                @foreach (var issue in _issues)
+                {
+                    <li>@issue.Field: @issue.Message</li>
+                }
+            </ul>
+        }
+        @foreach (var (title, period, extended) in Periods)
+        {
+            var prefix = extended ? "extended" : "initial";
+            <fieldset>
+                <legend>@title</legend>
+                <ValidationField Target="@Target($"{prefix}.disability_type")" Issues="@IssuesFor($"{prefix}.disability_type")" Context="validation">
+                <label>Disability definition
+                    <input @attributes='validation.Attributes("form-control")' list="@(extended ? "gip-extended-disability" : "gip-disability")"
+                           @bind="period.DisabilityType" @bind:event="oninput" @bind:after="MarkDirtyAsync" />
+                </label>
+                </ValidationField>
+                <ValidationField Target="@Target($"{prefix}.initial_period")" Issues="@IssuesFor($"{prefix}.initial_period")" Context="validation">
+                <label>Period length
+                    <input @attributes='validation.Attributes("form-control")' list="gip-periods" @bind="period.InitialPeriod" @bind:event="oninput" @bind:after="MarkDirtyAsync" />
+                </label>
+                </ValidationField>
+                <ValidationField Target="@Target($"{prefix}.waiver_included")" Issues="@IssuesFor($"{prefix}.waiver_included")" Context="validation">
+                <label>Waiver included
+                    <input @attributes='validation.Attributes("form-control")' list="gip-yes-no" @bind="period.WaiverIncluded" @bind:event="oninput" @bind:after="MarkDirtyAsync" />
+                </label>
+                </ValidationField>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Layer</th>
+                            <th>Benefit %</th>
+                            @if (!IsFlatCover)
+                            {
+                                <th>Of salary band (R)</th>
+                            }
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (var index = 0; index < VisibleLayerCount(period); index++)
+                        {
+                            var layer = period.Layers[index];
+                            var number = index + 1;
+                            <tr @key="number">
+                                <th scope="row">@number</th>
+                                <td><ValidationField Target="@Target($"{prefix}.layers[{number}].pct")" Issues="@IssuesFor($"{prefix}.layers[{number}].pct", $"{title}-layer-{number}")" Context="validation">
+                                    <input aria-label="@($"{title} layer {number} benefit %")" @attributes='validation.Attributes("form-control")'
+                                           value='@PercentText($"{title}-layer-{number}", layer.Pct)' @oninput='args => SetPercentAsync($"{title}-layer-{number}", args, value => layer.Pct = value)' />
+                                </ValidationField></td>
+                                @if (!IsFlatCover)
+                                {
+                                    <td><ValidationField Target="@Target($"{prefix}.layers[{number}].threshold")" Issues="@IssuesFor($"{prefix}.layers[{number}].threshold")" Context="validation">
+                                        <input aria-label="@($"{title} layer {number} salary band")" @attributes='validation.Attributes("form-control")' type="number" step="any"
+                                               @bind="layer.Threshold" @bind:event="oninput" @bind:after="MarkDirtyAsync" />
+                                    </ValidationField></td>
+                                }
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+                <ValidationField Target="@Target($"{prefix}.plus_additional_pct")" Issues="@IssuesFor($"{prefix}.plus_additional_pct", $"{title}-additional")" Context="validation">
+                <label>Plus additional %
+                    <input aria-label="@($"{title} plus additional %")" @attributes='validation.Attributes("form-control")' value='@PercentText($"{title}-additional", period.PlusAdditionalPct)'
+                           @oninput='args => SetPercentAsync($"{title}-additional", args, value => period.PlusAdditionalPct = value)' />
+                </label>
+                </ValidationField>
+                <ValidationField Target="@Target($"{prefix}.plus_additional_threshold")" Issues="@IssuesFor($"{prefix}.plus_additional_threshold")" Context="validation">
+                <label>On salary above (R)
+                    <input aria-label="@($"{title} salary above")" @attributes='validation.Attributes("form-control")' type="number" step="any"
+                           @bind="period.PlusAdditionalThreshold" @bind:event="oninput" @bind:after="MarkDirtyAsync" />
+                </label>
+                </ValidationField>
+                <ValidationField Target="@Target($"{prefix}.overall_maximum")" Issues="@IssuesFor($"{prefix}.overall_maximum")" Context="validation">
+                <label>Overall maximum (R)
+                    <input aria-label="@($"{title} overall maximum")" @attributes='validation.Attributes("form-control")' type="number" step="any"
+                           @bind="period.OverallMaximum" @bind:event="oninput" @bind:after="MarkDirtyAsync" />
+                </label>
+                </ValidationField>
+            </fieldset>
+        }
+        <fieldset>
+            <legend>Premium waiver</legend>
+            <ValidationField Target="@Target("waiver_pct_specified")" Issues="@IssuesFor("waiver_pct_specified")" Context="validation">
+            <label>Waiver % specified
+                <input @attributes='validation.Attributes("form-control")' list="gip-waiver" @bind="_draft.WaiverPctSpecified" @bind:event="oninput" @bind:after="MarkDirtyAsync" />
+            </label>
+            </ValidationField>
+            <ValidationField Target="@Target("employer_waiver")" Issues="@IssuesFor("employer_waiver", "employer")" Context="validation">
+            <label>Employer waiver %
+                <input @attributes='validation.Attributes("form-control")' disabled="@(!DetailEditor.IsEnabled(_draft.WaiverPctSpecified))" value='@PercentText("employer", _draft.EmployerWaiver)'
+                       @oninput='args => SetPercentAsync("employer", args, value => _draft.EmployerWaiver = value)' />
+            </label>
+            </ValidationField>
+            <ValidationField Target="@Target("employee_waiver")" Issues="@IssuesFor("employee_waiver", "employee")" Context="validation">
+            <label>Employee waiver %
+                <input @attributes='validation.Attributes("form-control")' disabled="@(!DetailEditor.IsEnabled(_draft.WaiverPctSpecified))" value='@PercentText("employee", _draft.EmployeeWaiver)'
+                       @oninput='args => SetPercentAsync("employee", args, value => _draft.EmployeeWaiver = value)' />
+            </label>
+            </ValidationField>
+        </fieldset>
+        @if (_loadedProduct == "GIP")
+        {
+            <fieldset>
+                <legend>HCC waiver</legend>
+                <ValidationField Target="@Target("hcc.include")" Issues="@IssuesFor("hcc.include")" Context="validation">
+                <label>Include HCC waiver
+                    <input @attributes='validation.Attributes("form-control")' list="gip-yes-no" @bind="_draft.Hcc.Include" @bind:event="oninput" @bind:after="MarkDirtyAsync" />
+                </label>
+                </ValidationField>
+                <fieldset disabled="@(!DetailEditor.IsEnabled(_draft.Hcc.Include))">
+                    <ValidationField Target="@Target("hcc.payment_period_months")" Issues="@IssuesFor("hcc.payment_period_months")" Context="validation">
+                    <label>Payment period (months)
+                        <input @attributes='validation.Attributes("form-control")' type="number" @bind="_draft.Hcc.PaymentPeriodMonths" @bind:event="oninput" @bind:after="MarkDirtyAsync" />
+                    </label>
+                    </ValidationField>
+                    <ValidationField Target="@Target("hcc.payment_type")" Issues="@IssuesFor("hcc.payment_type")" Context="validation">
+                    <label>Payment type
+                        <input @attributes='validation.Attributes("form-control")' list="gip-payment-types" @bind="_draft.Hcc.PaymentType" @bind:event="oninput" @bind:after="MarkDirtyAsync" />
+                    </label>
+                    </ValidationField>
+                    <ValidationField Target="@Target("hcc.nominal_amount")" Issues="@IssuesFor("hcc.nominal_amount")" Context="validation">
+                    <label>Nominal amount (R)
+                        <input @attributes='validation.Attributes("form-control")' type="number" step="any" @bind="_draft.Hcc.NominalAmount" @bind:event="oninput" @bind:after="MarkDirtyAsync" />
+                    </label>
+                    </ValidationField>
+                    <ValidationField Target="@Target("hcc.escalation_type")" Issues="@IssuesFor("hcc.escalation_type")" Context="validation">
+                    <label>Escalation type
+                        <input @attributes='validation.Attributes("form-control")' list="gip-escalation" @bind="_draft.Hcc.EscalationType" @bind:event="oninput" @bind:after="MarkDirtyAsync" />
+                    </label>
+                    </ValidationField>
+                    <ValidationField Target="@Target("hcc.escalation_pct")" Issues="@IssuesFor("hcc.escalation_pct", "hcc-escalation")" Context="validation">
+                    <label>Escalation %
+                        <input @attributes='validation.Attributes("form-control")' value='@PercentText("hcc-escalation", _draft.Hcc.EscalationPct)'
+                               @oninput='args => SetPercentAsync("hcc-escalation", args, value => _draft.Hcc.EscalationPct = value)' />
+                    </label>
+                    </ValidationField>
+                </fieldset>
+            </fieldset>
+        }
+        <datalist id="gip-disability">@foreach (var value in Editor.Options.DisabilityTypes) { <option value="@value" /> }</datalist>
+        <datalist id="gip-extended-disability">@foreach (var value in Editor.Options.ExtendedDisabilityTypes) { <option value="@value" /> }</datalist>
+        <datalist id="gip-periods">@foreach (var value in Editor.Options.InitialPeriods) { <option value="@value" /> }</datalist>
+        <datalist id="gip-yes-no">@foreach (var value in Editor.Options.YesNo) { <option value="@value" /> }</datalist>
+        <datalist id="gip-waiver">@foreach (var value in Editor.Options.WaiverPctSpecified) { <option value="@value" /> }</datalist>
+        <datalist id="gip-payment-types">@foreach (var value in Editor.Options.PaymentTypes) { <option value="@value" /> }</datalist>
+        <datalist id="gip-escalation">@foreach (var value in Editor.Options.EscalationTypes) { <option value="@value" /> }</datalist>
+        <button type="button" class="btn btn-primary" disabled="@_busy" @onclick="RetrySaveAsync">Save details</button>
+    </section>
+}

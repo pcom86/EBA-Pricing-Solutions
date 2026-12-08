@@ -489,7 +489,7 @@ def test_read_ext_fc_catinput_fields():
     ws = _ws({
         (3, 0): 1,
         (3, 244): "Yes", (3, 246): 0.5, (3, 247): 120000.0,
-        (3, 250): "60,70,50000", (3, 251): "50,60,30000;bad",
+        (3, 250): "60,70,50000", (3, 251): "50,60,30000",
     }, ncols=260)
     out = cl._read_ext_fc_catinput_fields(ws, {"ext_fc": (1,)})
     assert out["ext_fc_extended_family_selected"] == {1: "Yes"}
@@ -508,6 +508,18 @@ def test_read_ext_fc_catinput_fields():
             _ws({(0, 0): "x"}), {"ext_fc": (1,)}
         ).values()
     )
+
+
+def test_selected_ext_fc_rejects_malformed_age_band_segment():
+    ws = _ws({
+        (3, 0): 1, (3, 244): "Yes",
+        (3, 251): "50,60,30000;bad",
+    }, ncols=260)
+    with pytest.raises(
+        ValueError,
+        match=r"Ext-FC category 1 extended_family age bands: malformed band 'bad'",
+    ):
+        cl._read_ext_fc_catinput_fields(ws, {"ext_fc": (1,)})
 
 
 # ---------------------------------------------------------------------------

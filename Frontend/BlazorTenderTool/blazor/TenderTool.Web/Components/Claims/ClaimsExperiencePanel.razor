@@ -1,0 +1,40 @@
+@using TenderTool.Application.Claims
+@using TenderTool.Application.Quotes
+@using TenderTool.Domain.Claims
+@inject ClaimsExperienceReview Review
+@inject QuoteService Quotes
+
+@{
+    var quote = Quotes.ActiveQuote;
+    var result = Review.Review(quote);
+}
+<section class="tt-panel" aria-labelledby="claims-heading">
+    <h2 id="claims-heading">Claims experience</h2>
+    <p>Enter structured experience for the selected quote. An attachment alone is not validation.</p>
+    @if (result.ClaimsRequirementsMet)
+    {
+        <p role="status">Saved claims requirements are met. This does not establish overall pricing readiness.</p>
+    }
+    else
+    {
+        <p role="status">Claims requirements are incomplete; this quote is not claims-ready for pricing.</p>
+    }
+    @if (result.Findings.Count > 0)
+    {
+        <ul aria-label="Claims findings">
+            @foreach (var finding in result.Findings)
+            {
+                <li><strong>@finding.Severity:</strong> @finding.Message</li>
+            }
+        </ul>
+    }
+    @foreach (var product in Review.SelectedProducts(quote))
+    {
+        <ClaimsProductEditor @key="(quote, product.Code)" Quote="quote" Product="product"
+                             Saved="Refresh" />
+    }
+</section>
+
+@code {
+    private void Refresh() => StateHasChanged();
+}

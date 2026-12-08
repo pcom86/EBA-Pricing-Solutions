@@ -4,7 +4,6 @@ import os
 import shutil
 import tempfile
 from pathlib import Path, PurePosixPath
-from typing import Any
 from urllib.parse import urlsplit
 
 from .settings import ConfigurationError, get_settings, validate_location
@@ -175,7 +174,7 @@ def select_snapshot(root: str, name: str | None, client=None) -> Path:
             raise ValueError("Snapshot name must be a single directory name")
         folder = local_directory(join_location(root, name), client)
     elif store.remote:
-        modified: dict[str, Any] = {}
+        modified = {}
         for obj in store.objects():
             parts = PurePosixPath(obj["Key"]).parts
             if len(parts) == 2 and parts[-1].endswith(".parquet"):
@@ -184,8 +183,7 @@ def select_snapshot(root: str, name: str | None, client=None) -> Path:
                 modified[version] = max(modified.get(version, timestamp), timestamp)
         if not modified:
             raise FileNotFoundError(f"No non-empty snapshot under {root}")
-        latest_version = max(modified.items(), key=lambda kv: kv[1])[0]
-        folder = local_directory(join_location(root, latest_version), client)
+        folder = local_directory(join_location(root, max(modified, key=modified.get)), client)
     else:
         base = Path(root)
         candidates = [p for p in base.iterdir() if p.is_dir() and any(p.glob("*.parquet"))]

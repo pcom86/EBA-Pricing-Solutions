@@ -562,14 +562,23 @@ class TestLocalDirLifecycle:
 
     def test_register_then_release_deletes_at_zero(self, tmp_path):
         d = tmp_path / "stage"
+        other = tmp_path / "other"
         d.mkdir()
+        other.mkdir()
         (d / "f.txt").write_text("x")
+        (other / "f.txt").write_text("y")
         async_state.register_local_dir(str(d), 2)
+        async_state.register_local_dir(str(other), 1)
         assert d.exists()
         async_state.release_local_dir(str(d))
         assert d.exists()  # one consumer left
         async_state.release_local_dir(str(d))
         assert not d.exists()
+        async_state.release_local_dir(str(d))
+        assert other.exists()
+        assert async_state._dir_pending_consumers[str(other)] == 1
+        async_state.release_local_dir(str(other))
+        assert not other.exists()
 
     def test_release_unregistered_is_noop(self, tmp_path):
         d = tmp_path / "stage"
@@ -741,6 +750,25 @@ class TestDbHelpers:
 # ===========================================================================
 
 class TestRunSingleQuote:
+    def test_async_ok_means_priced_and_report_scheduled(self, tmp_path, monkeypatch):
+        import ctr_loader.ctr_loader_v2 as loader
+        from pricing_engine import engine
+
+        queued = []
+        monkeypatch.setattr(cr, "local_file", lambda path: Path(path))
+        monkeypatch.setattr(loader, "load_ctr", lambda path: SimpleNamespace(
+            scheme=SimpleNamespace(scheme_name="Test", quote_number=1)))
+        monkeypatch.setattr(engine, "build_context", lambda *args: object())
+        monkeypatch.setattr(engine, "price_all_products", lambda *args: {})
+        monkeypatch.setattr(cr, "_get_report_executor", lambda: SimpleNamespace(
+            submit=lambda fn, job: queued.append((fn, job))))
+
+        result = cr.run_single_quote(tmp_path / "input.ctr", object(), object(), tmp_path,
+                                     wait_for_reports=False)
+        assert result.status == "OK"
+        assert len(queued) == 1
+        assert not Path(result.output_path).exists()
+
     def test_success_writes_xlsx_and_parquet(
             self, tmp_path, basis_assump, patched_load_ctr,
             stub_report_writer, ctr_bundle):
@@ -873,6 +901,143 @@ class TestWriteReportWorkerDbPaths:
         }
         defaults.update(kw)
         return cr.ReportWriteJob(**defaults)
+
+    def _run_threads_inline(self, monkeypatch):
+        class ImmediateThread:
+            def __init__(self, target, **_kwargs):
+                self.target = target
+
+            def start(self):
+                self.target()
+
+        monkeypatch.setattr(
+            cr, "threading", SimpleNamespace(Thread=ImmediateThread)
+        )
+
+    def test_async_report_failure_cleans_partial_staging(
+            self, tmp_path, monkeypatch, caplog):
+        import reporting
+
+        staging_root = tmp_path / "staging"
+        monkeypatch.setattr(cr, "get_settings", lambda: SimpleNamespace(
+            db_enabled=False, staging_dir=staging_root))
+        unrelated_dir = staging_root / "another_quote"
+        unrelated_dir.mkdir(parents=True)
+        unrelated_file = unrelated_dir / "keep.txt"
+        unrelated_file.write_text("unrelated staging data")
+
+        attempt_dirs = []
+
+        def partial_then_fail(workbook_path, **_kwargs):
+            workbook_path = Path(workbook_path)
+            attempt_dirs.append(workbook_path.parent)
+            workbook_path.with_name(
+                f"{workbook_path.stem}_calc.parquet"
+            ).write_bytes(b"partial member pricing data")
+            raise OSError("synthetic report failure")
+
+        monkeypatch.setattr(reporting, "write_pricing_report", partial_then_fail)
+        cr._write_report_worker(self._job(tmp_path, wait_for_reports=False))
+
+        assert len(attempt_dirs) == 1
+        attempt_dir = attempt_dirs[0]
+        assert attempt_dir.parent == staging_root
+        assert not attempt_dir.exists()
+        assert unrelated_file.read_text() == "unrelated staging data"
+        assert not (tmp_path / "out.xlsx").exists()
+        assert not (tmp_path / "out_calc.parquet").exists()
+        assert "failed to write report for TestScheme" in caplog.text
+        assert "synthetic report failure" in caplog.text
+
+    def test_sync_report_failure_cleans_partial_staging_and_propagates(
+            self, tmp_path, monkeypatch):
+        import reporting
+
+        staging_root = tmp_path / "staging"
+        monkeypatch.setattr(cr, "get_settings", lambda: SimpleNamespace(
+            db_enabled=False, staging_dir=staging_root))
+        attempt_dirs = []
+
+        def partial_then_fail(workbook_path, **_kwargs):
+            workbook_path = Path(workbook_path)
+            attempt_dirs.append(workbook_path.parent)
+            workbook_path.with_name(
+                f"{workbook_path.stem}_calc.parquet"
+            ).write_bytes(b"partial member pricing data")
+            raise OSError("synthetic report failure")
+
+        monkeypatch.setattr(reporting, "write_pricing_report", partial_then_fail)
+        with pytest.raises(OSError, match="synthetic report failure"):
+            cr._write_report_worker(self._job(tmp_path, wait_for_reports=True))
+
+        assert len(attempt_dirs) == 1
+        assert not attempt_dirs[0].exists()
+        assert not (tmp_path / "out.xlsx").exists()
+        assert not (tmp_path / "out_calc.parquet").exists()
+
+    def test_async_success_publishes_outputs_then_cleans_staging(
+            self, tmp_path, monkeypatch, stub_report_writer):
+        staging_root = tmp_path / "staging"
+        monkeypatch.setattr(cr, "get_settings", lambda: SimpleNamespace(
+            db_enabled=False, staging_dir=staging_root))
+        self._run_threads_inline(monkeypatch)
+
+        cr._write_report_worker(self._job(tmp_path, wait_for_reports=False))
+
+        assert (tmp_path / "out.xlsx").read_bytes() == b"fake-xlsx"
+        assert pl.read_parquet(tmp_path / "out_calc.parquet").height == 1
+        assert list(staging_root.iterdir()) == []
+
+    @pytest.mark.parametrize("db_status", ["success", "failed"])
+    def test_async_db_consumer_owns_staging_until_final_release(
+            self, db_status, tmp_path, monkeypatch, stub_report_writer):
+        staging_root = tmp_path / "staging"
+        monkeypatch.setattr(cr, "get_settings", lambda: SimpleNamespace(
+            db_enabled=True, staging_dir=staging_root,
+            artifact_root=str(tmp_path / "artifacts"),
+            db_connection_string="unused", database_workers=1))
+        monkeypatch.setattr(cr, "_is_db_reachable", lambda: True)
+        self._run_threads_inline(monkeypatch)
+
+        class DeferredExecutor:
+            def submit(self, target):
+                self.target = target
+
+        executor = DeferredExecutor()
+        monkeypatch.setattr(cr, "_get_db_executor", lambda: executor)
+        import pricing_engine.db_loader as dbl
+        summary = (
+            {"status": "success", "run_id": "fake-run", "rows": 1,
+             "timing": {"total": 0.0}}
+            if db_status == "success"
+            else {"status": "failed", "error": "synthetic persistence failure"}
+        )
+        persisted = []
+        monkeypatch.setattr(
+            dbl, "load_run_to_db",
+            lambda *args, **kwargs: persisted.append(True) or summary,
+        )
+
+        cr._write_report_worker(self._job(tmp_path, wait_for_reports=False))
+
+        assert (tmp_path / "out.xlsx").read_bytes() == b"fake-xlsx"
+        assert (tmp_path / "out_calc.parquet").is_file()
+        assert async_state.db_writes_pending() == 0
+        assert len(list(staging_root.iterdir())) == 1
+        attempt_dir = next(staging_root.iterdir())
+        staged_parquet = attempt_dir / "out_calc.parquet"
+        assert staged_parquet.is_file()
+        assert pl.read_parquet(staged_parquet).to_dicts()[0]["member_no"] == 1
+        assert async_state._dir_pending_consumers[str(attempt_dir)] == 1
+
+        executor.target()
+
+        assert persisted == [True]
+        assert async_state.db_writes_pending() == 0
+        assert not attempt_dir.exists()
+        assert list(staging_root.iterdir()) == []
+        assert (tmp_path / "out.xlsx").read_bytes() == b"fake-xlsx"
+        assert pl.read_parquet(tmp_path / "out_calc.parquet").height == 1
 
     def test_db_enabled_but_unreachable_raises(
             self, tmp_path, monkeypatch, stub_report_writer):

@@ -1,0 +1,12 @@
+{
+  "name": "tender-tool-browser-tests",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "node --test smoke.test.js"
+  },
+  "devDependencies": {
+    "playwright": "1.55.1"
+  }
+}

@@ -1,0 +1,51 @@
+@using TenderTool.Domain.Validation
+@using TenderTool.Web.Components.Validation
+
+<div class="tt-form-field">
+<ValidationField Target="@Target" Issues="@FieldIssues" Context="validation">
+<label class="form-label" for="@Id">@Label</label>
+@if (Editable)
+{
+    <input id="@Id" @attributes='validation.Attributes("form-control")' list="@(Id + "-options")"
+           value="@Value" @onchange="Change"
+           />
+    <datalist id="@(Id + "-options")">
+        @foreach (var option in Options)
+        {
+            <option @key="option" value="@option"></option>
+        }
+    </datalist>
+}
+else
+{
+    <select id="@Id" @attributes='validation.Attributes("form-select")' value="@Value" @onchange="Change">
+        @if (!Options.Contains(Value, StringComparer.Ordinal))
+        {
+            <option value="@Value">@Value (saved value)</option>
+        }
+        @foreach (var option in Options)
+        {
+            <option @key="option" value="@option">@option</option>
+        }
+    </select>
+}
+</ValidationField>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public string Id { get; set; } = string.Empty;
+    [Parameter, EditorRequired] public string Label { get; set; } = string.Empty;
+    [Parameter] public string Value { get; set; } = string.Empty;
+    [Parameter] public IReadOnlyList<string> Options { get; set; } = [];
+    [Parameter] public bool Editable { get; set; }
+    [Parameter] public string? Error { get; set; }
+    [Parameter] public string? ValidationPath { get; set; }
+    [Parameter] public EventCallback<string> ValueChanged { get; set; }
+
+    private ValidationTarget Target => new("scheme", ValidationPath ?? Id);
+    private IReadOnlyList<ValidationIssue> FieldIssues => string.IsNullOrEmpty(Error)
+        ? [] : [new ValidationIssue("scheme", Id, -1, Error)];
+
+    private Task Change(ChangeEventArgs args) =>
+        ValueChanged.InvokeAsync(args.Value?.ToString() ?? string.Empty);
+}

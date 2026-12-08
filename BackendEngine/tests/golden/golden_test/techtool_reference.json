@@ -1,0 +1,38 @@
+{
+  "fc": {
+    "eligible_members": 9904,
+    "engine_total_annual_premium": 7397685.771037919,
+    "note": "Engine technical subtotal and Tech Tool cross-subsidy pool are different semantic layers.",
+    "tech_cross_subsidy_pool": 7332219.525276622,
+    "tech_gross_risk_premium": 8321528.295573878
+  },
+  "gip": {
+    "active_members": 9490,
+    "admin_rate": 0.1,
+    "cash_for_loved_ones_rate": 0.015,
+    "prb_rate": 0.03,
+    "profit_rate": 0.1,
+    "tech_gross_premium": 18178216.5565254,
+    "tech_net_risk": 14130501.982316978,
+    "vat_rate": 0.15
+  },
+  "reconciliation_status": {
+    "ext_fc": "30/30 rate-card rows complete",
+    "fc": "complete",
+    "gip": "97/97 checks passed",
+    "gla_family": "10/10 active products complete",
+    "tip": "107/107 checks passed"
+  },
+  "role": "Historical reconciliation evidence only. The durable regression oracle is the engine Parquet/JSON baseline.",
+  "tip": {
+    "active_members": 9454,
+    "admin_rate": 0.1,
+    "cash_for_loved_ones_rate": 0.015,
+    "prb_rate": 0.03,
+    "profit_rate": 0.1,
+    "tech_gross_premium": 4447193.205614904,
+    "tech_net_risk": 3496787.537148861,
+    "vat_rate": 0.15
+  },
+  "workbook_name": "Combined Tech Tool.xlsb"
+}

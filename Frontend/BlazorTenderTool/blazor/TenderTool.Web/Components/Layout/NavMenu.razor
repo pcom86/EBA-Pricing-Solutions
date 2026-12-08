@@ -1,0 +1,27 @@
+@using TenderTool.Domain.Products
+
+<input type="checkbox" title="Navigation menu" aria-label="Toggle navigation menu" class="navbar-toggler" />
+
+<div class="nav-scrollable" onclick="document.querySelector('.navbar-toggler').checked = false">
+    <nav aria-label="Main navigation">
+        <p class="nav-section-label">Scheme</p>
+        <NavLink class="nav-link" href="" Match="NavLinkMatch.All">Summary</NavLink>
+        <NavLink class="nav-link" href="scheme">Scheme</NavLink>
+        <NavLink class="nav-link" href="setup">Setup</NavLink>
+        <NavLink class="nav-link" href="members">Members</NavLink>
+        <p class="nav-section-label">Products</p>
+        @if (SelectedProducts.Count == 0)
+        {
+            <span class="nav-empty">(tick products on Setup)</span>
+        }
+        else
+        {
+            @foreach (var product in SelectedProducts)
+            {
+                <NavLink @key="product.Code" class="nav-link" href="@ProductPath(product)">
+                    @product.Name
+                </NavLink>
+            }
+        }
+    </nav>
+</div>

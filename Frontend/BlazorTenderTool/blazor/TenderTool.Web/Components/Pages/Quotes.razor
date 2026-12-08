@@ -1,0 +1,63 @@
+@page "/quotes"
+
+@using TenderTool.Web.Components.Quotes
+@using TenderTool.Web.Components.Claims
+@using TenderTool.Application.Quotes
+<PageTitle>Quotes | Tender Tool</PageTitle>
+
+<div class="tt-page tt-workflow-page tt-quotes-page">
+    <header class="tt-page-header">
+        <div>
+            <p class="tt-eyebrow">Tender workspace</p>
+            <h1>Quotes</h1>
+            <p class="text-muted">
+                Manage the active quote from the quote bar. Download CTR files or recover locally saved work below.
+            </p>
+        </div>
+    </header>
+
+    <p class="tt-status tt-feedback-status" role="status">@_autosaveStatus</p>
+
+    @if (!string.IsNullOrWhiteSpace(_message))
+    {
+        <div class="@MessageCssClass" role="alert">
+            @_message
+        </div>
+    }
+
+    <p class="tt-recovery-note">@QuoteService.Quotes.Count quote(s) in this tender.</p>
+
+    <ClaimsExperiencePanel />
+    <CtrDownloadPanel />
+    <CheckerDownload />
+
+    <section aria-label="Local recovery" class="tt-panel">
+        <div class="tt-section-heading">
+            <div>
+                <h2>Local recovery</h2>
+                <p>Pick up an earlier locally saved session.</p>
+            </div>
+            <button class="btn btn-outline-secondary" @onclick="RefreshRecovery" disabled="@_busy">
+                Refresh recovery
+            </button>
+        </div>
+        <p class="tt-recovery-note">Only this trusted local user should use this application. Autosaves are retained for 30 days.</p>
+        <p class="tt-recovery-note">Recover copy replaces the current tender; the original recovery snapshot is kept until cleared or expired.</p>
+        @if (!_busy && _recoverable.Count == 0)
+        {
+            <p class="tt-empty-state" role="status">No recoverable autosaves are available.</p>
+        }
+        @foreach (var entry in _recoverable)
+        {
+            <div class="tt-recovery-entry" @key="entry.WorkspaceId">
+                <span>Saved @entry.SavedAt.ToLocalTime().ToString("g")</span>
+                <button class="btn btn-outline-primary" @onclick="() => Recover(entry)" disabled="@_busy">
+                    Recover copy
+                </button>
+                <button class="btn btn-outline-danger" @onclick="() => Clear(entry)" disabled="@_busy">
+                    Clear autosave
+                </button>
+            </div>
+        }
+    </section>
+</div>

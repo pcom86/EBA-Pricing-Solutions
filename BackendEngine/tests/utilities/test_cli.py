@@ -1,73 +1,117 @@
 from __future__ import annotations
 
-import argparse
-import logging
+import json
 import os
 import sys
+import tempfile
+import types
+import unittest
 from pathlib import Path
+from unittest.mock import Mock, patch
 
 from gap_config import get_settings
-from gap_config.storage import local_directory, local_file
+from pricing_engine.cli import main
 
-logger = logging.getLogger(__name__)
+from tests.utilities.fake_s3 import FakeS3
 
 
-def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Run GAP pricing with filesystem or S3 inputs and outputs")
-    parser.add_argument("--config", help="JSON configuration file (overrides GAP_CONFIG_FILE)")
-    source = parser.add_mutually_exclusive_group()
-    source.add_argument("--ctr-dir", help="Input directory or s3://bucket/prefix")
-    source.add_argument("--ctr-file", action="append", help="Input file or S3 object URI; repeat for multiple files")
-    parser.add_argument("--basis-dir", help="Explicit snapshot directory or S3 prefix")
-    parser.add_argument("--assumption-dir", help="Explicit snapshot directory or S3 prefix")
-    parser.add_argument("--output-dir", help="Output directory or s3://bucket/prefix")
-    parser.add_argument("--workers", type=int, help="Concurrent pricing workers")
-    parser.add_argument("--report", choices=("xlsx", "html", "parquet"), default="xlsx")
-    parser.add_argument("--check-config", action="store_true", help="Validate configuration and writable working directories without pricing")
-    args = parser.parse_args(argv)
-    logging.basicConfig(level=logging.INFO, stream=sys.stdout, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
-    try:
-        if args.config:
-            os.environ["GAP_CONFIG_FILE"] = str(Path(args.config).resolve())
-        get_settings.cache_clear()
-        settings = get_settings()
-        settings.validate_runtime()
-        if args.workers is not None and args.workers < 1:
-            raise ValueError("--workers must be a positive integer")
-        if args.check_config:
-            logger.info("Configuration valid: %s", settings.config_file)
-            return 0
-        from ctr_loader.engine_paths import snapshot_dir
-        basis_dir = local_directory(args.basis_dir) if args.basis_dir else snapshot_dir("basis")
-        assumption_dir = local_directory(args.assumption_dir) if args.assumption_dir else snapshot_dir("assumption")
-        if args.ctr_file:
-            inputs = [local_file(path) for path in args.ctr_file]
-        else:
-            input_dir = local_directory(args.ctr_dir or settings.input_dir)
-            inputs = sorted(p for p in input_dir.iterdir() if p.is_file() and p.suffix.lower() == ".ctr")
-        if not inputs:
-            raise ValueError("No CTR input files found")
-        from .concurrent_runner import load_shared_snapshots, run_quotes_concurrent
-        basis, assumptions = load_shared_snapshots(basis_dir, assumption_dir)
-        _mode_map: dict[str, bool | str] = {"xlsx": True, "html": "html", "parquet": False}
-        report_mode = _mode_map[args.report]
-        summary = run_quotes_concurrent(
-            inputs, basis, assumptions, args.output_dir or settings.output_dir,
-            basis_snapshot=basis_dir.name, assump_snapshot=assumption_dir.name,
-            max_workers=args.workers, write_report=report_mode, wait_for_reports=True,
-            basis_folder=str(basis_dir), assump_folder=str(assumption_dir),
-        )
-        failures = summary.filter(summary["status"] != "OK")
-        if failures.height:
-            for row in failures.iter_rows(named=True):
-                logger.error("Quote failed: %s: %s", row["ctr_name"], row["error"])
-            return 1
-        logger.info("Completed and published %s quote(s)", summary.height)
-        return 0
-    except Exception:
-        logger.exception("Pricing job failed")
-        return 1
+class Summary:
+    def __init__(self, failed=False):
+        self.height = 1
+        self.failed = failed
+
+    def __getitem__(self, name):
+        return "OK"
+
+    def filter(self, expression):
+        return types.SimpleNamespace(height=int(self.failed),
+            iter_rows=lambda named: [{"ctr_name": "example.ctr", "error": "publication failed"}])
+
+
+class ConcurrentRunnerModule(types.ModuleType):
+    load_shared_snapshots: Mock
+    run_quotes_concurrent: Mock
+
+
+class CliTests(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        self.root = Path(self.temporary.name)
+        self.config = self.root / "config.json"
+        self.data = {"paths": {"input": "inputs", "output": "output", "cache": "cache", "staging": "staging",
+            "basis": "basis", "assumptions": "assumptions"}, "snapshots": {"basis": "v1", "assumptions": "v1"}}
+        self.write_config()
+        for name in ("inputs", "basis/v1", "assumptions/v1"):
+            (self.root / name).mkdir(parents=True)
+        (self.root / "inputs" / "example.CTR").write_bytes(b"CTR fixture")
+        for name in ("basis", "assumptions"):
+            (self.root / name / "v1" / "table.parquet").write_bytes(b"snapshot fixture")
+        self.runner = ConcurrentRunnerModule("pricing_engine.concurrent_runner")
+        self.runner.load_shared_snapshots = Mock(return_value=(object(), object()))
+        self.runner.run_quotes_concurrent = Mock(return_value=Summary())
+        modules = patch.dict(sys.modules, {"pricing_engine.concurrent_runner": self.runner})
+        modules.start()
+        self.addCleanup(modules.stop)
+        environment = patch.dict(os.environ, {"GAP_CONFIG_FILE": str(self.config)}, clear=True)
+        environment.start()
+        self.addCleanup(environment.stop)
+        self.addCleanup(get_settings.cache_clear)
+
+    def write_config(self):
+        self.config.write_text(json.dumps(self.data), encoding="utf-8")
+
+    def test_config_check_does_not_price_or_import_core_dependencies(self):
+        with patch.dict(sys.modules, {"polars": None, "boto3": None}):
+            self.assertEqual(main(["--check-config"]), 0)
+        self.runner.run_quotes_concurrent.assert_not_called()
+
+    def test_cli_overrides_json_and_waits_for_reports(self):
+        output = str(self.root / "override")
+        self.assertEqual(main(["--output-dir", output, "--workers", "2", "--report", "html"]), 0)
+        call = self.runner.run_quotes_concurrent.call_args
+        self.assertEqual(call.args[3], output)
+        self.assertTrue(call.kwargs["wait_for_reports"])
+        self.assertEqual(call.kwargs["max_workers"], 2)
+        self.assertEqual(call.kwargs["write_report"], "html")
+        self.assertEqual(call.args[0][0].name, "example.CTR")
+        self.assertEqual(call.kwargs["basis_folder"], str(self.root / "basis" / "v1"))
+
+    def test_report_failure_returns_nonzero(self):
+        self.runner.run_quotes_concurrent.return_value = Summary(failed=True)
+        with self.assertLogs("pricing_engine.cli", level="ERROR"):
+            self.assertEqual(main([]), 1)
+
+    def test_no_inputs_and_invalid_worker_count_fail(self):
+        (self.root / "inputs" / "example.CTR").unlink()
+        with self.assertLogs("pricing_engine.cli", level="ERROR"):
+            self.assertEqual(main([]), 1)
+        with self.assertLogs("pricing_engine.cli", level="ERROR"):
+            self.assertEqual(main(["--workers", "0", "--check-config"]), 1)
+        self.runner.run_quotes_concurrent.assert_not_called()
+
+    def test_missing_database_secret_fails_before_pricing(self):
+        with patch.dict(os.environ, {"GAP_DB_ENABLED": "true"}), self.assertLogs("pricing_engine.cli", level="ERROR"):
+            self.assertEqual(main([]), 1)
+        self.runner.run_quotes_concurrent.assert_not_called()
+
+    def test_s3_inputs_and_snapshots_stage_before_pricing(self):
+        client = FakeS3()
+        for key in ("inputs/example.ctr", "basis/v1/table.parquet", "assumptions/v1/table.parquet"):
+            client.seed("bucket", key)
+        self.data["paths"].update({"input": "s3://bucket/inputs", "basis": "s3://bucket/basis",
+            "assumptions": "s3://bucket/assumptions", "output": "s3://bucket/output"})
+        self.write_config()
+        factory = Mock(return_value=client)
+        with patch.dict(sys.modules, {"boto3": types.SimpleNamespace(client=factory)}):
+            self.assertEqual(main([]), 0)
+        call = self.runner.run_quotes_concurrent.call_args
+        self.assertEqual(call.args[3], "s3://bucket/output")
+        self.assertTrue(call.args[0][0].is_file())
+        self.assertTrue(Path(call.kwargs["basis_folder"]).is_dir())
+        self.assertTrue(Path(call.kwargs["assump_folder"]).is_dir())
+        self.assertTrue(all(args == ("s3",) and not kwargs for args, kwargs in factory.call_args_list))
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    unittest.main()

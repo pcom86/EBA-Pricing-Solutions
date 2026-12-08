@@ -1,0 +1,78 @@
+@using DetailEditor = TenderTool.Application.Benefits.ExtendedFamilyDetailEditor
+@using TenderTool.Web.Components.Validation
+@implements IAsyncDisposable
+
+@if (_draft is not null)
+{
+    <section class="tt-panel tt-benefit-detail tt-benefit-detail--extended-family" aria-label="Extended Family details">
+        @if (_error is not null)
+        {
+            <div class="alert alert-danger" role="alert">@_error</div>
+        }
+        <p role="status">@_status</p>
+        @if (_issues.Count > 0)
+        {
+            <FieldValidationSummary Issues="@_issues.Select(TenderTool.Web.Validation.LegacyValidationAdapter.FromIssue).ToArray()" />
+        }
+        <fieldset>
+            <legend>Population statistics (read-only)</legend>
+            <label>Proportion males <input class="form-control" value="@_draft.ProportionMales" readonly /></label>
+            <label>Average annual salary (R) <input class="form-control" value="@_draft.AverageAnnualSalary" readonly /></label>
+        </fieldset>
+        @for (var section = 0; section < 2; section++)
+        {
+            var parents = section == 0;
+            var title = parents ? "Parents" : "Extended family";
+            var selected = parents ? _draft.ExtParentsSelected : _draft.ExtOtherFamSelected;
+            var distribution = parents ? _draft.ExtendedParentDistAvailable : _draft.ExtendedFamilyDistAvailable;
+            var bands = parents ? _draft.ParentBands : _draft.FamilyBands;
+            <fieldset @key="parents">
+                <legend>@title cover</legend>
+                <label>@title selected
+                    <select class="form-select" value="@selected" @onchange="args => SetChoiceAsync(parents, false, args)">
+                        @foreach (var choice in Editor.Choices)
+                        {
+                            <option @key="choice" value="@choice">@choice</option>
+                        }
+                    </select>
+                </label>
+                @if (DetailEditor.IsEnabled(selected))
+                {
+                <fieldset>
+                    <label>@title distribution available
+                        <select class="form-select" value="@distribution" @onchange="args => SetChoiceAsync(parents, true, args)">
+                            @foreach (var choice in Editor.Choices)
+                            {
+                                <option @key="choice" value="@choice">@choice</option>
+                            }
+                        </select>
+                    </label>
+                    <h3>Age bands — @title</h3>
+                    <table class="table">
+                        <thead><tr><th>Start age</th><th>End age</th><th>Cover amount (R)</th></tr></thead>
+                        <tbody>
+                            @for (var index = 0; index < bands.Count; index++)
+                            {
+                                var row = index;
+                                var band = bands[row];
+                                <tr @key="row">
+                                    <td><ValidationField Target='@BandTarget(parents, row, "start_age")' Issues='@TargetIssues(BandTarget(parents, row, "start_age"), InputKey(parents, row, "start"))' Context="validation"><input aria-label="@($"{title} band {row + 1} start age")" @attributes='validation.Attributes("form-control")'
+                                               value="@BandText(parents, row, "start", band.StartAge)"
+                                               @oninput='args => SetBandAsync(parents, row, "start", args)' /></ValidationField></td>
+                                    <td><ValidationField Target='@BandTarget(parents, row, "end_age")' Issues='@TargetIssues(BandTarget(parents, row, "end_age"), InputKey(parents, row, "end"))' Context="validation"><input aria-label="@($"{title} band {row + 1} end age")" @attributes='validation.Attributes("form-control")'
+                                               value="@BandText(parents, row, "end", band.EndAge)"
+                                               @oninput='args => SetBandAsync(parents, row, "end", args)' /></ValidationField></td>
+                                    <td><ValidationField Target='@BandTarget(parents, row, "cover")' Issues='@TargetIssues(BandTarget(parents, row, "cover"), InputKey(parents, row, "cover"))' Context="validation"><input aria-label="@($"{title} band {row + 1} cover")" @attributes='validation.Attributes("form-control")'
+                                               value="@BandText(parents, row, "cover", band.Cover)"
+                                               @oninput='args => SetBandAsync(parents, row, "cover", args)' /></ValidationField></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </fieldset>
+                }
+            </fieldset>
+        }
+        <button type="button" class="btn btn-primary" disabled="@_busy" @onclick="RetrySaveAsync">Save details</button>
+    </section>
+}

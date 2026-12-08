@@ -7,11 +7,10 @@ import logging
 import time
 import uuid
 from collections import defaultdict
-from datetime import UTC, date, datetime
+from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from ctr_loader.ctr_coerce import as_float
 from ctr_loader.ctr_schemas import SchemeRecord
 from gap_config.storage import Storage
 from rapidfuzz import fuzz
@@ -137,7 +136,7 @@ _COMB_EPOCH = datetime(2020, 1, 1)
 
 def sql_seq_guid() -> str:
     rnd = bytearray(uuid.uuid4().bytes[:10])
-    now = datetime.now(UTC).replace(tzinfo=None)
+    now = datetime.now(timezone.utc).replace(tzinfo=None)
     days = (now - _COMB_EPOCH).days
     midnight = now.replace(hour=0, minute=0, second=0, microsecond=0)
     ticks = int((now - midnight).total_seconds() * 1000 / 3.333333)
@@ -149,6 +148,9 @@ _INT_KEYED_DICT_FIELDS = {
     "fc_max_no_of_spouses", "fc_parents_included", "fc_parents_in_law_included",
     "fc_include_ctc", "fc_paid_up_benefits_active", "fc_pup_death", "fc_pup_lsdb",
     "fc_pup_death_lsdb", "fc_benefit_amounts",
+    "ext_fc_extended_family_selected", "ext_fc_parents_selected", "ext_fc_pct_male",
+    "ext_fc_avg_salary", "ext_fc_parent_dist_available", "ext_fc_family_dist_available",
+    "ext_fc_age_bands",
     "gip_nra", "gip_cover_type", "gip_tax_options", "gip_escalation_type",
     "gip_escalation_pct", "gip_waiting_period", "gip_backdating",
     "gip_include_conversion_option", "gip_pre_ex_before", "gip_pre_ex_after",
@@ -203,6 +205,19 @@ def decode_scheme_record(json_str: str):
             val = {int(k): v for k, v in val.items()}
         kwargs[f.name] = val
     return SchemeRecord(**kwargs)
+
+
+def _validate_required_member_sheets(scheme, active_products, sheet_names) -> None:
+    from .engine import _resolve_member_role
+
+    required = {"gla_sheet"}
+    required.update(
+        _resolve_member_role(product, None, scheme)
+        for product in active_products if product != "ext_fc"
+    )
+    missing = required - set(sheet_names)
+    if missing:
+        raise ValueError(f"Missing required member sheets: {', '.join(sorted(missing))}")
 
 
 def _load_scheme_snapshot(cur, s3, scheme_id: str, run_id: str, ctr) -> None:
@@ -263,7 +278,7 @@ def _get_or_create_scheme(cur, ctr, case_id: str | None = None, quote_seq: int |
         if existing_biz_key is None:
             s = ctr.scheme
             internal_gla_code = s.scheme_codes.get("gla", "UNKNOWN")
-            _biz_ts = datetime.now(UTC).strftime("%Y%m%d%H%M%S")
+            _biz_ts = datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S")
             _biz_quote = s.quote_number if s.quote_number is not None else "X"
             healed_biz_key = f"{_biz_ts}_{internal_gla_code}_{_biz_quote}_{ctr.ctr_fingerprint[:8]}"
             cur.execute(
@@ -293,7 +308,7 @@ def _get_or_create_scheme(cur, ctr, case_id: str | None = None, quote_seq: int |
     s = ctr.scheme
     internal_gla_code = s.scheme_codes.get("gla", "UNKNOWN")
 
-    _biz_ts = datetime.now(UTC).strftime("%Y%m%d%H%M%S")
+    _biz_ts = datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S")
     _biz_quote = s.quote_number if s.quote_number is not None else "X"
     scheme_business_key = f"{_biz_ts}_{internal_gla_code}_{_biz_quote}_{ctr.ctr_fingerprint[:8]}"
 
@@ -374,8 +389,18 @@ def _load_category_config(cur, scheme_id: str, ctr) -> int:
         core = {k: field_map.get(k) for k in CORE_CATEGORY_FIELDS}
         tail = {k: v for k, v in field_map.items() if k not in CORE_CATEGORY_FIELDS}
 
-        cat_flag = as_float(core.get("category_flag"))
-        bmult = as_float(core.get("benefit_multiple"))
+        cat_flag = None
+        if core.get("category_flag") is not None:
+            try:
+                cat_flag = float(core["category_flag"])
+            except (TypeError, ValueError):
+                cat_flag = None
+        bmult = None
+        if core.get("benefit_multiple") is not None:
+            try:
+                bmult = float(core["benefit_multiple"])
+            except (TypeError, ValueError):
+                bmult = None
 
         if key not in existing:
             to_insert.append((
@@ -425,7 +450,7 @@ def _load_scheme_product_config(cur, scheme_id: str, ctr) -> int:
     from ctr_loader.products_registry import IN_SCOPE_PRODUCTS
 
     cur.execute(
-        f"SELECT product, {', '.join(SPC_FIELDS)} FROM scheme_product_config WHERE scheme_id = ?",  # nosec B608 - column names are module constants
+        f"SELECT product, {', '.join(SPC_FIELDS)} FROM scheme_product_config WHERE scheme_id = ?",
         scheme_id,
     )
     existing = {}
@@ -465,12 +490,12 @@ def _load_scheme_product_config(cur, scheme_id: str, ctr) -> int:
             old = existing[product]
             new_vals = []
             changed = False
-            for field_name in SPC_FIELDS:
-                if old.get(field_name) is None and field_map.get(field_name) is not None:
-                    new_vals.append(field_map[field_name])
+            for f in SPC_FIELDS:
+                if old.get(f) is None and field_map.get(f) is not None:
+                    new_vals.append(field_map[f])
                     changed = True
                 else:
-                    new_vals.append(old.get(field_name))
+                    new_vals.append(old.get(f))
             if changed:
                 to_update.append((*new_vals, scheme_id, product))
 
@@ -481,7 +506,7 @@ def _load_scheme_product_config(cur, scheme_id: str, ctr) -> int:
         cur.fast_executemany = False
         try:
             cur.executemany(
-                f"INSERT INTO scheme_product_config ({cols}) VALUES ({placeholders})",  # nosec B608 - identifiers are module constants, values are bound params
+                f"INSERT INTO scheme_product_config ({cols}) VALUES ({placeholders})",
                 to_insert,
             )
         finally:
@@ -492,7 +517,7 @@ def _load_scheme_product_config(cur, scheme_id: str, ctr) -> int:
         cur.fast_executemany = False
         try:
             cur.executemany(
-                f"UPDATE scheme_product_config SET {set_clause} WHERE scheme_id = ? AND product = ?",  # nosec B608 - identifiers are module constants, values are bound params
+                f"UPDATE scheme_product_config SET {set_clause} WHERE scheme_id = ? AND product = ?",
                 to_update,
             )
         finally:
@@ -527,12 +552,12 @@ def _resolve_member(name, dob, gender, salary, candidates_by_dob, claimed_ids: s
         if score > best_score:
             best_score, best = score, cand
 
-    if best is not None and best_score >= MATCH_AUTO_LINK_THRESHOLD:
+    if best_score >= MATCH_AUTO_LINK_THRESHOLD:
         claimed_ids.add(best["member_id"])
         return best["member_id"], "fuzzy_auto", best_score, False, None
 
     queue_entry = None
-    if best is not None and MATCH_QUEUE_THRESHOLD <= best_score < MATCH_AUTO_LINK_THRESHOLD:
+    if MATCH_QUEUE_THRESHOLD <= best_score < MATCH_AUTO_LINK_THRESHOLD:
         queue_entry = {"candidate_member_id": best["member_id"], "score": best_score}
 
     return None, "new", best_score, True, queue_entry
@@ -540,7 +565,7 @@ def _resolve_member(name, dob, gender, salary, candidates_by_dob, claimed_ids: s
 
 def _insert_pricing_results(cur, run_id, df_result, member_id_map):
     insert_sql = (
-        f"INSERT INTO pricing_result (run_id, member_id, product, {','.join(FACT_COLUMNS)}) "  # nosec B608 - column names are module constants
+        f"INSERT INTO pricing_result (run_id, member_id, product, {','.join(FACT_COLUMNS)}) "
         f"VALUES ({','.join(['?'] * (3 + len(FACT_COLUMNS)))})"
     )
 
@@ -572,7 +597,7 @@ def _insert_pricing_results(cur, run_id, df_result, member_id_map):
 
 
 def _resolve_and_insert_member_identities(cur, scheme_id, gla_df, run_id):
-    load_started_at = datetime.now(UTC)
+    load_started_at = datetime.now(timezone.utc)
     candidates_by_dob = _load_existing_identities_by_dob(cur, scheme_id, load_started_at)
     claimed_ids: set = set()
     new_identity_rows, queue_rows, member_id_map = [], [], {}
@@ -643,11 +668,9 @@ def load_run_to_db(conn_str: str, s3: LocalS3, ctr, df_result, parquet_local_pat
         _load_scheme_product_config(cur, scheme_id, ctr)
         result["timing"]["category_config"] = time.perf_counter() - t0
 
-        t0 = time.perf_counter()
         run_id = sql_seq_guid()
+        _validate_required_member_sheets(ctr.scheme, ctr.active_products, ctr.members)
         gla_df = ctr.members["gla_sheet"]
-        member_id_map = _resolve_and_insert_member_identities(cur, scheme_id, gla_df, run_id)
-        result["timing"]["member_resolution"] = time.perf_counter() - t0
 
         t0 = time.perf_counter()
         s3_folder_key = case_id or ctr.scheme.scheme_codes.get("gla", "UNKNOWN")
@@ -657,7 +680,7 @@ def load_run_to_db(conn_str: str, s3: LocalS3, ctr, df_result, parquet_local_pat
         result["timing"]["s3_write"] = time.perf_counter() - t0
 
         t0 = time.perf_counter()
-        started_at = datetime.now(UTC)
+        started_at = datetime.now(timezone.utc)
 
         basis_bundle_hash = None
         assumption_bundle_hash = None
@@ -691,10 +714,11 @@ def load_run_to_db(conn_str: str, s3: LocalS3, ctr, df_result, parquet_local_pat
             engine_version_hash,
         )
 
-        try:
-            _load_scheme_snapshot(cur, s3, scheme_id, run_id, ctr)
-        except Exception as e:  # noqa: BLE001 - scheme snapshot is best-effort; run load continues
-            logger.warning(f"[db_loader] scheme snapshot load failed: {e}")
+        member_started_at = time.perf_counter()
+        member_id_map = _resolve_and_insert_member_identities(cur, scheme_id, gla_df, run_id)
+        result["timing"]["member_resolution"] = time.perf_counter() - member_started_at
+
+        _load_scheme_snapshot(cur, s3, scheme_id, run_id, ctr)
 
         snapshot_rows = []
         for i, row in enumerate(gla_df.iter_rows(named=True)):
@@ -717,7 +741,7 @@ def load_run_to_db(conn_str: str, s3: LocalS3, ctr, df_result, parquet_local_pat
 
         cur.execute(
             "UPDATE run SET status='success', completed_at=? WHERE run_id=?",
-            datetime.now(UTC), run_id,
+            datetime.now(timezone.utc), run_id,
         )
         result["timing"]["run_and_pricing_result"] = time.perf_counter() - t0
 
@@ -791,20 +815,23 @@ def reconstruct_ctr_bundle(conn_str: str, s3, run_id: str):
                 "field": pl.Utf8, "value": pl.Utf8}
     )
 
-    cur.execute(
-        "SELECT sheet_name, s3_key FROM member_sheet_manifest WHERE run_id = ?",
-        run_id,
-    )
-    members = {}
-    for sheet_name, s3_key in cur.fetchall():
-        local_path = s3.get_path(s3_key)
-        members[sheet_name] = pl.read_parquet(local_path)
+    try:
+        cur.execute(
+            "SELECT sheet_name, s3_key FROM member_sheet_manifest WHERE run_id = ?",
+            run_id,
+        )
+        manifest = cur.fetchall()
+        _validate_required_member_sheets(scheme_rec, active_products, (row[0] for row in manifest))
+        members = {}
+        for sheet_name, s3_key in manifest:
+            local_path = s3.get_path(s3_key)
+            members[sheet_name] = pl.read_parquet(local_path)
 
-    cur.execute("SELECT ctr_path, ctr_fingerprint FROM scheme WHERE scheme_id = ?", scheme_id)
-    ctr_path, ctr_fingerprint = cur.fetchone()
-
-    cur.close()
-    conn.close()
+        cur.execute("SELECT ctr_path, ctr_fingerprint FROM scheme WHERE scheme_id = ?", scheme_id)
+        ctr_path, ctr_fingerprint = cur.fetchone()
+    finally:
+        cur.close()
+        conn.close()
 
     from ctr_loader.ctr_schemas import CTRBundle
     return CTRBundle(
@@ -818,3 +845,4 @@ def reconstruct_ctr_bundle(conn_str: str, s3, run_id: str):
         active_categories=active_categories,
         warnings=warnings,
     )
+

@@ -1,0 +1,26 @@
+<section id="ctr-download" class="tt-panel tt-download-panel" aria-label="CTR downloads">
+    <h2>CTR downloads</h2>
+    <p>Download the active quote or a ZIP containing a separate CTR for every quote.</p>
+    <p>CTR downloads do not confirm pricing readiness. <a href="#claims-heading">Review claims findings</a>.</p>
+    @if (QuotesWithClaimsErrors.Count > 0)
+    {
+        <div class="alert alert-warning" role="status">
+            Claims requirements are incomplete for:
+            @string.Join(", ", QuotesWithClaimsErrors).
+        </div>
+    }
+    <button type="button" class="btn btn-outline-primary" disabled="@_busy" @onclick="DownloadCurrentAsync">
+        Download current CTR
+    </button>
+    <button type="button" class="btn btn-outline-primary" disabled="@_busy" @onclick="DownloadAllAsync">
+        Download all CTRs
+    </button>
+    @if (!string.IsNullOrWhiteSpace(_status))
+    {
+        <p class="tt-feedback-status" role="status">@_status</p>
+    }
+    @if (_error is not null)
+    {
+        <div class="alert alert-danger" role="alert">@_error</div>
+    }
+</section>

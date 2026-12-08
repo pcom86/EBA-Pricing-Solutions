@@ -1,0 +1,219 @@
+@page "/setup"
+@using TenderTool.Domain.Rules
+@using TenderTool.Domain.Validation
+@using TenderTool.Web.Components.Validation
+@using TenderTool.Web.Validation
+
+<PageTitle>Setup | Tender Tool</PageTitle>
+
+<div class="tt-page tt-setup-page">
+    <header class="tt-page-header">
+        <div>
+            <h1>Products and categories</h1>
+            <p class="text-muted">
+                Edit category names, then expand a product to allocate it to categories.
+                Imported tender allocations stay locked; change those with Re-allocate categories on the Summary.
+            </p>
+        </div>
+
+        @code {
+            private static ValidationTarget CategoryCountTarget => new("setup", "category_count");
+            private IReadOnlyList<ValidationIssue> CategoryCountIssues => _categoryCountError is null
+                ? [] : [new ValidationIssue("setup", "category_count", -1, _categoryCountError)];
+            private static ValidationTarget CategoryTarget(int code) =>
+                new("categories", "name", code.ToString(System.Globalization.CultureInfo.InvariantCulture));
+            private IReadOnlyList<ValidationIssue> CategoryIssues() =>
+                TenderTool.Domain.Rules.Validation.ValidateCategories(State.Categories)
+                    .Where(issue => issue.Field == "name")
+                    .Select(issue => LegacyValidationAdapter.Field(issue, CategoryTarget(issue.Index)))
+                    .ToArray();
+        }
+        <div class="tt-actions tt-setup-header-tools">
+            <div class="tt-category-count">
+                <label class="form-label" for="category-count">Categories:</label>
+                <div>
+                <ValidationField Target="@CategoryCountTarget" Issues="@CategoryCountIssues" Context="validation">
+                <input id="category-count"
+                       @attributes='validation.Attributes("form-control")'
+                       type="number"
+                       min="1"
+                       max="@MaximumCategories"
+                       step="1"
+                       value="@CategoryCountInput"
+                       disabled="@_busy"
+                       @oninput="StageCategoryCountAsync"
+                       @onchange="ChangeCategoryCountAsync" />
+                </ValidationField>
+                </div>
+            </div>
+            <button class="btn btn-outline-primary"
+                    disabled="@_busy"
+                    @onclick="RetrySaveAsync">
+                Retry local save
+            </button>
+        </div>
+    </header>
+
+    <p class="tt-status" role="status">@_saveStatus</p>
+
+    @if (_error is not null)
+    {
+        <div class="alert alert-danger" role="alert">@_error</div>
+    }
+
+    <section class="tt-panel" aria-label="Product category allocations">
+        <div class="tt-section-heading">
+            <div>
+                <h2>Product allocations</h2>
+                <p class="text-muted">
+                    Category codes are fixed. Renaming a heading changes it for every quote.
+                    Allocations belong to the selected quote.
+                </p>
+            </div>
+        </div>
+
+        @if (State.Categories.Count == 0)
+        {
+            <p class="tt-recovery-note">
+                No categories are currently stored. Increase the count above to add categories.
+            </p>
+        }
+        @{
+            var activeQuote = QuoteService.ActiveQuote;
+            var categoryIssues = CategoryIssues();
+            <FieldValidationSummary Issues="@categoryIssues" />
+            <div class="tt-setup-category-headings" role="list" aria-label="Category names and codes">
+                @foreach (var category in State.Categories.Items)
+                {
+                    var categoryCode = category.Id.Value;
+                    <div class="tt-setup-category-heading" role="listitem" @key="category.Id">
+                        <div>
+                        <label class="visually-hidden" for="@NameInputId(categoryCode)">
+                            Category @categoryCode name
+                        </label>
+                        <ValidationField Target="@CategoryTarget(categoryCode)" Issues="@categoryIssues.Where(issue => issue.Index == categoryCode).ToArray()" Context="validation">
+                        <input id="@NameInputId(categoryCode)"
+                               @attributes='validation.Attributes("tt-category-name")'
+                               type="text"
+                               value="@CategoryNameInput(category)"
+                               placeholder="@CategoryFallback(category)"
+                               title="@CategoryLabel(category)"
+                               disabled="@_busy"
+                               @oninput="args => StageCategoryNameAsync(categoryCode, args)"
+                               @onchange="args => RenameCategoryAsync(categoryCode, args)" />
+                        </ValidationField>
+                        </div>
+                        <span class="tt-category-code">(@categoryCode)</span>
+                    </div>
+                }
+            </div>
+
+            <div class="tt-product-disclosures" aria-label="Product allocations">
+            @foreach (var product in Products.Products)
+            {
+                var reason = ProductAvailability.ProductUnavailableReason(activeQuote, product.Code);
+                var available = string.IsNullOrEmpty(reason);
+                var selectedCategoryCount = State.Categories.Items.Count(category =>
+                    activeQuote.IsLocked(product.Code, category.Id)
+                    || activeQuote.IsAllocated(product.Code, category.Id));
+                <details class="tt-product-disclosure" @key="product.Code">
+                    <summary class="tt-product-disclosure-summary">
+                        <span class="tt-product-disclosure-name">@product.Name</span>
+                        @if (selectedCategoryCount == 0)
+                        {
+                            <span class="tt-product-disclosure-state tt-product-disclosure-state-empty">
+                                Not selected
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="tt-product-disclosure-state tt-product-disclosure-state-selected">
+                                Selected in @selectedCategoryCount @(selectedCategoryCount == 1 ? "category" : "categories")
+                            </span>
+                        }
+                        @if (!available)
+                        {
+                            <span class="tt-product-disclosure-reason">Unavailable: @reason</span>
+                        }
+                    </summary>
+                    <div class="tt-product-disclosure-body">
+                        @if (product.HasVariants())
+                        {
+                            var selectedVariant = DisplayedVariant(activeQuote, product);
+                            var variantReason = ProductAvailability.VariantUnavailableReason(
+                                activeQuote, product.Code, selectedVariant);
+                            <label class="tt-product-variant">
+                                <span>Variant</span>
+                                <select class="form-select"
+                                        @key="(activeQuote, product.Code, _variantRenderVersion)"
+                                        value="@selectedVariant"
+                                        disabled="@_busy"
+                                        aria-label="@($"{product.Name} variant")"
+                                        aria-describedby="@(!string.IsNullOrEmpty(variantReason) ? VariantReasonId(product.Code) : null)"
+                                        title="@variantReason"
+                                        @onchange="args => SetVariantAsync(product, args)">
+                                    @foreach (var variant in product.Variants)
+                                    {
+                                        var variantUnavailableReason = ProductAvailability.VariantUnavailableReason(
+                                            activeQuote, product.Code, variant.Key);
+                                        <option @key="variant.Key"
+                                                value="@variant.Key"
+                                                disabled="@(!ProductAvailability.VariantAvailable(activeQuote, product.Code, variant.Key))"
+                                                title="@variantUnavailableReason">@variant.Label</option>
+                                    }
+                                </select>
+                            </label>
+                            @if (!string.IsNullOrEmpty(variantReason))
+                            {
+                                <span id="@VariantReasonId(product.Code)"
+                                      class="tt-product-variant-reason">@variantReason</span>
+                            }
+                        }
+
+                        <fieldset class="tt-product-category-allocations">
+                            <legend>Allocate to categories</legend>
+                            @foreach (var category in State.Categories.Items)
+                            {
+                                var locked = activeQuote.IsLocked(product.Code, category.Id);
+                                var allocated = locked || activeQuote.IsAllocated(product.Code, category.Id);
+                                var disabled = _busy || locked || !available;
+                                var title = locked ? LockedAllocationMessage : reason;
+                                <label class="tt-product-category-option @(locked ? "tt-allocation-locked" : string.Empty)"
+                                       @key="category.Id"
+                                       title="@title">
+                                    <input class="form-check-input"
+                                           type="checkbox"
+                                           checked="@allocated"
+                                           disabled="@disabled"
+                                           aria-label="@AllocationLabel(product, category)"
+                                           aria-describedby="@(!string.IsNullOrEmpty(reason) ? ProductReasonId(product.Code) : null)"
+                                           @onchange="args => SetAllocationAsync(product.Code, category.Id, args)" />
+                                    <span class="tt-product-category-option-name">@category.Name</span>
+                                    <span class="tt-product-category-option-code">(@category.Id.Value)</span>
+                                    @if (locked)
+                                    {
+                                        <span class="tt-product-category-locked">Locked</span>
+                                    }
+                                </label>
+                            }
+                        </fieldset>
+                    </div>
+                </details>
+            }
+            </div>
+            @foreach (var product in Products.Products)
+            {
+                var unavailableReason = ProductAvailability.ProductUnavailableReason(activeQuote, product.Code);
+                @if (!string.IsNullOrEmpty(unavailableReason))
+                {
+                    <span id="@ProductReasonId(product.Code)" class="visually-hidden">@unavailableReason</span>
+                }
+            }
+        }
+    </section>
+
+    <PremiumRefundEditor @key="QuoteService.ActiveQuote"
+                         PremiumRefund="QuoteService.ActiveQuote.PremiumRefund"
+                         Disabled="@_busy"
+                         OnChanged="HandlePremiumRefundChangedAsync" />
+</div>

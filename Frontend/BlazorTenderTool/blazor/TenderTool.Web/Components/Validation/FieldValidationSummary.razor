@@ -1,0 +1,57 @@
+@using TenderTool.Domain.Validation
+@using Microsoft.JSInterop
+@inject IJSRuntime JavaScript
+@inject NavigationManager Navigation
+@inject ILogger<FieldValidationSummary> Logger
+
+@if (Issues.Count > 0)
+{
+    @if (ShowFirstError && FirstTarget is { } first)
+    {
+        <button type="button" class="btn btn-outline-primary" @onclick="() => FocusAsync(first)">Go to first error</button>
+    }
+    <ul class="text-danger tt-validation-summary" aria-label="Validation issues">
+        @foreach (var issue in Issues)
+        {
+            <li>
+                @if (issue.Targets.Count > 0)
+                {
+                    <button type="button" class="btn btn-link" @onclick="() => FocusAsync(issue.Targets[0])">@issue.Field: @issue.Message</button>
+                }
+                else
+                {
+                    <span>@issue.Field: @issue.Message</span>
+                }
+            </li>
+        }
+    </ul>
+    @if (_error is not null) { <p role="status">@_error</p> }
+}
+
+@code {
+    [Parameter] public IReadOnlyList<ValidationIssue> Issues { get; set; } = [];
+    [Parameter] public bool ShowFirstError { get; set; }
+    private string? _error;
+    private ValidationTarget? FirstTarget => Issues
+        .Where(issue => issue.Severity == ValidationSeverity.Error && issue.Targets.Count > 0)
+        .Select(issue => issue.Targets[0]).FirstOrDefault();
+
+    private async Task FocusAsync(ValidationTarget target)
+    {
+        try
+        {
+            await using var module = await JavaScript.InvokeAsync<IJSObjectReference>("import", "./js/validationNavigation.js");
+            var route = target.Form switch { "scheme" => "/scheme", "categories" => "/setup", _ => null };
+            var navigating = route is not null && new Uri(Navigation.Uri).AbsolutePath != route;
+            if (route is not null && navigating)
+                Navigation.NavigateTo(route);
+            var focused = await module.InvokeAsync<bool>("focusTargetWhenReady", target.Form, target.Path, target.ItemId, route, navigating);
+            _error = focused ? null : "The affected field is not currently available.";
+        }
+        catch (JSException exception)
+        {
+            Logger.LogError(exception, "Validation navigation failed.");
+            _error = "Unable to navigate to the affected field.";
+        }
+    }
+}

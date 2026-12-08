@@ -1,0 +1,145 @@
+"""
+Scan the Tender Tool source tree, resolve third-party imports to pip
+distributions, and write requirements.txt pinned to THIS machine's versions.
+Run on the reference (dev) machine whenever dependencies change.
+"""
+import ast
+import re
+import sys
+from datetime import datetime
+from importlib import metadata
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "requirements.txt"
+
+EXCLUDE_DIRS = {"Archive", "dev", "__pycache__", ".ipynb_checkpoints", "tests", "tools", "scripts"}
+EXCLUDE_FILES = {"build_requirements.py", "check_deps.py"}
+DEV_STEM = re.compile(r"_dev\d*$")          # *_dev.py, *_dev2.py ...
+
+# Needed at runtime but never imported directly by our code
+EXTRA_DISTS = {
+    "pyarrow": "pandas.read_parquet engine",
+}
+# import name -> pip distribution where auto-mapping is wrong/ambiguous (None = skip)
+IMPORT_OVERRIDES = {
+    "PySide6": "PySide6",      # top-level folder is owned by PySide6_Essentials; we want the meta pkg
+    "shiboken6": None,         # comes with PySide6
+}
+# Versions that must NOT float with the dev machine
+HARD_PINS = {"pyside6": "6.11.2"}
+
+
+def is_excluded(p: Path) -> bool:
+    rel = p.relative_to(ROOT)
+    if any(part in EXCLUDE_DIRS for part in rel.parts[:-1]):
+        return True
+    return p.name in EXCLUDE_FILES or bool(DEV_STEM.search(p.stem))
+
+
+def guarded_lines(tree) -> set:
+    """Line numbers sitting inside a try: body (i.e. likely optional imports)."""
+    lines = set()
+    for n in ast.walk(tree):
+        if isinstance(n, ast.Try):
+            for stmt in n.body:
+                for sub in ast.walk(stmt):
+                    if hasattr(sub, "lineno"):
+                        lines.add(sub.lineno)
+    return lines
+
+
+def scan():
+    local = {p.name for p in ROOT.iterdir() if p.is_dir()} | {p.stem for p in ROOT.glob("*.py")}
+    stdlib = set(sys.stdlib_module_names) | {"__future__"}
+    hits = {}   # module -> {"files": set, "required": bool}
+    for f in ROOT.rglob("*.py"):
+        if is_excluded(f):
+            continue
+        try:
+            tree = ast.parse(f.read_text(encoding="utf-8", errors="ignore"))
+        except SyntaxError as e:
+            print(f"  [warn] cannot parse {f.relative_to(ROOT)}: {e}")
+            continue
+        guarded = guarded_lines(tree)
+        for n in ast.walk(tree):
+            if isinstance(n, ast.Import):
+                mods = [a.name.split(".")[0] for a in n.names]
+            elif isinstance(n, ast.ImportFrom) and n.module and n.level == 0:
+                mods = [n.module.split(".")[0]]
+            else:
+                continue
+            for m in mods:
+                if m in stdlib or m in local:
+                    continue
+                h = hits.setdefault(m, {"files": set(), "required": False})
+                h["files"].add(str(f.relative_to(ROOT)))
+                if n.lineno not in guarded:
+                    h["required"] = True
+    return hits
+
+
+def main():
+    hits = scan()
+    pkg_map = metadata.packages_distributions()
+    reqs, unresolved = {}, []
+
+    for mod, info in sorted(hits.items(), key=lambda kv: kv[0].lower()):
+        if mod in IMPORT_OVERRIDES:
+            dist = IMPORT_OVERRIDES[mod]
+            if dist is None:
+                continue
+        else:
+            dists = sorted(set(pkg_map.get(mod, [])))
+            if not dists:
+                # Fallback: many packages use the same name for the
+                # import and the pip distribution (pandas, numpy, scipy...)
+                try:
+                    metadata.version(mod)
+                    dists = [mod]
+                    print(f"  [note] {mod} not in packages_distributions(); "
+                          f"assuming dist name == import name")
+                except metadata.PackageNotFoundError:
+                    unresolved.append((mod, info))
+                    continue
+            if len(dists) > 1:
+                print(f"  [warn] {mod} maps to {dists}; using {dists[0]} (add to IMPORT_OVERRIDES if wrong)")
+            dist = dists[0]
+        files = sorted(info["files"])
+        note = files[0] + (f" (+{len(files) - 1} files)" if len(files) > 1 else "")
+        if not info["required"]:
+            note = "optional: " + note
+        reqs.setdefault(dist.lower(), (dist, note))
+
+    for dist, why in EXTRA_DISTS.items():
+        reqs.setdefault(dist.lower(), (dist, why))
+
+    lines = []
+    for key, (dist, note) in sorted(reqs.items()):
+        try:
+            have = metadata.version(dist)
+        except metadata.PackageNotFoundError:
+            print(f"  [warn] {dist} is not installed here - cannot pin, skipped")
+            continue
+        ver = HARD_PINS.get(key, have)
+        if key in HARD_PINS and have != ver:
+            print(f"  [warn] {dist}: hard pin {ver} but this machine has {have}")
+        lines.append(f"{dist}=={ver}".ljust(30) + f"# {note}")
+
+    header = [
+        f"# Auto-generated by build_requirements.py on {datetime.now():%Y-%m-%d %H:%M}",
+        f"# Reference interpreter: Python {sys.version.split()[0]}",
+        "# Do not hand-edit: change HARD_PINS / EXTRA_DISTS / IMPORT_OVERRIDES and re-run.",
+    ]
+    OUT.write_text("\n".join(header + lines) + "\n", encoding="utf-8")
+
+    print(f"\nWrote {OUT}  ({len(lines)} packages)\n")
+    print("\n".join(lines))
+    if unresolved:
+        print("\n=== UNRESOLVED imports (not installed here, or a local module on a custom sys.path) ===")
+        for mod, info in unresolved:
+            print(f"  {mod:<20} {sorted(info['files'])[:3]}")
+
+
+if __name__ == "__main__":
+    main()

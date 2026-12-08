@@ -79,6 +79,8 @@ class Settings:
     assumption_snapshot: str | None
     db_enabled: bool
     db_connection_string: str = field(repr=False)
+    pricing_persistence_enabled: bool
+    pricing_persistence_connection_string: str = field(repr=False)
     pricing_workers: int
     report_workers: int
     database_workers: int
@@ -107,6 +109,7 @@ def load_settings(config_file: str | Path | None = None,
         "paths": {"input", "output", "cache", "staging", "artifacts", "basis", "assumptions"},
         "snapshots": {"basis", "assumptions"},
         "database": {"enabled"},
+        "pricing_persistence": {"enabled"},
         "workers": {"pricing", "reports", "database"},
         "service_urls": None,
     }
@@ -147,6 +150,25 @@ def load_settings(config_file: str | Path | None = None,
     connection = env.get("GAP_DB_CONNECTION_STRING", "")
     if enabled and not connection.strip():
         raise ConfigurationError("GAP_DB_CONNECTION_STRING must be injected when database loading is enabled")
+    persistence_enabled = _boolean(
+        env.get(
+            "GAP_PRICING_PERSISTENCE_ENABLED",
+            data.get("pricing_persistence", {}).get("enabled", False),
+        ),
+        "GAP_PRICING_PERSISTENCE_ENABLED",
+    )
+
+    persistence_connection = env.get(
+        "GAP_PRICING_PERSISTENCE_CONNECTION_STRING",
+        "",
+    )
+
+    if persistence_enabled and not persistence_connection.strip():
+        raise ConfigurationError(
+            "GAP_PRICING_PERSISTENCE_CONNECTION_STRING "
+            "must be injected when pricing persistence is enabled"
+        )
+
     urls = dict(data.get("service_urls", {}))
     for key, value in env.items():
         if key.startswith("GAP_SERVICE_") and key.endswith("_URL"):
@@ -174,6 +196,8 @@ def load_settings(config_file: str | Path | None = None,
         basis_snapshot=snapshot("basis", "GAP_BASIS_SNAPSHOT"),
         assumption_snapshot=snapshot("assumptions", "GAP_ASSUMPTION_SNAPSHOT"),
         db_enabled=enabled, db_connection_string=connection,
+        pricing_persistence_enabled=persistence_enabled,
+        pricing_persistence_connection_string=persistence_connection,
         pricing_workers=_positive_int(env.get("GAP_PRICING_WORKERS", workers.get("pricing", 6)), "GAP_PRICING_WORKERS"),
         report_workers=_positive_int(env.get("GAP_REPORT_WORKERS", workers.get("reports", 3)), "GAP_REPORT_WORKERS"),
         database_workers=_positive_int(env.get("GAP_DB_WORKERS", workers.get("database", 1)), "GAP_DB_WORKERS"),

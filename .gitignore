@@ -1,4 +1,4 @@
-﻿################################################################################
+################################################################################
 # This .gitignore file was automatically created by Microsoft(R) Visual Studio.
 ################################################################################
 
@@ -70,3 +70,12 @@ Thumbs.db
 # Local runtime output files that are usually generated
 launch_gap_gui.log
 /BackendEngine/pricing_output/
+
+# Local generated/development artifacts
+__pycache__/
+*.py[cod]
+pricing_output/
+
+# Local SQL Server database files
+*.mdf
+*.ldf

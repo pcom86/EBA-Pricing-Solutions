@@ -1,0 +1,41 @@
+@using TenderTool.Application.Schemes.Editing
+@using TenderTool.Domain.Schemes
+@using TenderTool.Domain.Validation
+
+<section class="tt-form-section" aria-label="Rating Selections">
+    <h2>Rating Selections</h2>
+    <div class="tt-form-grid tt-scheme-rating-grid">
+    <SchemeChoice Id="scheme-industry" Label="Industry (primary)" Value="@Value.PrimaryIndustry" Editable="true"
+                  ValidationPath="@nameof(RatingSelections.PrimaryIndustry)"
+                  Options="@Choices.Reference.Industries.Select(o => o.Value).ToArray()"
+                  Error="@Error(nameof(RatingSelections.PrimaryIndustry))"
+                  ValueChanged="v => Changed.InvokeAsync(Value with { PrimaryIndustry = v })" />
+    <SchemeChoice Id="scheme-secondary" Label="Industry (secondary)" Value="@Value.SecondaryIndustry" Editable="true"
+                  Options="@Choices.SecondaryIndustries"
+                  ValueChanged="v => Changed.InvokeAsync(Value with { SecondaryIndustry = v })" />
+    <SchemeChoice Id="scheme-region" Label="Region" Value="@Value.RatingRegion" Editable="true"
+                  ValidationPath="@nameof(RatingSelections.RatingRegion)"
+                  Options="@Choices.Reference.Regions.Select(o => o.Value).ToArray()"
+                  Error="@Error(nameof(RatingSelections.RatingRegion))"
+                  ValueChanged="v => Changed.InvokeAsync(Value with { RatingRegion = v })" />
+    <SchemeChoice Id="scheme-salary" Label="Salary definition" Value="@Value.SalaryDefinition"
+                  Options="@Choices.Reference.SalaryDefinitions.Select(o => o.Value).ToArray()"
+                  ValueChanged="v => Changed.InvokeAsync(Value with { SalaryDefinition = v })" />
+    <div class="tt-form-field">
+    <label class="form-label" for="scheme-pear">PEAR/TGP %</label>
+    <InputNumber id="scheme-pear" class="form-control" TValue="decimal?" step="any"
+                 @bind-Value:get="Value.PearTgpPercentage"
+                 @bind-Value:set="v => Changed.InvokeAsync(Value with { PearTgpPercentage = v })" />
+    <ValidationMessage For="() => Value.PearTgpPercentage" />
+    </div>
+    </div>
+</section>
+
+@code {
+    [Parameter, EditorRequired] public RatingSelections Value { get; set; } = default!;
+    [Parameter, EditorRequired] public SchemeEditorOptions Choices { get; set; } = default!;
+    [Parameter] public IReadOnlyList<ValidationIssue> Issues { get; set; } = [];
+    [Parameter] public EventCallback<RatingSelections> Changed { get; set; }
+
+    private string? Error(string field) => Issues.FirstOrDefault(i => i.Field == field)?.Message;
+}

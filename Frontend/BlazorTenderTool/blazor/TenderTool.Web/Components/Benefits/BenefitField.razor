@@ -1,0 +1,97 @@
+@using System.Globalization
+@using TenderTool.Domain.Core
+@using TenderTool.Domain.Products
+@using TenderTool.Domain.Validation
+@using TenderTool.Web.Components.Validation
+
+<div class="mb-3 tt-benefit-field">
+    <ValidationField Target="@(new ValidationTarget("benefit", Field.Key))" Issues="@Issues" Context="validation">
+    <label class="form-label" for="@Field.Key">@Field.Label</label>
+    @if (Field.Kind == "bool")
+    {
+        <input id="@Field.Key"
+               @attributes='validation.Attributes("form-check-input")'
+               type="checkbox"
+               checked="@(Value is { Kind: ProductFieldValueKind.Boolean, BooleanValue: true })"
+               disabled="@(Disabled || !IsEnabled)"
+               @onchange="ChangeBooleanAsync" />
+    }
+    else if (Field.Kind == "num" && Field.Choices is { } numericChoices && Field.Editable)
+    {
+        <input id="@Field.Key"
+               @attributes='validation.Attributes("form-control")'
+               type="text"
+               list="@($"{Field.Key}-choices")"
+               value="@CurrentNumber"
+               disabled="@(Disabled || !IsEnabled)"
+               @onfocus="BeginFieldCommitAsync"
+               @onblur="FinishFieldCommitAsync"
+               @oninput="TrackNumberDraftAsync"
+               @onchange="ChangeNumberAsync" />
+        <datalist id="@($"{Field.Key}-choices")">
+            @foreach (var choice in numericChoices)
+            {
+                <option @key="choice" value="@choice"></option>
+            }
+        </datalist>
+    }
+    else if (Field.Kind == "num" && Field.Choices is { } numberChoices)
+    {
+        <select id="@Field.Key"
+                @attributes='validation.Attributes("form-select")'
+                value="@CurrentNumber"
+                disabled="@(Disabled || !IsEnabled)"
+                @onfocus="BeginFieldCommitAsync"
+                @onblur="FinishFieldCommitAsync"
+                @oninput="TrackNumberDraftAsync"
+                @onchange="ChangeNumberAsync">
+            @if (string.IsNullOrEmpty(CurrentNumber))
+            {
+                <option value=""></option>
+            }
+            else if (!numberChoices.Contains(CurrentNumber, StringComparer.Ordinal))
+            {
+                <option value="@CurrentNumber">@CurrentNumber</option>
+            }
+            @foreach (var choice in numberChoices)
+            {
+                <option @key="choice" value="@choice">@choice</option>
+            }
+        </select>
+    }
+    else if (Field.Choices is { } choices)
+    {
+        <select id="@Field.Key"
+                @attributes='validation.Attributes("form-select")'
+                value="@CurrentText"
+                disabled="@(Disabled || !IsEnabled)"
+                @onfocus="BeginFieldCommitAsync"
+                @onblur="FinishFieldCommitAsync"
+                @oninput="TrackTextDraftAsync"
+                @onchange="ChangeTextAsync">
+            @if (!string.IsNullOrEmpty(CurrentText)
+                 && !choices.Contains(CurrentText, StringComparer.Ordinal))
+            {
+                <option value="@CurrentText">@CurrentText</option>
+            }
+            @foreach (var choice in choices)
+            {
+                <option @key="choice" value="@choice">@choice</option>
+            }
+        </select>
+    }
+    else if (Field.Kind == "num")
+    {
+        <input id="@Field.Key"
+               @attributes='validation.Attributes("form-control")'
+               type="text"
+               inputmode="decimal"
+               value="@CurrentNumber"
+               disabled="@(Disabled || !IsEnabled)"
+               @onfocus="BeginFieldCommitAsync"
+               @onblur="FinishFieldCommitAsync"
+               @oninput="TrackNumberDraftAsync"
+               @onchange="ChangeNumberAsync" />
+    }
+    </ValidationField>
+</div>

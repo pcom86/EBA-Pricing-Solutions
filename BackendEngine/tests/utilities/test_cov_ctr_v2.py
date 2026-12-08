@@ -418,6 +418,24 @@ def test_load_ctr_full_synthetic(tmp_path):
     int(bundle.ctr_fingerprint, 16)  # hex
 
 
+@pytest.mark.parametrize("selection", ["active", "category_inactive", "product_inactive"])
+def test_load_ctr_ext_fc_validation_respects_activation(tmp_path, selection):
+    sheets = _full_sheets()
+    sheets["CatInput-Save"][(3, 251)] = "50,60,30000;bad"
+    if selection == "category_inactive":
+        sheets["CatInput-Save"][(3, 8)] = "No"
+    elif selection == "product_inactive":
+        sheets["Scheme Details - Save"][(2, 72)] = "No"
+    path = _make_ctr(tmp_path / "ext_fc.ctr", sheets)
+
+    if selection == "active":
+        with pytest.raises(ValueError, match=r"(?i)ext.fc.*1.*extended_family.*bad"):
+            cl.load_ctr(path, products=("ext_fc",))
+    else:
+        bundle = cl.load_ctr(path, products=("ext_fc",))
+        assert not bundle.active_categories.get("ext_fc")
+
+
 def test_load_ctr_spouse_flag_uses_sp_sheet(tmp_path):
     path = _make_ctr(tmp_path / "spouse.ctr", _full_sheets(spouse_flag="Yes"))
     bundle = cl.load_ctr(path)

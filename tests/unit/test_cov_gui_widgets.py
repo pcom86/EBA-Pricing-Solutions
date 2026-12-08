@@ -954,7 +954,13 @@ class TestGapWindow:
         monkeypatch.setattr(QtWidgets.QMessageBox, "information",
                             lambda *a: infos.append(a))
         window.on_save()
-        assert calls == [{}]
+        assert len(calls) == 1
+        if hasattr(window, "_persistence_changed"):
+            assert callable(calls[0]["persistence_callback"])
+        else:
+            assert calls[0] == {}
+        assert infos and "Report written:" in infos[0][-1]
+        assert "database persistence complete" not in infos[0][-1].lower()
         window.on_save_html()
         assert calls[-1]["write_html"] is True
         assert calls[-1]["write_xlsx"] is False

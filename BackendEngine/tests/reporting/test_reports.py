@@ -51,12 +51,13 @@ class ReportTests(unittest.TestCase):
         loader.load_ctr = Mock(return_value=types.SimpleNamespace(scheme=types.SimpleNamespace(scheme_name="Example", quote_number=1)))
         polars = types.ModuleType("polars")
         polars.read_parquet = Mock(return_value=types.SimpleNamespace(to_dicts=list))
+        # Keep these modules in sys.modules when the temporary module patch is restored.
+        self.runner = importlib.import_module("pricing_engine.concurrent_runner")
+        self.state = importlib.import_module("pricing_engine.async_state")
         modules = patch.dict(sys.modules, {"polars": polars, "reporting": self.reporter,
             "pricing_engine.engine": self.engine, "ctr_loader.ctr_loader_v2": loader})
         modules.start()
         self.addCleanup(modules.stop)
-        self.runner = importlib.import_module("pricing_engine.concurrent_runner")
-        self.state = importlib.import_module("pricing_engine.async_state")
         # concurrent_runner binds `import polars as pl` at module top; if it was
         # already imported before the sys.modules patch above, its `pl` points at
         # the real polars — patch the module attribute so the fake is used either way.

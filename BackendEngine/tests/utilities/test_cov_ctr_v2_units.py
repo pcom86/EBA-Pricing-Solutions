@@ -489,7 +489,7 @@ def test_read_ext_fc_catinput_fields():
     ws = _ws({
         (3, 0): 1,
         (3, 244): "Yes", (3, 246): 0.5, (3, 247): 120000.0,
-        (3, 250): "60,70,50000", (3, 251): "50,60,30000;bad",
+        (3, 250): "60,70,50000", (3, 251): "50,60,30000",
     }, ncols=260)
     out = cl._read_ext_fc_catinput_fields(ws, {"ext_fc": (1,)})
     assert out["ext_fc_extended_family_selected"] == {1: "Yes"}
@@ -508,6 +508,114 @@ def test_read_ext_fc_catinput_fields():
             _ws({(0, 0): "x"}), {"ext_fc": (1,)}
         ).values()
     )
+
+
+@pytest.mark.parametrize("selection_col,band_col,relative", [
+    (245, 250, "parents"),
+    (244, 251, "extended_family"),
+])
+@pytest.mark.parametrize("bad_band", [
+    "60,70,50000;junk",
+    "x,70,50000",
+    "60,x,50000",
+    "60,70,x",
+    "60,,50000",
+    "60,70,inf",
+    123,
+    "",
+    ";;",
+])
+def test_selected_ext_fc_band_must_be_complete(selection_col, band_col, relative, bad_band):
+    ws = _ws({(3, 0): 1, (3, selection_col): "Yes", (3, band_col): bad_band}, ncols=252)
+    with pytest.raises(ValueError) as exc:
+        cl._read_ext_fc_catinput_fields(ws, {"ext_fc": (1,)})
+    message = str(exc.value).lower()
+    assert "ext-fc" in message and "1" in message and relative in message
+
+
+@pytest.mark.parametrize("column,field,value", [
+    (246, "pct_male", "bad"),
+    (246, "pct_male", -0.01),
+    (246, "pct_male", 1.01),
+    (246, "pct_male", "nan"),
+    (247, "avg_salary", "bad"),
+    (247, "avg_salary", "inf"),
+])
+def test_selected_ext_fc_rejects_malformed_demographics(column, field, value):
+    ws = _ws({
+        (3, 0): 1, (3, 245): "Yes", (3, 250): "60,70,50000",
+        (3, column): value,
+    }, ncols=252)
+    with pytest.raises(ValueError) as exc:
+        cl._read_ext_fc_catinput_fields(ws, {"ext_fc": (1,)})
+    message = str(exc.value).lower()
+    assert "ext-fc" in message and "1" in message and field in message
+
+
+@pytest.mark.parametrize("value", [None, "", " ", 0, 1])
+def test_selected_ext_fc_demographic_blanks_and_boundaries_remain_valid(value):
+    ws = _ws({
+        (3, 0): 1, (3, 245): "Yes", (3, 250): "60,70,0",
+        (3, 246): value, (3, 247): value,
+    }, ncols=252)
+    out = cl._read_ext_fc_catinput_fields(ws, {"ext_fc": (1,)})
+    expected = {} if value is None or value == "" or value == " " else {1: float(value)}
+    assert out["ext_fc_pct_male"] == expected
+    assert out["ext_fc_avg_salary"] == expected
+
+
+def test_selected_ext_fc_accepts_empty_band_placeholders():
+    ws = _ws({
+        (3, 0): 1, (3, 245): "Yes", (3, 250): ", ,;60,70,50000;,,",
+    }, ncols=252)
+    out = cl._read_ext_fc_catinput_fields(ws, {"ext_fc": (1,)})
+    assert out["ext_fc_age_bands"][1]["parents"] == [
+        {"start_age": 60.0, "end_age": 70.0, "cover": 50000.0},
+    ]
+
+
+def test_unselected_and_inactive_ext_fc_inputs_do_not_require_validation():
+    ws = _ws({
+        (3, 0): 1, (3, 244): "No", (3, 245): "No",
+        (3, 246): "bad", (3, 247): "bad",
+        (3, 250): "bad", (3, 251): "bad",
+    }, ncols=252)
+    assert cl._read_ext_fc_catinput_fields(ws, {"ext_fc": (1,)})["ext_fc_age_bands"] == {}
+    assert all(value == {} for value in cl._read_ext_fc_catinput_fields(ws, {}).values())
+
+
+@pytest.mark.parametrize("selected_col,valid_col,unused_col", [
+    (245, 250, 251),
+    (244, 251, 250),
+])
+def test_unselected_ext_fc_relative_band_is_not_validated(selected_col, valid_col, unused_col):
+    ws = _ws({
+        (3, 0): 1, (3, selected_col): "Yes",
+        (3, valid_col): "60,70,50000", (3, unused_col): "bad",
+    }, ncols=252)
+    assert cl._read_ext_fc_catinput_fields(ws, {"ext_fc": (1,)})["ext_fc_age_bands"]
+
+
+def test_ext_fc_validates_actual_category_row_not_category_position():
+    ws = _ws({
+        (0, 7): 2,
+        (3, 0): 7, (3, 245): "Yes", (3, 250): "bad",
+        (4, 0): 2, (4, 245): "No",
+    }, ncols=252)
+    with pytest.raises(ValueError, match=r"(?i)ext.fc.*7.*parents"):
+        cl._read_ext_fc_catinput_fields(ws, {"ext_fc": (7,)})
+
+
+def test_ext_fc_reads_nonpositional_category():
+    ws = _ws({
+        (0, 7): 2,
+        (3, 0): 7, (3, 245): "Yes", (3, 250): "60,70,50000",
+        (4, 0): 2, (4, 245): "No",
+    }, ncols=252)
+    out = cl._read_ext_fc_catinput_fields(ws, {"ext_fc": (7,)})
+    assert out["ext_fc_age_bands"] == {
+        7: {"parents": [{"start_age": 60.0, "end_age": 70.0, "cover": 50000.0}]}
+    }
 
 
 # ---------------------------------------------------------------------------

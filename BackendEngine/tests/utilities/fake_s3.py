@@ -1,4 +1,4 @@
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 
@@ -20,7 +20,7 @@ class FakeS3:
 
     def seed(self, bucket, key, data=b"data", modified=None):
         self.data[bucket, key] = data
-        self.modified[bucket, key] = modified or datetime(2026, 1, 1, tzinfo=UTC)
+        self.modified[bucket, key] = modified or datetime(2026, 1, 1, tzinfo=timezone.utc)
 
     def upload_file(self, filename, bucket, key):
         if self.upload_error:
@@ -56,3 +56,4 @@ class FakeS3:
             yield {"Contents": objects[start:start + 2]}
         if not objects:
             yield {}
+

@@ -1,0 +1,70 @@
+@page "/progress"
+@using Microsoft.AspNetCore.Components.Forms
+
+<PageTitle>Progress files | Tender Tool</PageTitle>
+
+<div class="tt-page tt-workflow-page tt-progress-page">
+    <header class="tt-page-header">
+        <div>
+            <p class="tt-eyebrow">Tender workspace</p>
+            <h1>Progress files</h1>
+            <p class="text-muted">Download a complete copy of your work, or open saved progress on this computer.</p>
+        </div>
+    </header>
+
+    <p class="tt-status tt-feedback-status" role="status">@_status</p>
+    @if (_error is not null)
+    {
+        <div class="alert alert-danger" role="alert">@_error</div>
+    }
+
+    <section id="download-current" class="tt-panel" aria-labelledby="download-heading" aria-busy="@(_busy ? "true" : "false")">
+        <h2 id="download-heading">Download current progress</h2>
+        <p class="text-break">
+            Current quote: <strong>@Quotes.ActiveQuote.Name</strong>
+            (@Quotes.Quotes.Count quotes in this tender).
+        </p>
+        <p class="text-muted">Includes all supported quotes, Scheme details, categories, selections, members and lineage.
+            Incomplete editable details are kept; this is not a tender extraction or a CTR export.</p>
+        <button class="btn btn-primary" @onclick="DownloadAsync" disabled="@_busy">
+            Download progress
+        </button>
+        <p class="tt-recovery-note mt-3 mb-0">Your browser controls the download location. Keep progress files secure:
+            they can contain sensitive member data.</p>
+    </section>
+
+    <section id="open-saved" class="tt-panel" aria-labelledby="open-heading" aria-busy="@(_busy ? "true" : "false")">
+        <h2 id="open-heading">Open saved progress</h2>
+        <p id="replacement-warning" class="alert alert-warning">
+            Opening a file replaces the entire current tender, not just its selected quote.
+            Download a copy of your current progress first. Selecting a file alone changes nothing.
+        </p>
+        <fieldset disabled="@_busy">
+            <label class="form-label" for="progress-file">Choose one progress file (.ttsave or progress JSON)</label>
+            <InputFile @key="_selectionVersion" id="progress-file" class="form-control"
+                       accept=".ttsave,.json" OnChange="SelectFile" aria-describedby="replacement-warning file-limits" />
+            @if (_selected is not null)
+            {
+                <p class="text-break mt-3">Selected: <strong>@_selected.Name</strong> (@_selected.Size.ToString("N0") bytes)</p>
+            }
+            <div class="form-check my-3">
+                <input id="replace-confirmation" class="form-check-input" type="checkbox" @bind="_confirmed" />
+                <label class="form-check-label" for="replace-confirmation">
+                    I understand that opening this file replaces my current tender.
+                </label>
+            </div>
+            <button class="btn btn-outline-danger" @onclick="OpenAsync" disabled="@(!CanOpen)">
+                Open and replace current tender
+            </button>
+        </fieldset>
+        <div id="file-limits" class="mt-4">
+            <h3 class="h6">Configured file limits</h3>
+            <ul class="text-muted mb-0">
+                <li>Upload: @Capacity(Limits.MaximumUploadBytes)</li>
+                <li>Total expanded archive: @Capacity(Limits.MaximumExpandedBytes)</li>
+                @* standards-allow: DATA_ACCESS_IN_COMPONENT -- displays a configured limit; file parsing stays in the Application/Infrastructure workflow. *@
+                <li>Total Parquet rows: @Limits.MaximumParquetRows.ToString("N0")</li>
+            </ul>
+        </div>
+    </section>
+</div>

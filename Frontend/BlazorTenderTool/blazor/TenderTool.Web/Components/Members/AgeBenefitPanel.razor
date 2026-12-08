@@ -1,0 +1,65 @@
+@using TenderTool.Domain.Calculators
+
+<section class="tt-panel" aria-label="Age-related benefit calculator">
+    <h3 id="age-benefit-title">Age-related benefit calculator</h3>
+    <p>Sheet: @Sheet. Values are calculated only when you select Calculate; they are not saved after recovery.</p>
+    @if (_error is not null)
+    {
+        <p class="alert alert-danger" role="alert">@_error</p>
+    }
+    <label for="age-category">Category</label>
+    <select id="age-category" class="form-select" @bind="_category" disabled="@Disabled">
+        @foreach (var category in Calculator.Categories)
+        {
+            <option value="@category.Id.Value" @key="category.Id">@category.Name (@category.Id.Value)</option>
+        }
+    </select>
+    <label for="age-output">Output column</label>
+    <select id="age-output" class="form-select" @bind="_output" disabled="@Disabled">
+        @foreach (var output in Calculator.Outputs(Sheet))
+        {
+            <option value="@output" @key="output">@output</option>
+        }
+    </select>
+    <label for="age-date">Calculation date</label>
+    <input id="age-date" type="date" @bind="_date" disabled="@Disabled" />
+    <label><input type="checkbox" @bind="_nextBirthday" disabled="@Disabled" /> Next birthday (otherwise last birthday)</label>
+    <label><input type="checkbox" @bind="_formulaMode" disabled="@Disabled" /> Use formula instead of age bands</label>
+    @if (!_formulaMode)
+    {
+        <h4>Age bands</h4>
+        <ul>
+            @foreach (var band in _bands)
+            {
+                <li>@band.MinAge – @band.MaxAge: @band.Kind, @band.Value, cap @band.Cap
+                    <button type="button" disabled="@Disabled" @onclick="() => RemoveBand(band)">Remove</button>
+                </li>
+            }
+        </ul>
+        <label>Minimum age <input type="number" min="0" max="120" @bind="_minAge" disabled="@Disabled" /></label>
+        <label>Maximum age <input type="number" min="0" max="120" @bind="_maxAge" disabled="@Disabled" /></label>
+        <label><input type="checkbox" @bind="_multiple" disabled="@Disabled" /> Salary multiple (otherwise flat amount)</label>
+        <label>Value <input @bind="_value" disabled="@Disabled" /></label>
+        <label>Max cover (blank for no cap) <input @bind="_bandCap" disabled="@Disabled" /></label>
+        <button type="button" disabled="@Disabled" @onclick="AddBand">Add band</button>
+        <button type="button" disabled="@Disabled" @onclick="ClearBands">Clear bands</button>
+    }
+    else
+    {
+        <h4>Formula</h4>
+        <p>Variables: age and salary. Functions: IF, MIN, MAX, ROUND, ABS, AND, OR, NOT.</p>
+        <label for="age-formula">Formula</label>
+        <textarea id="age-formula" @bind="_formula" disabled="@Disabled"></textarea>
+        <label>Max cover (blank for no cap) <input @bind="_formulaCap" disabled="@Disabled" /></label>
+        <h4>Test formula</h4>
+        <label>Age <input type="number" min="0" max="120" @bind="_previewAge" disabled="@Disabled" /></label>
+        <label>Salary <input @bind="_previewSalary" disabled="@Disabled" /></label>
+        <button type="button" disabled="@Disabled" @onclick="PreviewFormula">Test</button>
+        @if (_preview is not null)
+        {
+            <p role="status">@_preview</p>
+        }
+    }
+    <button type="button" class="btn btn-primary" disabled="@(Disabled || Calculator.Categories.Count == 0)" @onclick="CalculateAsync">Calculate</button>
+    <button type="button" class="btn btn-outline-secondary" disabled="@Disabled" @onclick="OnCancel">Cancel</button>
+</section>

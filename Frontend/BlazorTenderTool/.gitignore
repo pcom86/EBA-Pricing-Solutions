@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# .NET
+bin/
+obj/
+.vs/
+
+# Node / Playwright
+node_modules/
+playwright-report/
+test-results/
+
+# Local temporary output
+*.tmp
+*.log

@@ -3,7 +3,6 @@ from __future__ import annotations
 import logging
 
 import polars as pl
-from ctr_loader.ctr_coerce import as_float
 
 from .constants import (
     CB_PRODUCTS,
@@ -43,7 +42,10 @@ def _profit_rate_for(assump, pkey: str) -> float:
     )
     if row.height == 0:
         return 0.0
-    return as_float(row["margin"][0], 0.0)
+    try:
+        return float(row["margin"][0])
+    except (TypeError, ValueError):
+        return 0.0
 
 
 def _admin_rate_for(assump, pkey: str, scheme) -> float:
@@ -70,12 +72,19 @@ def _admin_rate_for(assump, pkey: str, scheme) -> float:
         )
     if row.height == 0:
         return 0.0
-    return as_float(row["admin"][0], 0.0)
+    try:
+        return float(row["admin"][0])
+    except (TypeError, ValueError):
+        return 0.0
 
 
 def _rate_basis_for(scheme, pkey: str) -> float:
     rb_map = getattr(scheme, "rate_basis_by_product", {}) or {}
-    return as_float(rb_map.get(pkey, 1.0), 1.0)
+    try:
+        v = rb_map.get(pkey, 1.0)
+        return float(v) if v is not None else 1.0
+    except (TypeError, ValueError):
+        return 1.0
 
 
 def _freq_divisor_for(scheme) -> float:
@@ -170,11 +179,10 @@ def _vat_loaded_bucket_rate(net_base: float, scale, vat_pct: float) -> float:
     Sn = [(b * (1.0 - x) if b is not None else None) for b, x in zip(bd, L)]
     tot, cum = 0.0, 0.0
     for i in range(len(Qn)):
-        sni = Sn[i]
-        if sni is None:
+        if Sn[i] is None:
             band = max(0.0, net_base - cum)
         else:
-            band = max(0.0, min(net_base - cum, sni)); cum += sni
+            band = max(0.0, min(net_base - cum, Sn[i])); cum += Sn[i]
         tot += band * Qn[i]
     return (tot / (1.0 + vat_pct)) / net_base
 
@@ -793,7 +801,10 @@ def _pup_rate_for(assump, scheme, pkey: str) -> float:
     row = plims.filter((pl.col("product") == "fc") & (pl.col("param_name") == param))
     if row.height == 0:
         return 0.0
-    return as_float(row["param_value"][0], 0.0)
+    try:
+        return float(row["param_value"][0])
+    except (TypeError, ValueError):
+        return 0.0
 
 
 def _po_profile_fc(fc_df):
@@ -1189,7 +1200,6 @@ def gather_po_data(
     active_edu_pkey = getattr(scheme, "education_product", None)
     edu_df = all_results.get(active_edu_pkey) if active_edu_pkey else None
     if edu_df is not None and edu_df.height:
-        assert active_edu_pkey is not None  # edu_df is only set when a pkey exists
         edu_active_raw = _active_slice(edu_df)
         edu_active = _tt_active_slice(edu_df)
         edu_over_nra = int(
@@ -1564,7 +1574,10 @@ def _resolved_priced_rate(ctr, pkey: str, field_key: str, default_rate: float) -
     val = pkey_overrides.get(field_key)
     if val is None or val == "":
         return default_rate
-    return as_float(val, default_rate)
+    try:
+        return float(val)
+    except (TypeError, ValueError):
+        return default_rate
 
 
 def _po_margins(assump, pkey: str, df=None, ctr=None) -> dict:
@@ -1612,7 +1625,10 @@ def _ctr_prb_loading(ctr, pkey: str) -> float:
     if scheme is None:
         return 0.0
     prb = getattr(scheme, "profit_refund_loading_by_product", {}) or {}
-    return as_float(prb.get(pkey, 0.0) or 0.0, 0.0)
+    try:
+        return float(prb.get(pkey, 0.0) or 0.0)
+    except (TypeError, ValueError):
+        return 0.0
 
 
 def _ctr_rate_basis(ctr, pkey: str) -> float:
@@ -1622,7 +1638,11 @@ def _ctr_rate_basis(ctr, pkey: str) -> float:
     if scheme is None:
         return 1.0
     rb = getattr(scheme, "rate_basis_by_product", {}) or {}
-    return as_float(rb.get(pkey, 1.0), 1.0)
+    try:
+        val = rb.get(pkey, 1.0)
+        return float(val) if val is not None else 1.0
+    except (TypeError, ValueError):
+        return 1.0
 
 
 def _ctr_vat_flag(ctr) -> bool:
@@ -1810,7 +1830,10 @@ def _assump_profit_margin(assump, pkey: str) -> float:
     )
     if row.height == 0:
         return 0.0
-    return as_float(row["margin"][0], 0.0)
+    try:
+        return float(row["margin"][0])
+    except (TypeError, ValueError):
+        return 0.0
 
 
 def _assump_admin(assump, ctr, pkey: str) -> float:
@@ -1831,7 +1854,11 @@ def _assump_admin(assump, ctr, pkey: str) -> float:
         )
     if row.height == 0:
         return 0.0
-    return as_float(row["admin"][0], 0.0)
+
+    try:
+        return float(row["admin"][0])
+    except (TypeError, ValueError):
+        return 0.0
 
 
 def _admin_variant_for(ctr, pkey: str) -> str:
@@ -2084,7 +2111,7 @@ def _reallocate_cb_basic_pooled(prod: dict, split_mode: str = "Sum Assured", raw
         elif is_flat_rand_per_mem:
             cat_key = [k for k, v in cats.items() if v is m]
             cat_members = (cat_member_counts.get(cat_key[0]) if cat_key and cat_member_counts
-                           else float(m.get("n_members", 0.0) or 0.0)) or 0.0
+                           else float(m.get("n_members", 0.0) or 0.0))
             new_basic = pooled_rate_per_member * cat_members
         else:
             new_basic = pooled_rate * cat_cover
@@ -2207,7 +2234,10 @@ def _cb_ext_fc(all_results, scheme, assump, ctr=None):
         row = ext_fc_params.filter(pl.col("param_name") == name)
         if row.height == 0:
             return default
-        return as_float(row["param_value"][0], default)
+        try:
+            return float(row["param_value"][0])
+        except (TypeError, ValueError):
+            return default
 
     default_rate_basis     = _param("rate_basis", 1.0)
     default_commission_pct = _param("commission_pct", DEFAULT_COMMISSION_PCT)
@@ -2331,7 +2361,10 @@ def _profit_rate_for_education(assump, pkey: str) -> float:
     row = tbl.filter((pl.col("product") == pkey) & (pl.col("param_name") == "profit_margin"))
     if row.height == 0:
         return 0.0
-    return as_float(row["param_value"][0], 0.0)
+    try:
+        return float(row["param_value"][0])
+    except (TypeError, ValueError):
+        return 0.0
 
 
 def _admin_rate_for_education(assump, pkey: str) -> float:
@@ -2343,7 +2376,10 @@ def _admin_rate_for_education(assump, pkey: str) -> float:
     row = tbl.filter((pl.col("product") == pkey) & (pl.col("param_name") == "admin_rate"))
     if row.height == 0:
         return 0.0
-    return as_float(row["param_value"][0], 0.0)
+    try:
+        return float(row["param_value"][0])
+    except (TypeError, ValueError):
+        return 0.0
 
 
 def _po_margins_education(assump, pkey: str, ctr=None) -> dict:
@@ -2392,13 +2428,13 @@ def _po_buildup_education(df, pkey: str, assump, ctr,
     profit_rate = _resolved_priced_rate(ctr, "education", "profit_margin", profit_default)
     admin_rate  = _resolved_priced_rate(ctr, "education", "admin", admin_default)
 
-    tech_rows: list[tuple[str, float, float | None]] = [("Net Risk Premium", net_risk_tech, None)]
+    tech_rows = [("Net Risk Premium", net_risk_tech, None)]
     for label, engine_col in PO_TECH_ADDONS.get("education", []):
         tech_rows.append((label, _s(engine_col), None))
     tech_profit = net_risk_tech * profit_rate
     tech_rows.append(("Profit ", tech_profit, profit_rate))
 
-    basis_rows: list[tuple[str, float, float | None]] = [("Net Risk Premium", net_risk_basis, None)]
+    basis_rows = [("Net Risk Premium", net_risk_basis, None)]
     for label, engine_col in PO_TECH_ADDONS.get("education", []):
         basis_rows.append((label, _s(engine_col) * rate_basis, None))
     basis_profit = net_risk_basis * profit_rate

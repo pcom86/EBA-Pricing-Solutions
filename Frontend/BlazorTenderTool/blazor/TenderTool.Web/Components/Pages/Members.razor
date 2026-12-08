@@ -1,0 +1,172 @@
+@page "/members"
+@using Microsoft.AspNetCore.Components.Forms
+@using TenderTool.Application.Members
+@using TenderTool.Web.Components.Members
+@using TenderTool.Domain.Rules
+@using TenderTool.Domain.Validation
+
+<PageTitle>Members | Tender Tool</PageTitle>
+
+<div class="tt-page tt-members-page">
+    <header class="tt-members-header">
+        <h1>Member data</h1>
+        <div class="tt-members-header-tools">
+            <label class="tt-members-sheet-picker" for="member-sheet">
+                <span>Sheet</span>
+                <select id="member-sheet" class="form-select" disabled="@(_busy || _cleanupOpen || _confirmClear || _copyOpen || _bookCopyOpen || _ageBenefitOpen)" value="@_sheet" @onchange="ChangeSheetAsync">
+                    @foreach (var sheet in Editor.Sheets)
+                    {
+                        <option @key="sheet" value="@sheet">@sheet</option>
+                    }
+                </select>
+            </label>
+            <label class="tt-members-attention">
+                <input type="checkbox" checked="@_onlyAttention" disabled="@_busy" @onchange="ChangeAttentionAsync" />
+                <span>Only rows needing attention</span>
+            </label>
+            <button type="button" class="btn btn-primary" disabled="@_busy" @onclick="CheckMembersAsync">Check data</button>
+            @if (_saveFailed)
+            {
+                <button type="button" class="btn btn-outline-secondary" disabled="@_busy" @onclick="RetrySaveAsync">Retry local save</button>
+            }
+        </div>
+    </header>
+
+    @if (!string.IsNullOrWhiteSpace(_status))
+    {
+        <p class="tt-members-status" role="status">@_status</p>
+    }
+    @if (_error is not null)
+    {
+        <div class="alert alert-danger" role="alert">@_error</div>
+    }
+
+    <section class="tt-members-import" aria-label="Import census">
+        <label class="form-label tt-members-import-label" for="census-file">Choose a census CSV file</label>
+        <InputFile @key="_selectionVersion" id="census-file" class="form-control tt-members-import-input" accept=".csv,.txt"
+                   disabled="@(_busy || _cleanupOpen || _confirmClear || _copyOpen || _bookCopyOpen || _ageBenefitOpen)" OnChange="SelectFile" />
+        @if (_confirmationRequired)
+        {
+            <p class="tt-members-import-confirmation" role="status">@_confirmationMessage</p>
+            <button type="button" class="btn btn-outline-danger tt-members-import-replace" disabled="@(_busy || _cleanupOpen || _confirmClear || _copyOpen || _bookCopyOpen || _ageBenefitOpen)" @onclick="ConfirmImportAsync">Replace member data</button>
+            <button type="button" class="btn btn-outline-secondary tt-members-import-cancel" disabled="@_busy" @onclick="CancelImport">Cancel</button>
+        }
+        else
+        {
+            <button type="button" class="btn btn-outline-primary tt-members-import-action" disabled="@(_busy || _selected is null || _cleanupOpen || _confirmClear || _copyOpen || _bookCopyOpen || _ageBenefitOpen)" @onclick="ImportAsync">Import CSV</button>
+        }
+        <p class="tt-members-import-note">Import replaces the master sheet of the active quote. The initial snapshot cannot be replaced.</p>
+    </section>
+
+    <section class="tt-members-workspace" aria-label="Member sheets">
+        <div class="tt-members-toolbar" aria-label="Member data actions">
+            <button type="button" class="btn btn-outline-primary" disabled="@(_busy || _cleanupOpen || _confirmClear || _copyOpen || _bookCopyOpen || _ageBenefitOpen)" @onclick="OpenCleanup">Apply suggested fixes</button>
+            <button type="button" class="btn btn-outline-primary" disabled="@(_busy || _cleanupOpen || _confirmClear || _copyOpen || _bookCopyOpen || _ageBenefitOpen || _sheet != MemberData.MasterSheet)"
+                    @onclick="OpenCopy">Copy master to product sheets</button>
+            <button type="button" class="btn btn-outline-primary" disabled="@(_busy || _cleanupOpen || _confirmClear || _copyOpen || _bookCopyOpen || _ageBenefitOpen)"
+                    @onclick="OpenBookCopy">Import from quote</button>
+            <button type="button" class="btn btn-outline-primary"
+                    disabled="@(_busy || _cleanupOpen || _confirmClear || _copyOpen || _bookCopyOpen || _ageBenefitOpen || AgeBenefitCalculator.Outputs(_sheet).Count == 0)"
+                    @onclick="OpenAgeBenefit">Calculate benefit</button>
+            @if (!_confirmClear)
+            {
+                <button type="button" class="btn btn-outline-danger" disabled="@(_busy || _cleanupOpen || _copyOpen || _bookCopyOpen || _ageBenefitOpen)" @onclick="ConfirmClear">Clear sheet</button>
+            }
+        </div>
+        <p class="tt-members-hint">Paste from Excel with Ctrl+V. Read-only and calculated columns remain locked.</p>
+        @if (_validated)
+        {
+            var errors = _issues.Count(issue => issue.Severity == ValidationSeverity.Error);
+            var warnings = _issues.Count(issue => issue.Severity == ValidationSeverity.Warning);
+            var members = Editor.Rows(_sheet).Count(row => !row.IsBlank());
+            <div class="tt-members-validation" aria-label="Member data validation">
+                <button type="button" class="btn btn-link" @onclick="args => NavigateAsync(args.ShiftKey, true)">
+                    @(_sheet): checked @members members — @errors to investigate, @warnings to review. See the Comment column for details.
+                </button>
+                <button type="button" class="btn btn-link" @onclick="args => NavigateAsync(args.ShiftKey, false)">
+                    @(errors == 0 ? "Verified" : $"{errors} to fix")
+                </button>
+                <div class="tt-members-issue-actions">
+                    <button type="button" class="btn btn-outline-secondary" @onclick="() => NavigateAsync(true, false)">Previous error</button>
+                    <button type="button" class="btn btn-outline-secondary" @onclick="() => NavigateAsync(false, false)">Next error</button>
+                </div>
+            </div>
+        }
+        <p class="tt-members-navigation-status" role="status">@_navigationStatus</p>
+        <MemberSheetGrid @ref="_grid" @key="(_sheet, Quotes.ActiveIndex)" Sheet="@_sheet" Disabled="@(_busy || _cleanupOpen || _confirmClear || _copyOpen || _bookCopyOpen || _ageBenefitOpen)" OnMutation="ApplyEditAsync"
+                         OnlyAttention="@_onlyAttention" Issues="@_issues" Validated="@_validated" OnNavigation="ShowNavigation" />
+    </section>
+
+    @if (_confirmClear)
+    {
+        <div class="modal-backdrop fade show" aria-hidden="true"></div>
+        <div class="modal fade show d-block tt-members-dialog" role="dialog" aria-modal="true" aria-labelledby="clear-member-sheet-title" tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2 class="modal-title fs-5" id="clear-member-sheet-title">Clear member sheet</h2>
+                    </div>
+                    <div class="modal-body">
+                        <p>Clear all rows from @_sheet? This cannot be undone.</p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline-secondary" disabled="@_busy" @onclick="CancelClear">Cancel</button>
+                        <button type="button" class="btn btn-outline-danger" disabled="@_busy" @onclick="ClearSheetAsync">Clear sheet</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    @if (_cleanupOpen)
+    {
+        <div class="modal-backdrop fade show" aria-hidden="true"></div>
+        <div class="modal fade show d-block tt-members-dialog" role="dialog" aria-modal="true" aria-labelledby="member-cleanup-title" tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl">
+                <div class="modal-content">
+                    <div class="modal-body">
+                        <MemberCleanupPanel Sheet="@_sheet" Disabled="@_busy" OnApply="ApplyCleanupAsync" OnCancel="CancelCleanup" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    @if (_copyOpen)
+    {
+        <div class="modal-backdrop fade show" aria-hidden="true"></div>
+        <div class="modal fade show d-block tt-members-dialog" role="dialog" aria-modal="true" aria-labelledby="member-sheet-copy-title" tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-body">
+                        <MemberSheetCopyPanel Disabled="@_busy" OnCopy="CopySheetsAsync" OnCancel="CancelCopy" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    @if (_bookCopyOpen)
+    {
+        <div class="modal-backdrop fade show" aria-hidden="true"></div>
+        <div class="modal fade show d-block tt-members-dialog" role="dialog" aria-modal="true" aria-label="Import member data from another quote" tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-body">
+                        <MemberBookCopyDialog Disabled="@_busy" OnConfirm="CopyBookAsync" OnCancel="CancelBookCopy" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    @if (_ageBenefitOpen)
+    {
+        <div class="modal-backdrop fade show" aria-hidden="true"></div>
+        <div class="modal fade show d-block tt-members-dialog" role="dialog" aria-modal="true" aria-labelledby="age-benefit-title" tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl">
+                <div class="modal-content">
+                    <div class="modal-body">
+                        <AgeBenefitPanel Sheet="@_sheet" Disabled="@_busy" OnCalculate="CalculateAgeBenefitAsync" OnCancel="CancelAgeBenefit" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

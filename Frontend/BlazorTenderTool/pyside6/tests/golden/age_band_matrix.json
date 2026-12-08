@@ -1,0 +1,4002 @@
+{
+ "ranges": {
+  "all_blank/calculator": [
+   {
+    "__class__": "BandIssue",
+    "fields": [],
+    "message": "Add at least one age band.",
+    "other_row": null,
+    "row": -1
+   }
+  ],
+  "all_blank/cover": [],
+  "all_blank/cover_benefit": [],
+  "all_blank/default": [],
+  "all_blank/fractions_ok": [],
+  "all_blank/no_gaps": [],
+  "all_blank/no_gaps_fractions": [],
+  "all_blank/require_one": [
+   {
+    "__class__": "BandIssue",
+    "fields": [],
+    "message": "Add at least one age band.",
+    "other_row": null,
+    "row": -1
+   }
+  ],
+  "bool_values/calculator": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "min_age"
+    ],
+    "message": "Band 1 start age must be numeric.",
+    "other_row": null,
+    "row": 0
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "max_age"
+    ],
+    "message": "Band 1 end age must be numeric.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "bool_values/cover": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 1 start age must be numeric.",
+    "other_row": null,
+    "row": 0
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "end_age"
+    ],
+    "message": "Band 1 end age must be numeric.",
+    "other_row": null,
+    "row": 0
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "cover"
+    ],
+    "message": "Band 1 cover must be numeric.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "bool_values/cover_benefit": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 1 start age must be numeric.",
+    "other_row": null,
+    "row": 0
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "end_age"
+    ],
+    "message": "Band 1 end age must be numeric.",
+    "other_row": null,
+    "row": 0
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "cover"
+    ],
+    "message": "Band 1 cover must be numeric.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "bool_values/default": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 1 start age must be numeric.",
+    "other_row": null,
+    "row": 0
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "end_age"
+    ],
+    "message": "Band 1 end age must be numeric.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "bool_values/fractions_ok": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 1 start age must be numeric.",
+    "other_row": null,
+    "row": 0
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "end_age"
+    ],
+    "message": "Band 1 end age must be numeric.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "bool_values/no_gaps": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 1 start age must be numeric.",
+    "other_row": null,
+    "row": 0
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "end_age"
+    ],
+    "message": "Band 1 end age must be numeric.",
+    "other_row": null,
+    "row": 0
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "cover"
+    ],
+    "message": "Band 1 cover must be numeric.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "bool_values/no_gaps_fractions": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 1 start age must be numeric.",
+    "other_row": null,
+    "row": 0
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "end_age"
+    ],
+    "message": "Band 1 end age must be numeric.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "bool_values/require_one": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 1 start age must be numeric.",
+    "other_row": null,
+    "row": 0
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "end_age"
+    ],
+    "message": "Band 1 end age must be numeric.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "contiguous/calculator": [],
+  "contiguous/cover": [],
+  "contiguous/cover_benefit": [],
+  "contiguous/default": [],
+  "contiguous/fractions_ok": [],
+  "contiguous/no_gaps": [],
+  "contiguous/no_gaps_fractions": [],
+  "contiguous/require_one": [],
+  "dict_rows/calculator": [],
+  "dict_rows/cover": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "cover"
+    ],
+    "message": "Band 2 requires cover.",
+    "other_row": null,
+    "row": 1
+   }
+  ],
+  "dict_rows/cover_benefit": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "benefit_pct"
+    ],
+    "message": "Band 1 requires benefit pct.",
+    "other_row": null,
+    "row": 0
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "cover"
+    ],
+    "message": "Band 2 requires cover.",
+    "other_row": null,
+    "row": 1
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "benefit_pct"
+    ],
+    "message": "Band 2 requires benefit pct.",
+    "other_row": null,
+    "row": 1
+   }
+  ],
+  "dict_rows/default": [],
+  "dict_rows/fractions_ok": [],
+  "dict_rows/no_gaps": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "cover"
+    ],
+    "message": "Band 2 requires cover.",
+    "other_row": null,
+    "row": 1
+   }
+  ],
+  "dict_rows/no_gaps_fractions": [],
+  "dict_rows/require_one": [],
+  "empty/calculator": [
+   {
+    "__class__": "BandIssue",
+    "fields": [],
+    "message": "Add at least one age band.",
+    "other_row": null,
+    "row": -1
+   }
+  ],
+  "empty/cover": [],
+  "empty/cover_benefit": [],
+  "empty/default": [],
+  "empty/fractions_ok": [],
+  "empty/no_gaps": [],
+  "empty/no_gaps_fractions": [],
+  "empty/require_one": [
+   {
+    "__class__": "BandIssue",
+    "fields": [],
+    "message": "Add at least one age band.",
+    "other_row": null,
+    "row": -1
+   }
+  ],
+  "equal_start_disjoint_impossible/calculator": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "min_age",
+     "max_age"
+    ],
+    "message": "Band 2 overlaps Band 1. Age ranges are inclusive.",
+    "other_row": 0,
+    "row": 1
+   }
+  ],
+  "equal_start_disjoint_impossible/cover": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 2 overlaps Band 1. Age ranges are inclusive.",
+    "other_row": 0,
+    "row": 1
+   }
+  ],
+  "equal_start_disjoint_impossible/cover_benefit": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 2 overlaps Band 1. Age ranges are inclusive.",
+    "other_row": 0,
+    "row": 1
+   }
+  ],
+  "equal_start_disjoint_impossible/default": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 2 overlaps Band 1. Age ranges are inclusive.",
+    "other_row": 0,
+    "row": 1
+   }
+  ],
+  "equal_start_disjoint_impossible/fractions_ok": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 2 overlaps Band 1. Age ranges are inclusive.",
+    "other_row": 0,
+    "row": 1
+   }
+  ],
+  "equal_start_disjoint_impossible/no_gaps": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 2 overlaps Band 1. Age ranges are inclusive.",
+    "other_row": 0,
+    "row": 1
+   }
+  ],
+  "equal_start_disjoint_impossible/no_gaps_fractions": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 2 overlaps Band 1. Age ranges are inclusive.",
+    "other_row": 0,
+    "row": 1
+   }
+  ],
+  "equal_start_disjoint_impossible/require_one": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 2 overlaps Band 1. Age ranges are inclusive.",
+    "other_row": 0,
+    "row": 1
+   }
+  ],
+  "error_row_excluded_from_overlap/calculator": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "min_age",
+     "max_age"
+    ],
+    "message": "Band 2 overlaps Band 1. Age ranges are inclusive.",
+    "other_row": 0,
+    "row": 1
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "min_age",
+     "max_age"
+    ],
+    "message": "Band 3 overlaps Band 2. Age ranges are inclusive.",
+    "other_row": 1,
+    "row": 2
+   }
+  ],
+  "error_row_excluded_from_overlap/cover": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "cover"
+    ],
+    "message": "Band 2 requires cover.",
+    "other_row": null,
+    "row": 1
+   }
+  ],
+  "error_row_excluded_from_overlap/cover_benefit": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "cover"
+    ],
+    "message": "Band 2 requires cover.",
+    "other_row": null,
+    "row": 1
+   }
+  ],
+  "error_row_excluded_from_overlap/default": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 2 overlaps Band 1. Age ranges are inclusive.",
+    "other_row": 0,
+    "row": 1
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 3 overlaps Band 2. Age ranges are inclusive.",
+    "other_row": 1,
+    "row": 2
+   }
+  ],
+  "error_row_excluded_from_overlap/fractions_ok": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 2 overlaps Band 1. Age ranges are inclusive.",
+    "other_row": 0,
+    "row": 1
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 3 overlaps Band 2. Age ranges are inclusive.",
+    "other_row": 1,
+    "row": 2
+   }
+  ],
+  "error_row_excluded_from_overlap/no_gaps": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "cover"
+    ],
+    "message": "Band 2 requires cover.",
+    "other_row": null,
+    "row": 1
+   }
+  ],
+  "error_row_excluded_from_overlap/no_gaps_fractions": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 2 overlaps Band 1. Age ranges are inclusive.",
+    "other_row": 0,
+    "row": 1
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 3 overlaps Band 2. Age ranges are inclusive.",
+    "other_row": 1,
+    "row": 2
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 2 must start at age 16 to follow Band 1 without a gap.",
+    "other_row": 0,
+    "row": 1
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 3 must start at age 21 to follow Band 2 without a gap.",
+    "other_row": 1,
+    "row": 2
+   }
+  ],
+  "error_row_excluded_from_overlap/require_one": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 2 overlaps Band 1. Age ranges are inclusive.",
+    "other_row": 0,
+    "row": 1
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 3 overlaps Band 2. Age ranges are inclusive.",
+    "other_row": 1,
+    "row": 2
+   }
+  ],
+  "everything/calculator": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "min_age",
+     "max_age"
+    ],
+    "message": "Band 1 is blank between populated bands. Remove it or complete it.",
+    "other_row": null,
+    "row": 0
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "min_age"
+    ],
+    "message": "Band 2 start age must be numeric.",
+    "other_row": null,
+    "row": 1
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "max_age"
+    ],
+    "message": "Band 2 end age cannot be negative.",
+    "other_row": null,
+    "row": 1
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "min_age",
+     "max_age"
+    ],
+    "message": "Band 3 start age must not exceed its end age.",
+    "other_row": null,
+    "row": 2
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "max_age"
+    ],
+    "message": "Band 4 end age must be a whole number.",
+    "other_row": null,
+    "row": 3
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "min_age"
+    ],
+    "message": "Band 6 must start after Band 5.",
+    "other_row": 4,
+    "row": 5
+   }
+  ],
+  "everything/cover": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 1 is blank between populated bands. Remove it or complete it.",
+    "other_row": null,
+    "row": 0
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 2 start age must be numeric.",
+    "other_row": null,
+    "row": 1
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "cover"
+    ],
+    "message": "Band 2 cover cannot be negative.",
+    "other_row": null,
+    "row": 1
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "end_age"
+    ],
+    "message": "Band 2 end age cannot be negative.",
+    "other_row": null,
+    "row": 1
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 3 start age must not exceed its end age.",
+    "other_row": null,
+    "row": 2
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "end_age"
+    ],
+    "message": "Band 4 end age must be a whole number.",
+    "other_row": null,
+    "row": 3
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 6 must start after Band 5.",
+    "other_row": 4,
+    "row": 5
+   }
+  ],
+  "everything/cover_benefit": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 1 is blank between populated bands. Remove it or complete it.",
+    "other_row": null,
+    "row": 0
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 2 start age must be numeric.",
+    "other_row": null,
+    "row": 1
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "cover"
+    ],
+    "message": "Band 2 cover cannot be negative.",
+    "other_row": null,
+    "row": 1
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "benefit_pct"
+    ],
+    "message": "Band 2 requires benefit pct.",
+    "other_row": null,
+    "row": 1
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "end_age"
+    ],
+    "message": "Band 2 end age cannot be negative.",
+    "other_row": null,
+    "row": 1
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 3 start age must not exceed its end age.",
+    "other_row": null,
+    "row": 2
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "end_age"
+    ],
+    "message": "Band 4 end age must be a whole number.",
+    "other_row": null,
+    "row": 3
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 6 must start after Band 5.",
+    "other_row": 4,
+    "row": 5
+   }
+  ],
+  "everything/default": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 1 is blank between populated bands. Remove it or complete it.",
+    "other_row": null,
+    "row": 0
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 2 start age must be numeric.",
+    "other_row": null,
+    "row": 1
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "end_age"
+    ],
+    "message": "Band 2 end age cannot be negative.",
+    "other_row": null,
+    "row": 1
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 3 start age must not exceed its end age.",
+    "other_row": null,
+    "row": 2
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "end_age"
+    ],
+    "message": "Band 4 end age must be a whole number.",
+    "other_row": null,
+    "row": 3
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 6 must start after Band 5.",
+    "other_row": 4,
+    "row": 5
+   }
+  ],
+  "everything/fractions_ok": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 1 is blank between populated bands. Remove it or complete it.",
+    "other_row": null,
+    "row": 0
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 2 start age must be numeric.",
+    "other_row": null,
+    "row": 1
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "end_age"
+    ],
+    "message": "Band 2 end age cannot be negative.",
+    "other_row": null,
+    "row": 1
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 3 start age must not exceed its end age.",
+    "other_row": null,
+    "row": 2
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 5 overlaps Band 4. Age ranges are inclusive.",
+    "other_row": 3,
+    "row": 4
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 6 overlaps Band 4. Age ranges are inclusive.",
+    "other_row": 3,
+    "row": 5
+   }
+  ],
+  "everything/no_gaps": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 1 is blank between populated bands. Remove it or complete it.",
+    "other_row": null,
+    "row": 0
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 2 start age must be numeric.",
+    "other_row": null,
+    "row": 1
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "cover"
+    ],
+    "message": "Band 2 cover cannot be negative.",
+    "other_row": null,
+    "row": 1
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "end_age"
+    ],
+    "message": "Band 2 end age cannot be negative.",
+    "other_row": null,
+    "row": 1
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 3 start age must not exceed its end age.",
+    "other_row": null,
+    "row": 2
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "end_age"
+    ],
+    "message": "Band 4 end age must be a whole number.",
+    "other_row": null,
+    "row": 3
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 6 must start after Band 5.",
+    "other_row": 4,
+    "row": 5
+   }
+  ],
+  "everything/no_gaps_fractions": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 1 is blank between populated bands. Remove it or complete it.",
+    "other_row": null,
+    "row": 0
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 2 start age must be numeric.",
+    "other_row": null,
+    "row": 1
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "end_age"
+    ],
+    "message": "Band 2 end age cannot be negative.",
+    "other_row": null,
+    "row": 1
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 3 start age must not exceed its end age.",
+    "other_row": null,
+    "row": 2
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 5 overlaps Band 4. Age ranges are inclusive.",
+    "other_row": 3,
+    "row": 4
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 6 overlaps Band 4. Age ranges are inclusive.",
+    "other_row": 3,
+    "row": 5
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 5 must start at age 16.5 to follow Band 4 without a gap.",
+    "other_row": 3,
+    "row": 4
+   }
+  ],
+  "everything/require_one": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 1 is blank between populated bands. Remove it or complete it.",
+    "other_row": null,
+    "row": 0
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 2 start age must be numeric.",
+    "other_row": null,
+    "row": 1
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "end_age"
+    ],
+    "message": "Band 2 end age cannot be negative.",
+    "other_row": null,
+    "row": 1
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 3 start age must not exceed its end age.",
+    "other_row": null,
+    "row": 2
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "end_age"
+    ],
+    "message": "Band 4 end age must be a whole number.",
+    "other_row": null,
+    "row": 3
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 6 must start after Band 5.",
+    "other_row": 4,
+    "row": 5
+   }
+  ],
+  "fraction_ages/calculator": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "min_age"
+    ],
+    "message": "Band 1 start age must be a whole number.",
+    "other_row": null,
+    "row": 0
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "max_age"
+    ],
+    "message": "Band 1 end age must be a whole number.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "fraction_ages/cover": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 1 start age must be a whole number.",
+    "other_row": null,
+    "row": 0
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "end_age"
+    ],
+    "message": "Band 1 end age must be a whole number.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "fraction_ages/cover_benefit": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 1 start age must be a whole number.",
+    "other_row": null,
+    "row": 0
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "end_age"
+    ],
+    "message": "Band 1 end age must be a whole number.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "fraction_ages/default": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 1 start age must be a whole number.",
+    "other_row": null,
+    "row": 0
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "end_age"
+    ],
+    "message": "Band 1 end age must be a whole number.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "fraction_ages/fractions_ok": [],
+  "fraction_ages/no_gaps": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 1 start age must be a whole number.",
+    "other_row": null,
+    "row": 0
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "end_age"
+    ],
+    "message": "Band 1 end age must be a whole number.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "fraction_ages/no_gaps_fractions": [],
+  "fraction_ages/require_one": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 1 start age must be a whole number.",
+    "other_row": null,
+    "row": 0
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "end_age"
+    ],
+    "message": "Band 1 end age must be a whole number.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "gap/calculator": [],
+  "gap/cover": [],
+  "gap/cover_benefit": [],
+  "gap/default": [],
+  "gap/fractions_ok": [],
+  "gap/no_gaps": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 2 must start at age 16 to follow Band 1 without a gap.",
+    "other_row": 0,
+    "row": 1
+   }
+  ],
+  "gap/no_gaps_fractions": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 2 must start at age 16 to follow Band 1 without a gap.",
+    "other_row": 0,
+    "row": 1
+   }
+  ],
+  "gap/require_one": [],
+  "gap_fraction/calculator": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "max_age"
+    ],
+    "message": "Band 1 end age must be a whole number.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "gap_fraction/cover": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "end_age"
+    ],
+    "message": "Band 1 end age must be a whole number.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "gap_fraction/cover_benefit": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "end_age"
+    ],
+    "message": "Band 1 end age must be a whole number.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "gap_fraction/default": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "end_age"
+    ],
+    "message": "Band 1 end age must be a whole number.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "gap_fraction/fractions_ok": [],
+  "gap_fraction/no_gaps": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "end_age"
+    ],
+    "message": "Band 1 end age must be a whole number.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "gap_fraction/no_gaps_fractions": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 2 must start at age 16.5 to follow Band 1 without a gap.",
+    "other_row": 0,
+    "row": 1
+   }
+  ],
+  "gap_fraction/require_one": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "end_age"
+    ],
+    "message": "Band 1 end age must be a whole number.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "inf_nan/calculator": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "min_age"
+    ],
+    "message": "Band 1 start age must be numeric.",
+    "other_row": null,
+    "row": 0
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "max_age"
+    ],
+    "message": "Band 1 end age must be numeric.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "inf_nan/cover": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 1 start age must be numeric.",
+    "other_row": null,
+    "row": 0
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "end_age"
+    ],
+    "message": "Band 1 end age must be numeric.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "inf_nan/cover_benefit": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 1 start age must be numeric.",
+    "other_row": null,
+    "row": 0
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "end_age"
+    ],
+    "message": "Band 1 end age must be numeric.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "inf_nan/default": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 1 start age must be numeric.",
+    "other_row": null,
+    "row": 0
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "end_age"
+    ],
+    "message": "Band 1 end age must be numeric.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "inf_nan/fractions_ok": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 1 start age must be numeric.",
+    "other_row": null,
+    "row": 0
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "end_age"
+    ],
+    "message": "Band 1 end age must be numeric.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "inf_nan/no_gaps": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 1 start age must be numeric.",
+    "other_row": null,
+    "row": 0
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "end_age"
+    ],
+    "message": "Band 1 end age must be numeric.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "inf_nan/no_gaps_fractions": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 1 start age must be numeric.",
+    "other_row": null,
+    "row": 0
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "end_age"
+    ],
+    "message": "Band 1 end age must be numeric.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "inf_nan/require_one": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 1 start age must be numeric.",
+    "other_row": null,
+    "row": 0
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "end_age"
+    ],
+    "message": "Band 1 end age must be numeric.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "interrupted/calculator": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "min_age",
+     "max_age"
+    ],
+    "message": "Band 2 is blank between populated bands. Remove it or complete it.",
+    "other_row": null,
+    "row": 1
+   }
+  ],
+  "interrupted/cover": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 2 is blank between populated bands. Remove it or complete it.",
+    "other_row": null,
+    "row": 1
+   }
+  ],
+  "interrupted/cover_benefit": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 2 is blank between populated bands. Remove it or complete it.",
+    "other_row": null,
+    "row": 1
+   }
+  ],
+  "interrupted/default": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 2 is blank between populated bands. Remove it or complete it.",
+    "other_row": null,
+    "row": 1
+   }
+  ],
+  "interrupted/fractions_ok": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 2 is blank between populated bands. Remove it or complete it.",
+    "other_row": null,
+    "row": 1
+   }
+  ],
+  "interrupted/no_gaps": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 2 is blank between populated bands. Remove it or complete it.",
+    "other_row": null,
+    "row": 1
+   }
+  ],
+  "interrupted/no_gaps_fractions": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 2 is blank between populated bands. Remove it or complete it.",
+    "other_row": null,
+    "row": 1
+   }
+  ],
+  "interrupted/require_one": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 2 is blank between populated bands. Remove it or complete it.",
+    "other_row": null,
+    "row": 1
+   }
+  ],
+  "leading_blank/calculator": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "min_age",
+     "max_age"
+    ],
+    "message": "Band 1 is blank between populated bands. Remove it or complete it.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "leading_blank/cover": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 1 is blank between populated bands. Remove it or complete it.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "leading_blank/cover_benefit": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 1 is blank between populated bands. Remove it or complete it.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "leading_blank/default": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 1 is blank between populated bands. Remove it or complete it.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "leading_blank/fractions_ok": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 1 is blank between populated bands. Remove it or complete it.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "leading_blank/no_gaps": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 1 is blank between populated bands. Remove it or complete it.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "leading_blank/no_gaps_fractions": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 1 is blank between populated bands. Remove it or complete it.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "leading_blank/require_one": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 1 is blank between populated bands. Remove it or complete it.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "missing_end/calculator": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "max_age"
+    ],
+    "message": "Band 1 requires an end age.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "missing_end/cover": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "end_age"
+    ],
+    "message": "Band 1 requires an end age.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "missing_end/cover_benefit": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "end_age"
+    ],
+    "message": "Band 1 requires an end age.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "missing_end/default": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "end_age"
+    ],
+    "message": "Band 1 requires an end age.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "missing_end/fractions_ok": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "end_age"
+    ],
+    "message": "Band 1 requires an end age.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "missing_end/no_gaps": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "end_age"
+    ],
+    "message": "Band 1 requires an end age.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "missing_end/no_gaps_fractions": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "end_age"
+    ],
+    "message": "Band 1 requires an end age.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "missing_end/require_one": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "end_age"
+    ],
+    "message": "Band 1 requires an end age.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "missing_start/calculator": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "min_age"
+    ],
+    "message": "Band 1 requires a start age.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "missing_start/cover": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 1 requires a start age.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "missing_start/cover_benefit": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 1 requires a start age.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "missing_start/default": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 1 requires a start age.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "missing_start/fractions_ok": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 1 requires a start age.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "missing_start/no_gaps": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 1 requires a start age.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "missing_start/no_gaps_fractions": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 1 requires a start age.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "missing_start/require_one": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 1 requires a start age.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "missing_value/calculator": [],
+  "missing_value/cover": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "cover"
+    ],
+    "message": "Band 1 requires cover.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "missing_value/cover_benefit": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "cover"
+    ],
+    "message": "Band 1 requires cover.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "missing_value/default": [],
+  "missing_value/fractions_ok": [],
+  "missing_value/no_gaps": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "cover"
+    ],
+    "message": "Band 1 requires cover.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "missing_value/no_gaps_fractions": [],
+  "missing_value/require_one": [],
+  "negative_end/calculator": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "max_age"
+    ],
+    "message": "Band 1 end age cannot be negative.",
+    "other_row": null,
+    "row": 0
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "min_age",
+     "max_age"
+    ],
+    "message": "Band 1 start age must not exceed its end age.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "negative_end/cover": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "end_age"
+    ],
+    "message": "Band 1 end age cannot be negative.",
+    "other_row": null,
+    "row": 0
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 1 start age must not exceed its end age.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "negative_end/cover_benefit": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "end_age"
+    ],
+    "message": "Band 1 end age cannot be negative.",
+    "other_row": null,
+    "row": 0
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 1 start age must not exceed its end age.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "negative_end/default": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "end_age"
+    ],
+    "message": "Band 1 end age cannot be negative.",
+    "other_row": null,
+    "row": 0
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 1 start age must not exceed its end age.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "negative_end/fractions_ok": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "end_age"
+    ],
+    "message": "Band 1 end age cannot be negative.",
+    "other_row": null,
+    "row": 0
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 1 start age must not exceed its end age.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "negative_end/no_gaps": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "end_age"
+    ],
+    "message": "Band 1 end age cannot be negative.",
+    "other_row": null,
+    "row": 0
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 1 start age must not exceed its end age.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "negative_end/no_gaps_fractions": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "end_age"
+    ],
+    "message": "Band 1 end age cannot be negative.",
+    "other_row": null,
+    "row": 0
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 1 start age must not exceed its end age.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "negative_end/require_one": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "end_age"
+    ],
+    "message": "Band 1 end age cannot be negative.",
+    "other_row": null,
+    "row": 0
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 1 start age must not exceed its end age.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "negative_start/calculator": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "min_age"
+    ],
+    "message": "Band 1 start age cannot be negative.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "negative_start/cover": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 1 start age cannot be negative.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "negative_start/cover_benefit": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 1 start age cannot be negative.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "negative_start/default": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 1 start age cannot be negative.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "negative_start/fractions_ok": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 1 start age cannot be negative.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "negative_start/no_gaps": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 1 start age cannot be negative.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "negative_start/no_gaps_fractions": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 1 start age cannot be negative.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "negative_start/require_one": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 1 start age cannot be negative.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "negative_value/calculator": [],
+  "negative_value/cover": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "cover"
+    ],
+    "message": "Band 1 cover cannot be negative.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "negative_value/cover_benefit": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "cover"
+    ],
+    "message": "Band 1 cover cannot be negative.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "negative_value/default": [],
+  "negative_value/fractions_ok": [],
+  "negative_value/no_gaps": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "cover"
+    ],
+    "message": "Band 1 cover cannot be negative.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "negative_value/no_gaps_fractions": [],
+  "negative_value/require_one": [],
+  "numeric_strings/calculator": [],
+  "numeric_strings/cover": [],
+  "numeric_strings/cover_benefit": [],
+  "numeric_strings/default": [],
+  "numeric_strings/fractions_ok": [],
+  "numeric_strings/no_gaps": [],
+  "numeric_strings/no_gaps_fractions": [],
+  "numeric_strings/require_one": [],
+  "out_of_order/calculator": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "min_age"
+    ],
+    "message": "Band 2 must start after Band 1.",
+    "other_row": 0,
+    "row": 1
+   }
+  ],
+  "out_of_order/cover": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 2 must start after Band 1.",
+    "other_row": 0,
+    "row": 1
+   }
+  ],
+  "out_of_order/cover_benefit": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 2 must start after Band 1.",
+    "other_row": 0,
+    "row": 1
+   }
+  ],
+  "out_of_order/default": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 2 must start after Band 1.",
+    "other_row": 0,
+    "row": 1
+   }
+  ],
+  "out_of_order/fractions_ok": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 2 must start after Band 1.",
+    "other_row": 0,
+    "row": 1
+   }
+  ],
+  "out_of_order/no_gaps": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 2 must start after Band 1.",
+    "other_row": 0,
+    "row": 1
+   }
+  ],
+  "out_of_order/no_gaps_fractions": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 2 must start after Band 1.",
+    "other_row": 0,
+    "row": 1
+   }
+  ],
+  "out_of_order/require_one": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 2 must start after Band 1.",
+    "other_row": 0,
+    "row": 1
+   }
+  ],
+  "out_of_order_and_overlap/calculator": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "min_age",
+     "max_age"
+    ],
+    "message": "Band 2 overlaps Band 1. Age ranges are inclusive.",
+    "other_row": 0,
+    "row": 1
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "min_age"
+    ],
+    "message": "Band 3 must start after Band 2.",
+    "other_row": 1,
+    "row": 2
+   }
+  ],
+  "out_of_order_and_overlap/cover": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 2 overlaps Band 1. Age ranges are inclusive.",
+    "other_row": 0,
+    "row": 1
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 3 must start after Band 2.",
+    "other_row": 1,
+    "row": 2
+   }
+  ],
+  "out_of_order_and_overlap/cover_benefit": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 2 overlaps Band 1. Age ranges are inclusive.",
+    "other_row": 0,
+    "row": 1
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 3 must start after Band 2.",
+    "other_row": 1,
+    "row": 2
+   }
+  ],
+  "out_of_order_and_overlap/default": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 2 overlaps Band 1. Age ranges are inclusive.",
+    "other_row": 0,
+    "row": 1
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 3 must start after Band 2.",
+    "other_row": 1,
+    "row": 2
+   }
+  ],
+  "out_of_order_and_overlap/fractions_ok": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 2 overlaps Band 1. Age ranges are inclusive.",
+    "other_row": 0,
+    "row": 1
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 3 must start after Band 2.",
+    "other_row": 1,
+    "row": 2
+   }
+  ],
+  "out_of_order_and_overlap/no_gaps": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 2 overlaps Band 1. Age ranges are inclusive.",
+    "other_row": 0,
+    "row": 1
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 2 must start at age 41 to follow Band 1 without a gap.",
+    "other_row": 0,
+    "row": 1
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 3 must start after Band 2.",
+    "other_row": 1,
+    "row": 2
+   }
+  ],
+  "out_of_order_and_overlap/no_gaps_fractions": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 2 overlaps Band 1. Age ranges are inclusive.",
+    "other_row": 0,
+    "row": 1
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 2 must start at age 41 to follow Band 1 without a gap.",
+    "other_row": 0,
+    "row": 1
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 3 must start after Band 2.",
+    "other_row": 1,
+    "row": 2
+   }
+  ],
+  "out_of_order_and_overlap/require_one": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 2 overlaps Band 1. Age ranges are inclusive.",
+    "other_row": 0,
+    "row": 1
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 3 must start after Band 2.",
+    "other_row": 1,
+    "row": 2
+   }
+  ],
+  "overlap/calculator": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "min_age",
+     "max_age"
+    ],
+    "message": "Band 2 overlaps Band 1. Age ranges are inclusive.",
+    "other_row": 0,
+    "row": 1
+   }
+  ],
+  "overlap/cover": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 2 overlaps Band 1. Age ranges are inclusive.",
+    "other_row": 0,
+    "row": 1
+   }
+  ],
+  "overlap/cover_benefit": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 2 overlaps Band 1. Age ranges are inclusive.",
+    "other_row": 0,
+    "row": 1
+   }
+  ],
+  "overlap/default": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 2 overlaps Band 1. Age ranges are inclusive.",
+    "other_row": 0,
+    "row": 1
+   }
+  ],
+  "overlap/fractions_ok": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 2 overlaps Band 1. Age ranges are inclusive.",
+    "other_row": 0,
+    "row": 1
+   }
+  ],
+  "overlap/no_gaps": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 2 overlaps Band 1. Age ranges are inclusive.",
+    "other_row": 0,
+    "row": 1
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 2 must start at age 16 to follow Band 1 without a gap.",
+    "other_row": 0,
+    "row": 1
+   }
+  ],
+  "overlap/no_gaps_fractions": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 2 overlaps Band 1. Age ranges are inclusive.",
+    "other_row": 0,
+    "row": 1
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 2 must start at age 16 to follow Band 1 without a gap.",
+    "other_row": 0,
+    "row": 1
+   }
+  ],
+  "overlap/require_one": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 2 overlaps Band 1. Age ranges are inclusive.",
+    "other_row": 0,
+    "row": 1
+   }
+  ],
+  "overlap_three_way/calculator": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "min_age",
+     "max_age"
+    ],
+    "message": "Band 2 overlaps Band 1. Age ranges are inclusive.",
+    "other_row": 0,
+    "row": 1
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "min_age",
+     "max_age"
+    ],
+    "message": "Band 3 overlaps Band 1. Age ranges are inclusive.",
+    "other_row": 0,
+    "row": 2
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "min_age",
+     "max_age"
+    ],
+    "message": "Band 3 overlaps Band 2. Age ranges are inclusive.",
+    "other_row": 1,
+    "row": 2
+   }
+  ],
+  "overlap_three_way/cover": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 2 overlaps Band 1. Age ranges are inclusive.",
+    "other_row": 0,
+    "row": 1
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 3 overlaps Band 1. Age ranges are inclusive.",
+    "other_row": 0,
+    "row": 2
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 3 overlaps Band 2. Age ranges are inclusive.",
+    "other_row": 1,
+    "row": 2
+   }
+  ],
+  "overlap_three_way/cover_benefit": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 2 overlaps Band 1. Age ranges are inclusive.",
+    "other_row": 0,
+    "row": 1
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 3 overlaps Band 1. Age ranges are inclusive.",
+    "other_row": 0,
+    "row": 2
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 3 overlaps Band 2. Age ranges are inclusive.",
+    "other_row": 1,
+    "row": 2
+   }
+  ],
+  "overlap_three_way/default": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 2 overlaps Band 1. Age ranges are inclusive.",
+    "other_row": 0,
+    "row": 1
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 3 overlaps Band 1. Age ranges are inclusive.",
+    "other_row": 0,
+    "row": 2
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 3 overlaps Band 2. Age ranges are inclusive.",
+    "other_row": 1,
+    "row": 2
+   }
+  ],
+  "overlap_three_way/fractions_ok": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 2 overlaps Band 1. Age ranges are inclusive.",
+    "other_row": 0,
+    "row": 1
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 3 overlaps Band 1. Age ranges are inclusive.",
+    "other_row": 0,
+    "row": 2
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 3 overlaps Band 2. Age ranges are inclusive.",
+    "other_row": 1,
+    "row": 2
+   }
+  ],
+  "overlap_three_way/no_gaps": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 2 overlaps Band 1. Age ranges are inclusive.",
+    "other_row": 0,
+    "row": 1
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 3 overlaps Band 1. Age ranges are inclusive.",
+    "other_row": 0,
+    "row": 2
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 3 overlaps Band 2. Age ranges are inclusive.",
+    "other_row": 1,
+    "row": 2
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 2 must start at age 31 to follow Band 1 without a gap.",
+    "other_row": 0,
+    "row": 1
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 3 must start at age 41 to follow Band 2 without a gap.",
+    "other_row": 1,
+    "row": 2
+   }
+  ],
+  "overlap_three_way/no_gaps_fractions": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 2 overlaps Band 1. Age ranges are inclusive.",
+    "other_row": 0,
+    "row": 1
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 3 overlaps Band 1. Age ranges are inclusive.",
+    "other_row": 0,
+    "row": 2
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 3 overlaps Band 2. Age ranges are inclusive.",
+    "other_row": 1,
+    "row": 2
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 2 must start at age 31 to follow Band 1 without a gap.",
+    "other_row": 0,
+    "row": 1
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 3 must start at age 41 to follow Band 2 without a gap.",
+    "other_row": 1,
+    "row": 2
+   }
+  ],
+  "overlap_three_way/require_one": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 2 overlaps Band 1. Age ranges are inclusive.",
+    "other_row": 0,
+    "row": 1
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 3 overlaps Band 1. Age ranges are inclusive.",
+    "other_row": 0,
+    "row": 2
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 3 overlaps Band 2. Age ranges are inclusive.",
+    "other_row": 1,
+    "row": 2
+   }
+  ],
+  "reverse/calculator": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "min_age",
+     "max_age"
+    ],
+    "message": "Band 1 start age must not exceed its end age.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "reverse/cover": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 1 start age must not exceed its end age.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "reverse/cover_benefit": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 1 start age must not exceed its end age.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "reverse/default": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 1 start age must not exceed its end age.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "reverse/fractions_ok": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 1 start age must not exceed its end age.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "reverse/no_gaps": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 1 start age must not exceed its end age.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "reverse/no_gaps_fractions": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 1 start age must not exceed its end age.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "reverse/require_one": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 1 start age must not exceed its end age.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "shared_boundary/calculator": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "min_age",
+     "max_age"
+    ],
+    "message": "Band 2 overlaps Band 1. Age ranges are inclusive.",
+    "other_row": 0,
+    "row": 1
+   }
+  ],
+  "shared_boundary/cover": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 2 overlaps Band 1. Age ranges are inclusive.",
+    "other_row": 0,
+    "row": 1
+   }
+  ],
+  "shared_boundary/cover_benefit": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 2 overlaps Band 1. Age ranges are inclusive.",
+    "other_row": 0,
+    "row": 1
+   }
+  ],
+  "shared_boundary/default": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 2 overlaps Band 1. Age ranges are inclusive.",
+    "other_row": 0,
+    "row": 1
+   }
+  ],
+  "shared_boundary/fractions_ok": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 2 overlaps Band 1. Age ranges are inclusive.",
+    "other_row": 0,
+    "row": 1
+   }
+  ],
+  "shared_boundary/no_gaps": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 2 overlaps Band 1. Age ranges are inclusive.",
+    "other_row": 0,
+    "row": 1
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 2 must start at age 16 to follow Band 1 without a gap.",
+    "other_row": 0,
+    "row": 1
+   }
+  ],
+  "shared_boundary/no_gaps_fractions": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 2 overlaps Band 1. Age ranges are inclusive.",
+    "other_row": 0,
+    "row": 1
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 2 must start at age 16 to follow Band 1 without a gap.",
+    "other_row": 0,
+    "row": 1
+   }
+  ],
+  "shared_boundary/require_one": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age",
+     "end_age"
+    ],
+    "message": "Band 2 overlaps Band 1. Age ranges are inclusive.",
+    "other_row": 0,
+    "row": 1
+   }
+  ],
+  "single_ok/calculator": [],
+  "single_ok/cover": [],
+  "single_ok/cover_benefit": [],
+  "single_ok/default": [],
+  "single_ok/fractions_ok": [],
+  "single_ok/no_gaps": [],
+  "single_ok/no_gaps_fractions": [],
+  "single_ok/require_one": [],
+  "text_values/calculator": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "min_age"
+    ],
+    "message": "Band 1 start age must be numeric.",
+    "other_row": null,
+    "row": 0
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "max_age"
+    ],
+    "message": "Band 1 end age must be numeric.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "text_values/cover": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 1 start age must be numeric.",
+    "other_row": null,
+    "row": 0
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "end_age"
+    ],
+    "message": "Band 1 end age must be numeric.",
+    "other_row": null,
+    "row": 0
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "cover"
+    ],
+    "message": "Band 1 cover must be numeric.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "text_values/cover_benefit": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 1 start age must be numeric.",
+    "other_row": null,
+    "row": 0
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "end_age"
+    ],
+    "message": "Band 1 end age must be numeric.",
+    "other_row": null,
+    "row": 0
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "cover"
+    ],
+    "message": "Band 1 cover must be numeric.",
+    "other_row": null,
+    "row": 0
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "benefit_pct"
+    ],
+    "message": "Band 1 benefit pct must be numeric.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "text_values/default": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 1 start age must be numeric.",
+    "other_row": null,
+    "row": 0
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "end_age"
+    ],
+    "message": "Band 1 end age must be numeric.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "text_values/fractions_ok": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 1 start age must be numeric.",
+    "other_row": null,
+    "row": 0
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "end_age"
+    ],
+    "message": "Band 1 end age must be numeric.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "text_values/no_gaps": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 1 start age must be numeric.",
+    "other_row": null,
+    "row": 0
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "end_age"
+    ],
+    "message": "Band 1 end age must be numeric.",
+    "other_row": null,
+    "row": 0
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "cover"
+    ],
+    "message": "Band 1 cover must be numeric.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "text_values/no_gaps_fractions": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 1 start age must be numeric.",
+    "other_row": null,
+    "row": 0
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "end_age"
+    ],
+    "message": "Band 1 end age must be numeric.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "text_values/require_one": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 1 start age must be numeric.",
+    "other_row": null,
+    "row": 0
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "end_age"
+    ],
+    "message": "Band 1 end age must be numeric.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "trailing_blanks/calculator": [],
+  "trailing_blanks/cover": [],
+  "trailing_blanks/cover_benefit": [],
+  "trailing_blanks/default": [],
+  "trailing_blanks/fractions_ok": [],
+  "trailing_blanks/no_gaps": [],
+  "trailing_blanks/no_gaps_fractions": [],
+  "trailing_blanks/require_one": [],
+  "value_only_row/calculator": [
+   {
+    "__class__": "BandIssue",
+    "fields": [],
+    "message": "Add at least one age band.",
+    "other_row": null,
+    "row": -1
+   }
+  ],
+  "value_only_row/cover": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 1 requires a start age.",
+    "other_row": null,
+    "row": 0
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "end_age"
+    ],
+    "message": "Band 1 requires an end age.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "value_only_row/cover_benefit": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 1 requires a start age.",
+    "other_row": null,
+    "row": 0
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "end_age"
+    ],
+    "message": "Band 1 requires an end age.",
+    "other_row": null,
+    "row": 0
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "benefit_pct"
+    ],
+    "message": "Band 1 requires benefit pct.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "value_only_row/default": [],
+  "value_only_row/fractions_ok": [],
+  "value_only_row/no_gaps": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 1 requires a start age.",
+    "other_row": null,
+    "row": 0
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "end_age"
+    ],
+    "message": "Band 1 requires an end age.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "value_only_row/no_gaps_fractions": [],
+  "value_only_row/require_one": [
+   {
+    "__class__": "BandIssue",
+    "fields": [],
+    "message": "Add at least one age band.",
+    "other_row": null,
+    "row": -1
+   }
+  ]
+ },
+ "thresholds": {
+  "all_blank/default": [],
+  "all_blank/orb_card": [],
+  "all_blank/require_one": [
+   {
+    "__class__": "BandIssue",
+    "fields": [],
+    "message": "Add at least one age-band threshold.",
+    "other_row": null,
+    "row": -1
+   }
+  ],
+  "all_blank/whole": [],
+  "bare_bad/default": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 2 threshold must be numeric.",
+    "other_row": null,
+    "row": 1
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 3 threshold cannot be negative.",
+    "other_row": null,
+    "row": 2
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 4 threshold must be greater than Band 1 threshold (15).",
+    "other_row": 0,
+    "row": 3
+   }
+  ],
+  "bare_bad/orb_card": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 2 threshold must be numeric.",
+    "other_row": null,
+    "row": 1
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 3 threshold cannot be negative.",
+    "other_row": null,
+    "row": 2
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 4 threshold must be greater than Band 1 threshold (15).",
+    "other_row": 0,
+    "row": 3
+   }
+  ],
+  "bare_bad/require_one": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 2 threshold must be numeric.",
+    "other_row": null,
+    "row": 1
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 3 threshold cannot be negative.",
+    "other_row": null,
+    "row": 2
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 4 threshold must be greater than Band 1 threshold (15).",
+    "other_row": 0,
+    "row": 3
+   }
+  ],
+  "bare_bad/whole": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 2 threshold must be numeric.",
+    "other_row": null,
+    "row": 1
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 3 threshold cannot be negative.",
+    "other_row": null,
+    "row": 2
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 4 threshold must be greater than Band 1 threshold (15).",
+    "other_row": 0,
+    "row": 3
+   }
+  ],
+  "bare_values/default": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 4 is blank between populated thresholds. Remove it or complete it.",
+    "other_row": null,
+    "row": 3
+   }
+  ],
+  "bare_values/orb_card": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 4 is blank between populated thresholds. Remove it or complete it.",
+    "other_row": null,
+    "row": 3
+   }
+  ],
+  "bare_values/require_one": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 4 is blank between populated thresholds. Remove it or complete it.",
+    "other_row": null,
+    "row": 3
+   }
+  ],
+  "bare_values/whole": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 4 is blank between populated thresholds. Remove it or complete it.",
+    "other_row": null,
+    "row": 3
+   }
+  ],
+  "bools_inf/default": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 1 threshold must be numeric.",
+    "other_row": null,
+    "row": 0
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 2 threshold must be numeric.",
+    "other_row": null,
+    "row": 1
+   }
+  ],
+  "bools_inf/orb_card": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 1 threshold must be numeric.",
+    "other_row": null,
+    "row": 0
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 2 threshold must be numeric.",
+    "other_row": null,
+    "row": 1
+   }
+  ],
+  "bools_inf/require_one": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 1 threshold must be numeric.",
+    "other_row": null,
+    "row": 0
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 2 threshold must be numeric.",
+    "other_row": null,
+    "row": 1
+   }
+  ],
+  "bools_inf/whole": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 1 threshold must be numeric.",
+    "other_row": null,
+    "row": 0
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 2 threshold must be numeric.",
+    "other_row": null,
+    "row": 1
+   }
+  ],
+  "descending/default": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 2 threshold must be greater than Band 1 threshold (15).",
+    "other_row": 0,
+    "row": 1
+   }
+  ],
+  "descending/orb_card": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 2 threshold must be greater than Band 1 threshold (15).",
+    "other_row": 0,
+    "row": 1
+   }
+  ],
+  "descending/require_one": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 2 threshold must be greater than Band 1 threshold (15).",
+    "other_row": 0,
+    "row": 1
+   }
+  ],
+  "descending/whole": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 2 threshold must be greater than Band 1 threshold (15).",
+    "other_row": 0,
+    "row": 1
+   }
+  ],
+  "dicts/default": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 2 threshold must be greater than Band 1 threshold (20).",
+    "other_row": 0,
+    "row": 1
+   }
+  ],
+  "dicts/orb_card": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 2 threshold must be greater than Band 1 threshold (20).",
+    "other_row": 0,
+    "row": 1
+   }
+  ],
+  "dicts/require_one": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 2 threshold must be greater than Band 1 threshold (20).",
+    "other_row": 0,
+    "row": 1
+   }
+  ],
+  "dicts/whole": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 2 threshold must be greater than Band 1 threshold (20).",
+    "other_row": 0,
+    "row": 1
+   }
+  ],
+  "duplicate/default": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 2 threshold must be greater than Band 1 threshold (15).",
+    "other_row": 0,
+    "row": 1
+   }
+  ],
+  "duplicate/orb_card": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 2 threshold must be greater than Band 1 threshold (15).",
+    "other_row": 0,
+    "row": 1
+   }
+  ],
+  "duplicate/require_one": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 2 threshold must be greater than Band 1 threshold (15).",
+    "other_row": 0,
+    "row": 1
+   }
+  ],
+  "duplicate/whole": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 2 threshold must be greater than Band 1 threshold (15).",
+    "other_row": 0,
+    "row": 1
+   }
+  ],
+  "empty/default": [],
+  "empty/orb_card": [],
+  "empty/require_one": [
+   {
+    "__class__": "BandIssue",
+    "fields": [],
+    "message": "Add at least one age-band threshold.",
+    "other_row": null,
+    "row": -1
+   }
+  ],
+  "empty/whole": [],
+  "fractions/default": [],
+  "fractions/orb_card": [],
+  "fractions/require_one": [],
+  "fractions/whole": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 1 threshold must be a whole number.",
+    "other_row": null,
+    "row": 0
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 2 threshold must be a whole number.",
+    "other_row": null,
+    "row": 1
+   }
+  ],
+  "increasing/default": [],
+  "increasing/orb_card": [],
+  "increasing/require_one": [],
+  "increasing/whole": [],
+  "interrupted/default": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 2 is blank between populated thresholds. Remove it or complete it.",
+    "other_row": null,
+    "row": 1
+   }
+  ],
+  "interrupted/orb_card": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 2 is blank between populated thresholds. Remove it or complete it.",
+    "other_row": null,
+    "row": 1
+   }
+  ],
+  "interrupted/require_one": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 2 is blank between populated thresholds. Remove it or complete it.",
+    "other_row": null,
+    "row": 1
+   }
+  ],
+  "interrupted/whole": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 2 is blank between populated thresholds. Remove it or complete it.",
+    "other_row": null,
+    "row": 1
+   }
+  ],
+  "invalid_between/default": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 2 threshold must be numeric.",
+    "other_row": null,
+    "row": 1
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 3 threshold must be greater than Band 1 threshold (10).",
+    "other_row": 0,
+    "row": 2
+   }
+  ],
+  "invalid_between/orb_card": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 2 threshold must be numeric.",
+    "other_row": null,
+    "row": 1
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 3 threshold must be greater than Band 1 threshold (10).",
+    "other_row": 0,
+    "row": 2
+   }
+  ],
+  "invalid_between/require_one": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 2 threshold must be numeric.",
+    "other_row": null,
+    "row": 1
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 3 threshold must be greater than Band 1 threshold (10).",
+    "other_row": 0,
+    "row": 2
+   }
+  ],
+  "invalid_between/whole": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 2 threshold must be numeric.",
+    "other_row": null,
+    "row": 1
+   },
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 3 threshold must be greater than Band 1 threshold (10).",
+    "other_row": 0,
+    "row": 2
+   }
+  ],
+  "negative/default": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 1 threshold cannot be negative.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "negative/orb_card": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 1 threshold cannot be negative.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "negative/require_one": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 1 threshold cannot be negative.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "negative/whole": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 1 threshold cannot be negative.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "text/default": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 1 threshold must be numeric.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "text/orb_card": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 1 threshold must be numeric.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "text/require_one": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 1 threshold must be numeric.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "text/whole": [
+   {
+    "__class__": "BandIssue",
+    "fields": [
+     "start_age"
+    ],
+    "message": "Band 1 threshold must be numeric.",
+    "other_row": null,
+    "row": 0
+   }
+  ],
+  "trailing_blank/default": [],
+  "trailing_blank/orb_card": [],
+  "trailing_blank/require_one": [],
+  "trailing_blank/whole": []
+ }
+}

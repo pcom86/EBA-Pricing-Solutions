@@ -1,0 +1,95 @@
+@using TenderTool.Domain.Orb
+@using TenderTool.Web.Components.Validation
+@using DetailEditor = TenderTool.Application.Benefits.OrbDetailEditor
+@implements IAsyncDisposable
+
+@if (_draft is not null && DetailEditor.IsVisible(IncludeOrb))
+{
+    <section class="tt-panel tt-benefit-detail" aria-label="ORB details">
+        @if (_error is not null)
+        {
+            <div class="alert alert-danger" role="alert">@_error</div>
+        }
+        <p role="status">@_status</p>
+        @if (_issues.Count > 0)
+        {
+            <FieldValidationSummary Issues="@_issues.Select(PresentIssue).ToArray()" />
+        }
+        @foreach (var section in Editor.MasterData.Fields.GroupBy(field => field.Section))
+        {
+            @if (ShowSection(section.Key))
+            {
+                <details open="@(section.Key != "Age Banded Rates")">
+                    <summary>@(section.Key)</summary>
+                    @foreach (var field in section)
+                    {
+                        @if (field.Key == "age_band_start_age")
+                        {
+                            <table class="table">
+                                <thead><tr><th>Band</th><th>Start age (&lt;=)</th><th>Applies to ages</th></tr></thead>
+                                <tbody>
+                                    @for (var index = 0; index < _ageInputs.Count; index++)
+                                    {
+                                        var row = index;
+                                        <tr @key="row">
+                                            <th scope="row">@(row + 1)</th>
+                                            <td><ValidationField Target='@Target($"age_bands.{row}.start_age")' Issues='@TargetIssues(Target($"age_bands.{row}.start_age"), $"age-{row}")' Context="validation">
+                                                <input aria-label="@($"Band {row + 1} start age")" @attributes='validation.Attributes("form-control")'
+                                                       value="@_ageInputs[row]" @oninput="args => SetAgeInput(row, args)"
+                                                       @onchange="args => SetAgeAsync(row, args)" /></ValidationField></td>
+                                            <td>@AgePreview(row)</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                            <button type="button" class="btn btn-outline-primary"
+                                    disabled="@(_ageInputs.Count >= OrbDetails.MaxAgeBands)" @onclick="AddAgeBandAsync">+ Add age band</button>
+                        }
+                        else if (field.Key == "flex_category_multiple")
+                        {
+                            @for (var index = 0; index < _draft.FlexCategories.Count; index++)
+                            {
+                                var row = index;
+                                var category = _draft.FlexCategories[row];
+                                <ValidationField @key="row" Target='@Target($"flex_categories.{row}.multiple")' Issues='@TargetIssues(Target($"flex_categories.{row}.multiple"), $"flex-{row}")' Context="validation">
+                                <label>Category @category.Label
+                                    <input @attributes='validation.Attributes("form-control")' inputmode="decimal"
+                                           value="@NumberText($"flex-{row}", category.Multiple)"
+                                           @oninput="args => SetFlexInput(row, args)"
+                                           @onchange="args => SetFlexMultipleAsync(row, args)" />
+                                </label>
+                                </ValidationField>
+                            }
+                        }
+                        else if (ShowField(field.Key))
+                        {
+                            <ValidationField Target="@Target(field.Key)" Issues="@TargetIssues(Target(field.Key), field.Key)" Context="validation">
+                            <label>@field.Label
+                                @if (field.FieldKind == OrbFieldKind.NumericFree)
+                                {
+                                    <input @attributes='validation.Attributes("form-control")' value="@(_numericInputs.TryGetValue(field.Key, out var text) ? text : DetailEditor.FieldValue(_draft, field.Key))"
+                                           @oninput="args => SetFieldAsync(field, args)" />
+                                }
+                                else
+                                {
+                                    var choices = Editor.Choices(field, _draft);
+                                    <select @attributes='validation.Attributes("form-select")' value="@DetailEditor.FieldValue(_draft, field.Key)"
+                                            disabled="@(field.FieldKind == OrbFieldKind.ConditionalDropdown && choices.Count == 0)"
+                                            @onchange="args => SetFieldAsync(field, args)">
+                                        <option value="">Select…</option>
+                                        @foreach (var choice in choices)
+                                        {
+                                            <option @key="choice" value="@choice">@choice</option>
+                                        }
+                                    </select>
+                                }
+                            </label>
+                            </ValidationField>
+                        }
+                    }
+                </details>
+            }
+        }
+        <button type="button" class="btn btn-primary" disabled="@_busy" @onclick="RetrySaveAsync">Save details</button>
+    </section>
+}

@@ -1,0 +1,62 @@
+@page "/benefits/dismemberment"
+@using TenderTool.Web.Components.Benefits
+
+<PageTitle>Dismemberment | Tender Tool</PageTitle>
+<TenderTool.Web.Components.Layout.EditorNavigationRegistration Prepare="WaitForSaveBeforeNavigationAsync" />
+
+<div class="tt-page tt-benefit-editor">
+    <header class="tt-page-header">
+        <div>
+            <p class="tt-eyebrow">Quote benefits</p>
+            <h1>Dismemberment</h1>
+            <p class="text-muted">Edit the flat benefit values for allocated categories in the active quote.</p>
+        </div>
+        <button class="btn btn-outline-primary" disabled="@_busy" @onclick="RetrySaveAsync">
+            Retry local save
+        </button>
+    </header>
+
+    <p class="tt-status" role="status">@_saveStatus</p>
+    @if (_error is not null)
+    {
+        <div class="alert alert-danger" role="alert">@_error</div>
+    }<section class="tt-panel tt-benefit-content" aria-label="Dismemberment categories">
+        @if (_categories.Count == 0)
+        {
+            <p role="status">Not allocated to any category yet — tick some on the Setup page.</p>
+        }
+        else
+        {
+            <div class="tt-benefit-category-row">
+                <BenefitCategoryTabs Categories="@_categories" SelectedCategoryCode="@_selectedCategoryCode"
+                                     Disabled="@_busy" SelectionChanged="SelectCategoryAsync" />
+                <BenefitCategoryCopyControl ProductCode="@CopyProductCode" SourceCode="@_selectedCategoryCode"
+                                            Disabled="@_busy" Prepare="PrepareCopyAsync"
+                                            Execute="RunAsync" Copied="CopyCompletedAsync" />
+            </div>
+            <h2 class="tt-benefit-section-heading">Category inputs</h2>
+            @foreach (var fieldGroup in _fields.GroupBy(field => field.Field.Section))
+            {
+                <section class="mt-4" aria-label="@fieldGroup.Key">
+                    <h2>@fieldGroup.Key</h2>
+                    @foreach (var field in fieldGroup)
+                    {
+                        <BenefitField @key="field.Field.Key"
+                                      Field="field.Field"
+                                      Value="field.Value"
+                                      IsEnabled="field.IsEnabled"
+                                      Disabled="@_busy"
+                                      Issues="@IssuesFor(field.Field.Key)"
+                                      CommitPendingChanged="SetFieldCommitPendingAsync"
+                                      Changed="value => ChangeFieldAsync(field.Field.Key, value)" />
+                    }
+                </section>
+            }
+        }
+    </section>
+
+    <nav class="tt-actions" aria-label="Quote navigation">
+        <a class="btn btn-outline-primary" href="/quotes">Quotes</a>
+        <a class="btn btn-outline-primary" href="/scheme">Scheme</a>
+    </nav>
+</div>

@@ -1,0 +1,50 @@
+@using TenderTool.Domain.Claims
+
+@if (_draft is not null)
+{
+    <details>
+        <summary>@Product.Name claims experience</summary>
+        @if (_error is not null)
+        {
+            <p class="alert alert-danger" role="alert">@_error</p>
+        }
+        <p role="status">@_status</p>
+        <fieldset disabled="@_busy">
+            <legend>@Product.Name insurer and source</legend>
+            <label>Current insurer <input class="form-control" @bind="_draft.CurrentInsurer" /></label>
+            <label>Has the insurer changed?
+                <select class="form-select" value="@InsurerChangeValue" @onchange="ChangeInsurer">
+                    <option value="">Not confirmed</option>
+                    <option value="true">Yes</option>
+                    <option value="false">No</option>
+                </select>
+            </label>
+            <label>Previous insurer <input class="form-control" @bind="_draft.PreviousInsurer" /></label>
+            <label>Experience produced on
+                <input class="form-control" type="date" @bind="_draft.ExperienceProducedOn" />
+            </label>
+            <p>Enter the date the experience was produced, not the date an attachment was received.</p>
+            @for (var index = 0; index < _draft.Periods.Count; index++)
+            {
+                var period = _draft.Periods[index];
+                var number = index + 1;
+                <fieldset @key="period">
+                    <legend>Period @number</legend>
+                    <label>Insurer <input class="form-control" @bind="period.Insurer" /></label>
+                    <label>Start date <input class="form-control" type="date" @bind="period.Start" /></label>
+                    <label>End date <input class="form-control" type="date" @bind="period.End" /></label>
+                    <label>Incurred claims <input class="form-control" type="number" step="any" @bind="period.Incurred" /></label>
+                    <label>Paid claims <input class="form-control" type="number" step="any" @bind="period.Paid" /></label>
+                    <label>Premium <input class="form-control" type="number" step="any" @bind="period.Premium" /></label>
+                    <label>Exposure <input class="form-control" type="number" step="any" @bind="period.Exposure" /></label>
+                    <label>Claim count <input class="form-control" type="number" step="1" @bind="period.ClaimCount" /></label>
+                    <label>Source or attachment identifier <input class="form-control" @bind="period.Source" /></label>
+                    <button type="button" class="btn btn-outline-danger" @onclick="() => Remove(number - 1)">Remove period @number</button>
+                </fieldset>
+            }
+            <p>Enter incurred claims, paid claims or a claim count for each period; zero may be entered explicitly.</p>
+            <button type="button" class="btn btn-outline-primary" @onclick="Add">Add period</button>
+            <button type="button" class="btn btn-primary" @onclick="SaveAsync">Save claims experience</button>
+        </fieldset>
+    </details>
+}

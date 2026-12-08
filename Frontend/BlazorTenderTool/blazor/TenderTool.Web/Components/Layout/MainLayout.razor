@@ -1,0 +1,41 @@
+﻿@inherits LayoutComponentBase
+@using TenderTool.Web.Navigation
+
+<a class="tt-skip-link" href="#main-content">Skip to content</a>
+<EditorNavigationBoundary />
+<div class="page">
+    <header class="top-row">
+        <div class="shell-brand">
+            <span class="workspace-label">Tender tool</span>
+            @if (!string.IsNullOrWhiteSpace(Quotes.ActiveQuote.Scheme.Details.SchemeName))
+            {
+                <span class="scheme-name">@Quotes.ActiveQuote.Scheme.Details.SchemeName</span>
+            }
+        </div>
+        <nav class="shell-header-actions" aria-label="Progress file actions">
+            <a href="/progress#download-current">Save Progress</a>
+            <a href="/progress#open-saved">Open Progress</a>
+            <span class="local-badge">Local only</span>
+        </nav>
+    </header>
+    <QuoteBar />
+    <div class="workspace">
+        <div class="sidebar">
+            <NavMenu />
+        </div>
+
+        <main>
+            <p data-validation-navigation-status role="status" hidden></p>
+            <article id="main-content" class="content" tabindex="-1"
+                     @key="ShellState.QuoteContextVersion">
+                @Body
+            </article>
+        </main>
+    </div>
+</div>
+
+<div id="blazor-error-ui">
+    An unhandled error has occurred.
+    <a href="" class="reload">Reload</a>
+    <a class="dismiss">🗙</a>
+</div>

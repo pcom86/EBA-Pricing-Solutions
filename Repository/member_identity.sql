@@ -1,29 +1,20 @@
-USE [GapPricingPoC]
-GO
-/****** Object:  Table [dbo].[member_identity]    Script Date: 11/14/2026 10:12:51 AM ******/
-SET ANSI_NULLS ON
-GO
-SET QUOTED_IDENTIFIER ON
-GO
-CREATE TABLE [dbo].[member_identity](
-	[member_id] [uniqueidentifier] NOT NULL,
-	[scheme_id] [uniqueidentifier] NOT NULL,
-	[member_name] [nvarchar](200) NULL,
-	[id_number] [nvarchar](20) NULL,
-	[gender] [nvarchar](1) NULL,
-	[date_of_birth] [date] NULL,
-	[annual_salary] [float] NULL,
-	[match_method] [nvarchar](20) NULL,
-	[match_confidence] [float] NULL,
-	[created_at] [datetime2](7) NOT NULL,
-PRIMARY KEY CLUSTERED 
-(
-	[member_id] ASC
-)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
-) ON [PRIMARY]
-GO
-ALTER TABLE [dbo].[member_identity] ADD  DEFAULT (sysutcdatetime()) FOR [created_at]
-GO
-ALTER TABLE [dbo].[member_identity]  WITH CHECK ADD FOREIGN KEY([scheme_id])
-REFERENCES [dbo].[scheme] ([scheme_id])
-GO
+CREATE TABLE IF NOT EXISTS pricing.member_identity (
+    member_id uuid NOT NULL CONSTRAINT DF_member_id DEFAULT gen_random_uuid(),
+    scheme_id uuid NOT NULL,
+    employee_number varchar(100) NULL,
+    protected_id_hash bytea NULL CONSTRAINT CK_member_identity_protected_hash_length CHECK (protected_id_hash IS NULL OR octet_length(protected_id_hash) = 32),
+    member_name varchar(200) NULL,
+    date_of_birth date NULL,
+    gender_code varchar(30) NULL,
+    is_active boolean NOT NULL CONSTRAINT DF_member_active DEFAULT TRUE,
+    created_at timestamp with time zone NOT NULL CONSTRAINT DF_member_created DEFAULT CURRENT_TIMESTAMP,
+    updated_at timestamp with time zone NULL,
+    row_version bigint NOT NULL DEFAULT 1,
+    CONSTRAINT PK_member_identity PRIMARY KEY (member_id),
+    CONSTRAINT FK_member_scheme FOREIGN KEY (scheme_id) REFERENCES pricing.scheme(scheme_id)
+);
+
+DROP TRIGGER IF EXISTS trg_member_identity_row_version ON pricing.member_identity;
+CREATE TRIGGER trg_member_identity_row_version
+BEFORE UPDATE ON pricing.member_identity
+FOR EACH ROW EXECUTE FUNCTION pricing.increment_row_version();

@@ -122,3 +122,18 @@ Priority is: (1) confirm backend/client contract and data choices, (2) build and
 ## Handoff deliverables
 
 The executing agent should provide: updated image definition(s) and build instructions; automated tests; chosen IaC and CI changes; deployment/runbook documentation; test evidence including actual environment and image digest; and a short list of any blockers or unverified production behaviors. Update `ECS_LINUX.md`, `GUI_CONTAINER.md`, and `FASTAPI_API_PLAN.md` only where their statements become inaccurate; clearly distinguish ECS-on-EC2, Fargate batch, GUI, and future API scopes.
+
+## Summary: main deployment gaps
+
+The main gaps are how ECS launches a job, how it gets the pricing data, and where the reports survive after the task exits.
+
+| Area | What to do before deploying |
+|---|---|
+| **Image** | Explicitly build `--target headless` for mounted files or `--target headless-s3` for S3. A plain build of the `Dockerfile` selects the final `runtime` stage and **starts the desktop GUI**, not the pricing engine. Publish the selected Linux image to ECR and reference its digest. |
+| **Task and launcher** | Define a Fargate task with `awsvpc`, a CPU architecture matching the image, and CPU, memory, and scratch storage sized against a representative batch. Launch it with **ECS `RunTask`**, not an always-on ECS service: the engine exits when the batch finishes, and a service would keep starting it again. The batch itself needs no inbound port or load balancer. |
+| **Data and writable paths** | The four host bind mounts and `/tmp` tmpfs in `compose.yaml` do not carry over as written. Set the input, basis, assumption, and output locations to approved S3 prefixes, or mount EFS at the expected paths. Pin the snapshot versions per job. With a read-only root filesystem, provide task-local scratch writable by UID `10001` for `/tmp/gap`; **do not leave reports only on task-local storage**. |
+| **AWS access and operations** | Configure subnets and security groups with connectivity to ECR, CloudWatch Logs, and the chosen storage. Use an **execution role** for image pulls and logs, and a separate **task role** for application access such as S3. Configure `awslogs`; have the launcher check the container exit code and distinguish completed reports from partial output before retrying. |
+
+**If users need the GUI:** `run-docker-app.ps1` starts a local Qt desktop process. Offscreen mode does not expose a UI, and deploying the batch image does not connect the desktop client to it. If desktop users must initiate cloud pricing, the separate authenticated job-submission, status, and report-download interface is still needed.
+
+**Best next step:** choose S3 or EFS, then run one approved pricing fixture as a nonproduction Fargate task. Verify the exit code, compare the numerical result with a known baseline, and retrieve the report **after the task has stopped**. The Dockerfile’s `--check-config` does not prove any of those. This plan documents the remaining decisions; `ECS_LINUX.md` is for ECS **on EC2**, not a deployable Fargate definition.

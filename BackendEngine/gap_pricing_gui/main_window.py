@@ -24,6 +24,8 @@ from .workers import BatchThread, StartupThread, ViewPrewarmThread
 logger = logging.getLogger(__name__)
 
 class GapWindow(QtWidgets.QMainWindow):
+    _persistence_changed = QtCore.Signal(object, str)
+
     def __init__(self):
         super().__init__()
         try:
@@ -53,6 +55,9 @@ class GapWindow(QtWidgets.QMainWindow):
         self._view_prewarm = None
         self._view_prewarm_threads = []
         self._batch_cache: dict[str, tuple] = {}
+        self._pending_persistence: set[int] = set()
+        self._close_after_persistence = False
+        self._persistence_changed.connect(self._on_persistence_changed)
 
         root = QtWidgets.QWidget()
         self.setCentralWidget(root)
@@ -108,6 +113,8 @@ class GapWindow(QtWidgets.QMainWindow):
         RV.addWidget(self.view_stack, 1)
 
         self.status = self.statusBar()
+        self._persistence_status = QtWidgets.QLabel()
+        self.status.addPermanentWidget(self._persistence_status)
         self._deb = QtCore.QTimer(self)
         self._deb.setSingleShot(True)
         self._deb.setInterval(250)
@@ -230,6 +237,11 @@ class GapWindow(QtWidgets.QMainWindow):
 
     def closeEvent(self, event) -> None:
         from . import warm_state
+        if getattr(self, "_pending_persistence", None):
+            self._close_after_persistence = True
+            self.statusBar().showMessage("Waiting for database persistence before closing...")
+            event.ignore()
+            return
         threads = [getattr(self, "_startup", None), getattr(self, "_batch_thread", None)]
         threads.extend(getattr(self, "_view_prewarm_threads", ()))
         self._view_prewarm_threads = [thread for thread in getattr(self, "_view_prewarm_threads", ())
@@ -762,7 +774,7 @@ class GapWindow(QtWidgets.QMainWindow):
                     table.setRowHidden(r, False)
                     continue
                 hay = " ".join(
-                    item.text() if (item := table.item(r, c)) is not None else ""
+                    (table.item(r, c).text() if table.item(r, c) else "")
                     for c in range(table.columnCount())
                 ).lower()
                 table.setRowHidden(r, text not in hay)
@@ -838,10 +850,34 @@ class GapWindow(QtWidgets.QMainWindow):
             return
         try:
             from .quote_runner import save_report
-            p = save_report(self.result)
+            result = self.result
+            p = save_report(
+                result,
+                persistence_callback=lambda state: self._persistence_changed.emit(result, state),
+            )
             QtWidgets.QMessageBox.information(self, "Saved", f"Report written:\n{p}")
         except Exception as e:  # noqa: BLE001 - surface any save failure to the user
             QtWidgets.QMessageBox.critical(self, "Save failed", str(e))
+
+    @QtCore.Slot(object, str)
+    def _on_persistence_changed(self, result, state: str) -> None:
+        if state == "pending":
+            self._pending_persistence.add(id(result))
+        message = f"Database persistence {state}: {result.scheme_name} [{result.quote_number}]"
+        other_pending = self._pending_persistence - {id(result)}
+        if other_pending and state != "pending":
+            message += f" ({len(other_pending)} pending)"
+        self._persistence_status.setText(message)
+        if state == "failed":
+            QtWidgets.QMessageBox.critical(
+                self, "Database persistence failed",
+                "The report was written, but database persistence failed. See logs for details.",
+            )
+        if state != "pending":
+            self._pending_persistence.discard(id(result))
+        if state != "pending" and self._close_after_persistence and not self._pending_persistence:
+            self._close_after_persistence = False
+            QtCore.QTimer.singleShot(0, self.close)
 
     def on_save_html(self) -> None:
         if not self.result:
@@ -851,8 +887,7 @@ class GapWindow(QtWidgets.QMainWindow):
         try:
             from .quote_runner import save_report
             p = save_report(self.result, write_xlsx=False, write_parquet=False, write_html=True)
-            p_name = Path(p).name if p else "(no file)"
-            self.status.showMessage(f"HTML report saved: {p_name}")
+            self.status.showMessage(f"HTML report saved: {p.name}")
             QtWidgets.QMessageBox.information(self, "Saved", f"HTML report written:\n{p}")
         except Exception as e:  # noqa: BLE001 - surface any save failure to the user
             self.status.showMessage("HTML save failed")
@@ -955,7 +990,6 @@ def run() -> int:
     win = GapWindow()
     win.show()
     if owns_app:
-        assert app is not None
         return app.exec()
     return 0
 

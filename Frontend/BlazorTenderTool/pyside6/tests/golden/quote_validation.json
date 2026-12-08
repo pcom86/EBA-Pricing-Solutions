@@ -1,0 +1,294 @@
+[
+ [
+  {
+   "__class__": "Issue",
+   "area": "inputs",
+   "field": "doer",
+   "index": -1,
+   "message": "Doer is required.",
+   "severity": "error"
+  },
+  {
+   "__class__": "Issue",
+   "area": "inputs",
+   "field": "checker",
+   "index": -1,
+   "message": "Checker is required.",
+   "severity": "error"
+  },
+  {
+   "__class__": "Issue",
+   "area": "GLA",
+   "field": "conversion_option_structure",
+   "index": 1000,
+   "message": "Must be one of: Retirement and Withdrawal, Withdrawal only.",
+   "severity": "error"
+  },
+  {
+   "__class__": "Issue",
+   "area": "GLA",
+   "field": "ctc_definition",
+   "index": 1000,
+   "message": "Must be one of: Synergy 1 yr payout, Synergy 2 yr payout, Other disability.",
+   "severity": "error"
+  },
+  {
+   "__class__": "Issue",
+   "area": "GLA",
+   "field": "conversion_option_structure",
+   "index": 1001,
+   "message": "Must be one of: Retirement and Withdrawal, Withdrawal only.",
+   "severity": "error"
+  },
+  {
+   "__class__": "Issue",
+   "area": "LSDB",
+   "field": "reduction_period",
+   "index": 1000,
+   "message": "Must be one of: 0, 36, 60, 96, 120, Income Tapering.",
+   "severity": "error"
+  },
+  {
+   "__class__": "Issue",
+   "area": "FC",
+   "field": "nra",
+   "index": 1000,
+   "message": "NRA is required.",
+   "severity": "error"
+  },
+  {
+   "__class__": "Issue",
+   "area": "FC",
+   "field": "nra",
+   "index": 1001,
+   "message": "NRA is required.",
+   "severity": "error"
+  },
+  {
+   "__class__": "Issue",
+   "area": "FC",
+   "field": "nra",
+   "index": 1002,
+   "message": "NRA is required.",
+   "severity": "error"
+  },
+  {
+   "__class__": "Issue",
+   "area": "GIP",
+   "field": "tax_options",
+   "index": 1001,
+   "message": "Must be one of: Apply net-of-tax maximum, Tax-Replicator, None.",
+   "severity": "error"
+  },
+  {
+   "__class__": "Issue",
+   "area": "GIP",
+   "field": "backdating",
+   "index": 1001,
+   "message": "Must be one of: none, 1 month, 2 months, 3 months, 4 months, 5 months, 6 months, 7 months, 8 months, 9 months, 10 months, 11 months, 12 months.",
+   "severity": "error"
+  },
+  {
+   "__class__": "Issue",
+   "area": "members",
+   "field": "dob",
+   "index": 3,
+   "message": "DOB invalid or missing",
+   "severity": "error"
+  },
+  {
+   "__class__": "Issue",
+   "area": "members",
+   "field": "salary",
+   "index": 5,
+   "message": "Salary must be > 0",
+   "severity": "error"
+  },
+  {
+   "__class__": "Issue",
+   "area": "members",
+   "field": "dob",
+   "index": 7,
+   "message": "Age above maximum (91 > 75)",
+   "severity": "error"
+  },
+  {
+   "__class__": "Issue",
+   "area": "members",
+   "field": "gender",
+   "index": 11,
+   "message": "Gender must be M or F",
+   "severity": "error"
+  },
+  {
+   "__class__": "Issue",
+   "area": "members",
+   "field": "dob",
+   "index": 13,
+   "message": "DOB invalid or missing",
+   "severity": "error"
+  },
+  {
+   "__class__": "Issue",
+   "area": "members",
+   "field": "master_flag",
+   "index": 8,
+   "message": "Synthetic Ilse 009 appears 2 times",
+   "severity": "error"
+  },
+  {
+   "__class__": "Issue",
+   "area": "members",
+   "field": "master_flag",
+   "index": 9,
+   "message": "Synthetic Jabu 010 appears 2 times",
+   "severity": "error"
+  }
+ ],
+ [
+  {
+   "__class__": "Issue",
+   "area": "inputs",
+   "field": "doer",
+   "index": -1,
+   "message": "Doer is required.",
+   "severity": "error"
+  },
+  {
+   "__class__": "Issue",
+   "area": "inputs",
+   "field": "checker",
+   "index": -1,
+   "message": "Checker is required.",
+   "severity": "error"
+  },
+  {
+   "__class__": "Issue",
+   "area": "GLA",
+   "field": "conversion_option_structure",
+   "index": 1000,
+   "message": "Must be one of: Retirement and Withdrawal, Withdrawal only.",
+   "severity": "error"
+  },
+  {
+   "__class__": "Issue",
+   "area": "GLA",
+   "field": "ctc_definition",
+   "index": 1000,
+   "message": "Must be one of: Synergy 1 yr payout, Synergy 2 yr payout, Other disability.",
+   "severity": "error"
+  },
+  {
+   "__class__": "Issue",
+   "area": "GLA",
+   "field": "conversion_option_structure",
+   "index": 1001,
+   "message": "Must be one of: Retirement and Withdrawal, Withdrawal only.",
+   "severity": "error"
+  },
+  {
+   "__class__": "Issue",
+   "area": "LSDB",
+   "field": "reduction_period",
+   "index": 1000,
+   "message": "Must be one of: 0, 36, 60, 96, 120, Income Tapering.",
+   "severity": "error"
+  },
+  {
+   "__class__": "Issue",
+   "area": "FC",
+   "field": "nra",
+   "index": 1000,
+   "message": "NRA is required.",
+   "severity": "error"
+  },
+  {
+   "__class__": "Issue",
+   "area": "FC",
+   "field": "nra",
+   "index": 1001,
+   "message": "NRA is required.",
+   "severity": "error"
+  },
+  {
+   "__class__": "Issue",
+   "area": "FC",
+   "field": "nra",
+   "index": 1002,
+   "message": "NRA is required.",
+   "severity": "error"
+  },
+  {
+   "__class__": "Issue",
+   "area": "GIP",
+   "field": "tax_options",
+   "index": 1001,
+   "message": "Must be one of: Apply net-of-tax maximum, Tax-Replicator, None.",
+   "severity": "error"
+  },
+  {
+   "__class__": "Issue",
+   "area": "GIP",
+   "field": "backdating",
+   "index": 1001,
+   "message": "Must be one of: none, 1 month, 2 months, 3 months, 4 months, 5 months, 6 months, 7 months, 8 months, 9 months, 10 months, 11 months, 12 months.",
+   "severity": "error"
+  },
+  {
+   "__class__": "Issue",
+   "area": "members",
+   "field": "dob",
+   "index": 3,
+   "message": "DOB invalid or missing",
+   "severity": "error"
+  },
+  {
+   "__class__": "Issue",
+   "area": "members",
+   "field": "salary",
+   "index": 5,
+   "message": "Salary must be > 0",
+   "severity": "error"
+  },
+  {
+   "__class__": "Issue",
+   "area": "members",
+   "field": "dob",
+   "index": 7,
+   "message": "Age above maximum (91 > 75)",
+   "severity": "error"
+  },
+  {
+   "__class__": "Issue",
+   "area": "members",
+   "field": "gender",
+   "index": 11,
+   "message": "Gender must be M or F",
+   "severity": "error"
+  },
+  {
+   "__class__": "Issue",
+   "area": "members",
+   "field": "dob",
+   "index": 13,
+   "message": "DOB invalid or missing",
+   "severity": "error"
+  },
+  {
+   "__class__": "Issue",
+   "area": "members",
+   "field": "master_flag",
+   "index": 8,
+   "message": "Synthetic Ilse 009 appears 2 times",
+   "severity": "error"
+  },
+  {
+   "__class__": "Issue",
+   "area": "members",
+   "field": "master_flag",
+   "index": 9,
+   "message": "Synthetic Jabu 010 appears 2 times",
+   "severity": "error"
+  }
+ ]
+]

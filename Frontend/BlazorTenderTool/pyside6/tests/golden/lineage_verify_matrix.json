@@ -1,0 +1,10327 @@
+{
+ "0:cell_change/drop:change_source": [
+  "ok",
+  true
+ ],
+ "0:cell_change/drop:changed_at": [
+  "ok",
+  false
+ ],
+ "0:cell_change/drop:confidence": [
+  "ok",
+  true
+ ],
+ "0:cell_change/drop:decision": [
+  "ok",
+  true
+ ],
+ "0:cell_change/drop:event_id": [
+  "ok",
+  false
+ ],
+ "0:cell_change/drop:field_name": [
+  "ok",
+  false
+ ],
+ "0:cell_change/drop:final_value": [
+  "ok",
+  true
+ ],
+ "0:cell_change/drop:member_row_id": [
+  "ok",
+  false
+ ],
+ "0:cell_change/drop:metadata": [
+  "ok",
+  false
+ ],
+ "0:cell_change/drop:model_version": [
+  "ok",
+  true
+ ],
+ "0:cell_change/drop:operation": [
+  "ok",
+  false
+ ],
+ "0:cell_change/drop:previous_value": [
+  "ok",
+  true
+ ],
+ "0:cell_change/drop:quote_dataset_id": [
+  "ok",
+  false
+ ],
+ "0:cell_change/drop:rule_version": [
+  "ok",
+  true
+ ],
+ "0:cell_change/drop:schema_version": [
+  "ok",
+  true
+ ],
+ "0:cell_change/drop:sheet_name": [
+  "ok",
+  false
+ ],
+ "0:cell_change/drop:source_dataset_id": [
+  "ok",
+  false
+ ],
+ "0:cell_change/drop:suggested_value": [
+  "ok",
+  true
+ ],
+ "0:cell_change/drop:suggestion_source": [
+  "ok",
+  true
+ ],
+ "0:cell_change/meta:affected_member_row_ids=' '": [
+  "ok",
+  true
+ ],
+ "0:cell_change/meta:affected_member_row_ids=''": [
+  "ok",
+  true
+ ],
+ "0:cell_change/meta:affected_member_row_ids='bogus_op'": [
+  "ok",
+  true
+ ],
+ "0:cell_change/meta:affected_member_row_ids='x'": [
+  "ok",
+  true
+ ],
+ "0:cell_change/meta:affected_member_row_ids=0": [
+  "ok",
+  true
+ ],
+ "0:cell_change/meta:affected_member_row_ids=5": [
+  "ok",
+  true
+ ],
+ "0:cell_change/meta:affected_member_row_ids=None": [
+  "ok",
+  true
+ ],
+ "0:cell_change/meta:affected_member_row_ids=['a', '']": [
+  "ok",
+  true
+ ],
+ "0:cell_change/meta:affected_member_row_ids=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "0:cell_change/meta:affected_member_row_ids=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "0:cell_change/meta:affected_member_row_ids=[]": [
+  "ok",
+  true
+ ],
+ "0:cell_change/meta:affected_member_row_ids={}": [
+  "ok",
+  true
+ ],
+ "0:cell_change/meta:source_quote_dataset_id=' '": [
+  "ok",
+  true
+ ],
+ "0:cell_change/meta:source_quote_dataset_id=''": [
+  "ok",
+  true
+ ],
+ "0:cell_change/meta:source_quote_dataset_id='bogus_op'": [
+  "ok",
+  true
+ ],
+ "0:cell_change/meta:source_quote_dataset_id='x'": [
+  "ok",
+  true
+ ],
+ "0:cell_change/meta:source_quote_dataset_id=0": [
+  "ok",
+  true
+ ],
+ "0:cell_change/meta:source_quote_dataset_id=5": [
+  "ok",
+  true
+ ],
+ "0:cell_change/meta:source_quote_dataset_id=None": [
+  "ok",
+  true
+ ],
+ "0:cell_change/meta:source_quote_dataset_id=['a', '']": [
+  "ok",
+  true
+ ],
+ "0:cell_change/meta:source_quote_dataset_id=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "0:cell_change/meta:source_quote_dataset_id=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "0:cell_change/meta:source_quote_dataset_id=[]": [
+  "ok",
+  true
+ ],
+ "0:cell_change/meta:source_quote_dataset_id={}": [
+  "ok",
+  true
+ ],
+ "0:cell_change/meta:source_sheet=' '": [
+  "ok",
+  true
+ ],
+ "0:cell_change/meta:source_sheet=''": [
+  "ok",
+  true
+ ],
+ "0:cell_change/meta:source_sheet='bogus_op'": [
+  "ok",
+  true
+ ],
+ "0:cell_change/meta:source_sheet='x'": [
+  "ok",
+  true
+ ],
+ "0:cell_change/meta:source_sheet=0": [
+  "ok",
+  true
+ ],
+ "0:cell_change/meta:source_sheet=5": [
+  "ok",
+  true
+ ],
+ "0:cell_change/meta:source_sheet=None": [
+  "ok",
+  true
+ ],
+ "0:cell_change/meta:source_sheet=['a', '']": [
+  "ok",
+  true
+ ],
+ "0:cell_change/meta:source_sheet=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "0:cell_change/meta:source_sheet=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "0:cell_change/meta:source_sheet=[]": [
+  "ok",
+  true
+ ],
+ "0:cell_change/meta:source_sheet={}": [
+  "ok",
+  true
+ ],
+ "0:cell_change/not_dict": [
+  "ok",
+  false
+ ],
+ "0:cell_change/set:change_source=' '": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:change_source=''": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:change_source='bogus_op'": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:change_source='x'": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:change_source=0": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:change_source=5": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:change_source=None": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:change_source=['a', '']": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:change_source=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:change_source=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:change_source=[]": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:change_source={}": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:changed_at=' '": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:changed_at=''": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:changed_at='bogus_op'": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:changed_at='x'": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:changed_at=0": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:changed_at=5": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:changed_at=None": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:changed_at=['a', '']": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:changed_at=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:changed_at=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:changed_at=[]": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:changed_at={}": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:confidence=' '": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:confidence=''": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:confidence='bogus_op'": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:confidence='x'": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:confidence=0": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:confidence=5": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:confidence=None": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:confidence=['a', '']": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:confidence=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:confidence=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:confidence=[]": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:confidence={}": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:decision=' '": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:decision=''": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:decision='bogus_op'": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:decision='x'": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:decision=0": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:decision=5": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:decision=None": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:decision=['a', '']": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:decision=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:decision=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:decision=[]": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:decision={}": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:event_id=' '": [
+  "ok",
+  false
+ ],
+ "0:cell_change/set:event_id=''": [
+  "ok",
+  false
+ ],
+ "0:cell_change/set:event_id='bogus_op'": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:event_id='x'": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:event_id=0": [
+  "ok",
+  false
+ ],
+ "0:cell_change/set:event_id=5": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:event_id=None": [
+  "ok",
+  false
+ ],
+ "0:cell_change/set:event_id=['a', '']": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:event_id=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:event_id=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:event_id=[]": [
+  "ok",
+  false
+ ],
+ "0:cell_change/set:event_id={}": [
+  "ok",
+  false
+ ],
+ "0:cell_change/set:field_name=' '": [
+  "ok",
+  false
+ ],
+ "0:cell_change/set:field_name=''": [
+  "ok",
+  false
+ ],
+ "0:cell_change/set:field_name='bogus_op'": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:field_name='x'": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:field_name=0": [
+  "ok",
+  false
+ ],
+ "0:cell_change/set:field_name=5": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:field_name=None": [
+  "ok",
+  false
+ ],
+ "0:cell_change/set:field_name=['a', '']": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:field_name=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:field_name=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:field_name=[]": [
+  "ok",
+  false
+ ],
+ "0:cell_change/set:field_name={}": [
+  "ok",
+  false
+ ],
+ "0:cell_change/set:final_value=' '": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:final_value=''": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:final_value='bogus_op'": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:final_value='x'": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:final_value=0": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:final_value=5": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:final_value=None": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:final_value=['a', '']": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:final_value=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:final_value=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:final_value=[]": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:final_value={}": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:member_row_id=' '": [
+  "ok",
+  false
+ ],
+ "0:cell_change/set:member_row_id=''": [
+  "ok",
+  false
+ ],
+ "0:cell_change/set:member_row_id='bogus_op'": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:member_row_id='x'": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:member_row_id=0": [
+  "ok",
+  false
+ ],
+ "0:cell_change/set:member_row_id=5": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:member_row_id=None": [
+  "ok",
+  false
+ ],
+ "0:cell_change/set:member_row_id=['a', '']": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:member_row_id=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:member_row_id=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:member_row_id=[]": [
+  "ok",
+  false
+ ],
+ "0:cell_change/set:member_row_id={}": [
+  "ok",
+  false
+ ],
+ "0:cell_change/set:metadata=' '": [
+  "ok",
+  false
+ ],
+ "0:cell_change/set:metadata=''": [
+  "ok",
+  false
+ ],
+ "0:cell_change/set:metadata='bogus_op'": [
+  "ok",
+  false
+ ],
+ "0:cell_change/set:metadata='x'": [
+  "ok",
+  false
+ ],
+ "0:cell_change/set:metadata=0": [
+  "ok",
+  false
+ ],
+ "0:cell_change/set:metadata=5": [
+  "ok",
+  false
+ ],
+ "0:cell_change/set:metadata=None": [
+  "ok",
+  false
+ ],
+ "0:cell_change/set:metadata=['a', '']": [
+  "ok",
+  false
+ ],
+ "0:cell_change/set:metadata=['a', 'a']": [
+  "ok",
+  false
+ ],
+ "0:cell_change/set:metadata=['a', 'b']": [
+  "ok",
+  false
+ ],
+ "0:cell_change/set:metadata=[]": [
+  "ok",
+  false
+ ],
+ "0:cell_change/set:metadata={}": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:model_version=' '": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:model_version=''": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:model_version='bogus_op'": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:model_version='x'": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:model_version=0": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:model_version=5": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:model_version=None": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:model_version=['a', '']": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:model_version=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:model_version=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:model_version=[]": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:model_version={}": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:operation=' '": [
+  "ok",
+  false
+ ],
+ "0:cell_change/set:operation=''": [
+  "ok",
+  false
+ ],
+ "0:cell_change/set:operation='bogus_op'": [
+  "ok",
+  false
+ ],
+ "0:cell_change/set:operation='x'": [
+  "ok",
+  false
+ ],
+ "0:cell_change/set:operation=0": [
+  "ok",
+  false
+ ],
+ "0:cell_change/set:operation=5": [
+  "ok",
+  false
+ ],
+ "0:cell_change/set:operation=None": [
+  "ok",
+  false
+ ],
+ "0:cell_change/set:operation=['a', '']": [
+  "raised",
+  "TypeError",
+  "unhashable type: 'list'"
+ ],
+ "0:cell_change/set:operation=['a', 'a']": [
+  "raised",
+  "TypeError",
+  "unhashable type: 'list'"
+ ],
+ "0:cell_change/set:operation=['a', 'b']": [
+  "raised",
+  "TypeError",
+  "unhashable type: 'list'"
+ ],
+ "0:cell_change/set:operation=[]": [
+  "raised",
+  "TypeError",
+  "unhashable type: 'list'"
+ ],
+ "0:cell_change/set:operation={}": [
+  "raised",
+  "TypeError",
+  "unhashable type: 'dict'"
+ ],
+ "0:cell_change/set:previous_value=' '": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:previous_value=''": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:previous_value='bogus_op'": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:previous_value='x'": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:previous_value=0": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:previous_value=5": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:previous_value=None": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:previous_value=['a', '']": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:previous_value=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:previous_value=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:previous_value=[]": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:previous_value={}": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:quote_dataset_id=' '": [
+  "ok",
+  false
+ ],
+ "0:cell_change/set:quote_dataset_id=''": [
+  "ok",
+  false
+ ],
+ "0:cell_change/set:quote_dataset_id='bogus_op'": [
+  "ok",
+  false
+ ],
+ "0:cell_change/set:quote_dataset_id='x'": [
+  "ok",
+  false
+ ],
+ "0:cell_change/set:quote_dataset_id=0": [
+  "ok",
+  false
+ ],
+ "0:cell_change/set:quote_dataset_id=5": [
+  "ok",
+  false
+ ],
+ "0:cell_change/set:quote_dataset_id=None": [
+  "ok",
+  false
+ ],
+ "0:cell_change/set:quote_dataset_id=['a', '']": [
+  "ok",
+  false
+ ],
+ "0:cell_change/set:quote_dataset_id=['a', 'a']": [
+  "ok",
+  false
+ ],
+ "0:cell_change/set:quote_dataset_id=['a', 'b']": [
+  "ok",
+  false
+ ],
+ "0:cell_change/set:quote_dataset_id=[]": [
+  "ok",
+  false
+ ],
+ "0:cell_change/set:quote_dataset_id={}": [
+  "ok",
+  false
+ ],
+ "0:cell_change/set:rule_version=' '": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:rule_version=''": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:rule_version='bogus_op'": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:rule_version='x'": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:rule_version=0": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:rule_version=5": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:rule_version=None": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:rule_version=['a', '']": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:rule_version=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:rule_version=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:rule_version=[]": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:rule_version={}": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:schema_version=' '": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:schema_version=''": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:schema_version='bogus_op'": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:schema_version='x'": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:schema_version=0": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:schema_version=5": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:schema_version=None": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:schema_version=['a', '']": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:schema_version=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:schema_version=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:schema_version=[]": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:schema_version={}": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:sheet_name=' '": [
+  "ok",
+  false
+ ],
+ "0:cell_change/set:sheet_name=''": [
+  "ok",
+  false
+ ],
+ "0:cell_change/set:sheet_name='bogus_op'": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:sheet_name='x'": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:sheet_name=0": [
+  "ok",
+  false
+ ],
+ "0:cell_change/set:sheet_name=5": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:sheet_name=None": [
+  "ok",
+  false
+ ],
+ "0:cell_change/set:sheet_name=['a', '']": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:sheet_name=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:sheet_name=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:sheet_name=[]": [
+  "ok",
+  false
+ ],
+ "0:cell_change/set:sheet_name={}": [
+  "ok",
+  false
+ ],
+ "0:cell_change/set:source_dataset_id=' '": [
+  "ok",
+  false
+ ],
+ "0:cell_change/set:source_dataset_id=''": [
+  "ok",
+  false
+ ],
+ "0:cell_change/set:source_dataset_id='bogus_op'": [
+  "ok",
+  false
+ ],
+ "0:cell_change/set:source_dataset_id='x'": [
+  "ok",
+  false
+ ],
+ "0:cell_change/set:source_dataset_id=0": [
+  "ok",
+  false
+ ],
+ "0:cell_change/set:source_dataset_id=5": [
+  "ok",
+  false
+ ],
+ "0:cell_change/set:source_dataset_id=None": [
+  "ok",
+  false
+ ],
+ "0:cell_change/set:source_dataset_id=['a', '']": [
+  "ok",
+  false
+ ],
+ "0:cell_change/set:source_dataset_id=['a', 'a']": [
+  "ok",
+  false
+ ],
+ "0:cell_change/set:source_dataset_id=['a', 'b']": [
+  "ok",
+  false
+ ],
+ "0:cell_change/set:source_dataset_id=[]": [
+  "ok",
+  false
+ ],
+ "0:cell_change/set:source_dataset_id={}": [
+  "ok",
+  false
+ ],
+ "0:cell_change/set:suggested_value=' '": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:suggested_value=''": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:suggested_value='bogus_op'": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:suggested_value='x'": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:suggested_value=0": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:suggested_value=5": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:suggested_value=None": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:suggested_value=['a', '']": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:suggested_value=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:suggested_value=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:suggested_value=[]": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:suggested_value={}": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:suggestion_source=' '": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:suggestion_source=''": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:suggestion_source='bogus_op'": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:suggestion_source='x'": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:suggestion_source=0": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:suggestion_source=5": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:suggestion_source=None": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:suggestion_source=['a', '']": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:suggestion_source=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:suggestion_source=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:suggestion_source=[]": [
+  "ok",
+  true
+ ],
+ "0:cell_change/set:suggestion_source={}": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/drop:change_source": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/drop:changed_at": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/drop:confidence": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/drop:decision": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/drop:event_id": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/drop:field_name": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/drop:final_value": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/drop:member_row_id": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/drop:metadata": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/drop:model_version": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/drop:operation": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/drop:previous_value": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/drop:quote_dataset_id": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/drop:rule_version": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/drop:schema_version": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/drop:sheet_name": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/drop:source_dataset_id": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/drop:suggested_value": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/drop:suggestion_source": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/duplicate_id": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/meta:affected_member_row_ids=' '": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/meta:affected_member_row_ids=''": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/meta:affected_member_row_ids='bogus_op'": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/meta:affected_member_row_ids='x'": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/meta:affected_member_row_ids=0": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/meta:affected_member_row_ids=5": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/meta:affected_member_row_ids=None": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/meta:affected_member_row_ids=['a', '']": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/meta:affected_member_row_ids=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/meta:affected_member_row_ids=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/meta:affected_member_row_ids=[]": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/meta:affected_member_row_ids={}": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/meta:source_quote_dataset_id=' '": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/meta:source_quote_dataset_id=''": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/meta:source_quote_dataset_id='bogus_op'": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/meta:source_quote_dataset_id='x'": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/meta:source_quote_dataset_id=0": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/meta:source_quote_dataset_id=5": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/meta:source_quote_dataset_id=None": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/meta:source_quote_dataset_id=['a', '']": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/meta:source_quote_dataset_id=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/meta:source_quote_dataset_id=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/meta:source_quote_dataset_id=[]": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/meta:source_quote_dataset_id={}": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/meta:source_sheet=' '": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/meta:source_sheet=''": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/meta:source_sheet='bogus_op'": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/meta:source_sheet='x'": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/meta:source_sheet=0": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/meta:source_sheet=5": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/meta:source_sheet=None": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/meta:source_sheet=['a', '']": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/meta:source_sheet=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/meta:source_sheet=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/meta:source_sheet=[]": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/meta:source_sheet={}": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/not_dict": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/set:change_source=' '": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:change_source=''": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:change_source='bogus_op'": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:change_source='x'": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:change_source=0": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:change_source=5": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:change_source=None": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:change_source=['a', '']": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:change_source=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:change_source=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:change_source=[]": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:change_source={}": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:changed_at=' '": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:changed_at=''": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:changed_at='bogus_op'": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:changed_at='x'": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:changed_at=0": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:changed_at=5": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:changed_at=None": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:changed_at=['a', '']": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:changed_at=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:changed_at=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:changed_at=[]": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:changed_at={}": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:confidence=' '": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:confidence=''": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:confidence='bogus_op'": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:confidence='x'": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:confidence=0": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:confidence=5": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:confidence=None": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:confidence=['a', '']": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:confidence=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:confidence=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:confidence=[]": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:confidence={}": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:decision=' '": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:decision=''": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:decision='bogus_op'": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:decision='x'": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:decision=0": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:decision=5": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:decision=None": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:decision=['a', '']": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:decision=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:decision=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:decision=[]": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:decision={}": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:event_id=' '": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/set:event_id=''": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/set:event_id='bogus_op'": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:event_id='x'": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:event_id=0": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/set:event_id=5": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:event_id=None": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/set:event_id=['a', '']": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:event_id=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:event_id=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:event_id=[]": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/set:event_id={}": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/set:field_name=' '": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/set:field_name=''": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/set:field_name='bogus_op'": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:field_name='x'": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:field_name=0": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/set:field_name=5": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:field_name=None": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/set:field_name=['a', '']": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:field_name=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:field_name=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:field_name=[]": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/set:field_name={}": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/set:final_value=' '": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:final_value=''": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:final_value='bogus_op'": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:final_value='x'": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:final_value=0": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:final_value=5": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:final_value=None": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:final_value=['a', '']": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:final_value=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:final_value=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:final_value=[]": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:final_value={}": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:member_row_id=' '": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/set:member_row_id=''": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/set:member_row_id='bogus_op'": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:member_row_id='x'": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:member_row_id=0": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/set:member_row_id=5": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:member_row_id=None": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/set:member_row_id=['a', '']": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:member_row_id=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:member_row_id=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:member_row_id=[]": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/set:member_row_id={}": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/set:metadata=' '": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/set:metadata=''": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/set:metadata='bogus_op'": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/set:metadata='x'": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/set:metadata=0": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/set:metadata=5": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/set:metadata=None": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/set:metadata=['a', '']": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/set:metadata=['a', 'a']": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/set:metadata=['a', 'b']": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/set:metadata=[]": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/set:metadata={}": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:model_version=' '": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:model_version=''": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:model_version='bogus_op'": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:model_version='x'": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:model_version=0": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:model_version=5": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:model_version=None": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:model_version=['a', '']": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:model_version=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:model_version=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:model_version=[]": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:model_version={}": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:operation=' '": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/set:operation=''": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/set:operation='bogus_op'": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/set:operation='x'": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/set:operation=0": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/set:operation=5": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/set:operation=None": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/set:operation=['a', '']": [
+  "raised",
+  "TypeError",
+  "unhashable type: 'list'"
+ ],
+ "1:suggestion_decision/set:operation=['a', 'a']": [
+  "raised",
+  "TypeError",
+  "unhashable type: 'list'"
+ ],
+ "1:suggestion_decision/set:operation=['a', 'b']": [
+  "raised",
+  "TypeError",
+  "unhashable type: 'list'"
+ ],
+ "1:suggestion_decision/set:operation=[]": [
+  "raised",
+  "TypeError",
+  "unhashable type: 'list'"
+ ],
+ "1:suggestion_decision/set:operation={}": [
+  "raised",
+  "TypeError",
+  "unhashable type: 'dict'"
+ ],
+ "1:suggestion_decision/set:previous_value=' '": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:previous_value=''": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:previous_value='bogus_op'": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:previous_value='x'": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:previous_value=0": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:previous_value=5": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:previous_value=None": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:previous_value=['a', '']": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:previous_value=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:previous_value=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:previous_value=[]": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:previous_value={}": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:quote_dataset_id=' '": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/set:quote_dataset_id=''": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/set:quote_dataset_id='bogus_op'": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/set:quote_dataset_id='x'": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/set:quote_dataset_id=0": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/set:quote_dataset_id=5": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/set:quote_dataset_id=None": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/set:quote_dataset_id=['a', '']": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/set:quote_dataset_id=['a', 'a']": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/set:quote_dataset_id=['a', 'b']": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/set:quote_dataset_id=[]": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/set:quote_dataset_id={}": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/set:rule_version=' '": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:rule_version=''": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:rule_version='bogus_op'": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:rule_version='x'": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:rule_version=0": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:rule_version=5": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:rule_version=None": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:rule_version=['a', '']": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:rule_version=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:rule_version=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:rule_version=[]": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:rule_version={}": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:schema_version=' '": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:schema_version=''": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:schema_version='bogus_op'": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:schema_version='x'": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:schema_version=0": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:schema_version=5": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:schema_version=None": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:schema_version=['a', '']": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:schema_version=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:schema_version=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:schema_version=[]": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:schema_version={}": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:sheet_name=' '": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/set:sheet_name=''": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/set:sheet_name='bogus_op'": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:sheet_name='x'": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:sheet_name=0": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/set:sheet_name=5": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:sheet_name=None": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/set:sheet_name=['a', '']": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:sheet_name=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:sheet_name=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:sheet_name=[]": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/set:sheet_name={}": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/set:source_dataset_id=' '": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/set:source_dataset_id=''": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/set:source_dataset_id='bogus_op'": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/set:source_dataset_id='x'": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/set:source_dataset_id=0": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/set:source_dataset_id=5": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/set:source_dataset_id=None": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/set:source_dataset_id=['a', '']": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/set:source_dataset_id=['a', 'a']": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/set:source_dataset_id=['a', 'b']": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/set:source_dataset_id=[]": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/set:source_dataset_id={}": [
+  "ok",
+  false
+ ],
+ "1:suggestion_decision/set:suggested_value=' '": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:suggested_value=''": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:suggested_value='bogus_op'": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:suggested_value='x'": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:suggested_value=0": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:suggested_value=5": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:suggested_value=None": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:suggested_value=['a', '']": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:suggested_value=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:suggested_value=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:suggested_value=[]": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:suggested_value={}": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:suggestion_source=' '": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:suggestion_source=''": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:suggestion_source='bogus_op'": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:suggestion_source='x'": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:suggestion_source=0": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:suggestion_source=5": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:suggestion_source=None": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:suggestion_source=['a', '']": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:suggestion_source=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:suggestion_source=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:suggestion_source=[]": [
+  "ok",
+  true
+ ],
+ "1:suggestion_decision/set:suggestion_source={}": [
+  "ok",
+  true
+ ],
+ "2:row_added/drop:change_source": [
+  "ok",
+  true
+ ],
+ "2:row_added/drop:changed_at": [
+  "ok",
+  false
+ ],
+ "2:row_added/drop:confidence": [
+  "ok",
+  true
+ ],
+ "2:row_added/drop:decision": [
+  "ok",
+  true
+ ],
+ "2:row_added/drop:event_id": [
+  "ok",
+  false
+ ],
+ "2:row_added/drop:field_name": [
+  "ok",
+  true
+ ],
+ "2:row_added/drop:final_value": [
+  "ok",
+  true
+ ],
+ "2:row_added/drop:member_row_id": [
+  "ok",
+  false
+ ],
+ "2:row_added/drop:metadata": [
+  "ok",
+  false
+ ],
+ "2:row_added/drop:model_version": [
+  "ok",
+  true
+ ],
+ "2:row_added/drop:operation": [
+  "ok",
+  false
+ ],
+ "2:row_added/drop:previous_value": [
+  "ok",
+  true
+ ],
+ "2:row_added/drop:quote_dataset_id": [
+  "ok",
+  false
+ ],
+ "2:row_added/drop:rule_version": [
+  "ok",
+  true
+ ],
+ "2:row_added/drop:schema_version": [
+  "ok",
+  true
+ ],
+ "2:row_added/drop:sheet_name": [
+  "ok",
+  false
+ ],
+ "2:row_added/drop:source_dataset_id": [
+  "ok",
+  false
+ ],
+ "2:row_added/drop:suggested_value": [
+  "ok",
+  true
+ ],
+ "2:row_added/drop:suggestion_source": [
+  "ok",
+  true
+ ],
+ "2:row_added/duplicate_id": [
+  "ok",
+  false
+ ],
+ "2:row_added/meta:affected_member_row_ids=' '": [
+  "ok",
+  true
+ ],
+ "2:row_added/meta:affected_member_row_ids=''": [
+  "ok",
+  true
+ ],
+ "2:row_added/meta:affected_member_row_ids='bogus_op'": [
+  "ok",
+  true
+ ],
+ "2:row_added/meta:affected_member_row_ids='x'": [
+  "ok",
+  true
+ ],
+ "2:row_added/meta:affected_member_row_ids=0": [
+  "ok",
+  true
+ ],
+ "2:row_added/meta:affected_member_row_ids=5": [
+  "ok",
+  true
+ ],
+ "2:row_added/meta:affected_member_row_ids=None": [
+  "ok",
+  true
+ ],
+ "2:row_added/meta:affected_member_row_ids=['a', '']": [
+  "ok",
+  true
+ ],
+ "2:row_added/meta:affected_member_row_ids=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "2:row_added/meta:affected_member_row_ids=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "2:row_added/meta:affected_member_row_ids=[]": [
+  "ok",
+  true
+ ],
+ "2:row_added/meta:affected_member_row_ids={}": [
+  "ok",
+  true
+ ],
+ "2:row_added/meta:source_quote_dataset_id=' '": [
+  "ok",
+  true
+ ],
+ "2:row_added/meta:source_quote_dataset_id=''": [
+  "ok",
+  true
+ ],
+ "2:row_added/meta:source_quote_dataset_id='bogus_op'": [
+  "ok",
+  true
+ ],
+ "2:row_added/meta:source_quote_dataset_id='x'": [
+  "ok",
+  true
+ ],
+ "2:row_added/meta:source_quote_dataset_id=0": [
+  "ok",
+  true
+ ],
+ "2:row_added/meta:source_quote_dataset_id=5": [
+  "ok",
+  true
+ ],
+ "2:row_added/meta:source_quote_dataset_id=None": [
+  "ok",
+  true
+ ],
+ "2:row_added/meta:source_quote_dataset_id=['a', '']": [
+  "ok",
+  true
+ ],
+ "2:row_added/meta:source_quote_dataset_id=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "2:row_added/meta:source_quote_dataset_id=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "2:row_added/meta:source_quote_dataset_id=[]": [
+  "ok",
+  true
+ ],
+ "2:row_added/meta:source_quote_dataset_id={}": [
+  "ok",
+  true
+ ],
+ "2:row_added/meta:source_sheet=' '": [
+  "ok",
+  true
+ ],
+ "2:row_added/meta:source_sheet=''": [
+  "ok",
+  true
+ ],
+ "2:row_added/meta:source_sheet='bogus_op'": [
+  "ok",
+  true
+ ],
+ "2:row_added/meta:source_sheet='x'": [
+  "ok",
+  true
+ ],
+ "2:row_added/meta:source_sheet=0": [
+  "ok",
+  true
+ ],
+ "2:row_added/meta:source_sheet=5": [
+  "ok",
+  true
+ ],
+ "2:row_added/meta:source_sheet=None": [
+  "ok",
+  true
+ ],
+ "2:row_added/meta:source_sheet=['a', '']": [
+  "ok",
+  true
+ ],
+ "2:row_added/meta:source_sheet=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "2:row_added/meta:source_sheet=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "2:row_added/meta:source_sheet=[]": [
+  "ok",
+  true
+ ],
+ "2:row_added/meta:source_sheet={}": [
+  "ok",
+  true
+ ],
+ "2:row_added/not_dict": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:change_source=' '": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:change_source=''": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:change_source='bogus_op'": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:change_source='x'": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:change_source=0": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:change_source=5": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:change_source=None": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:change_source=['a', '']": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:change_source=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:change_source=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:change_source=[]": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:change_source={}": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:changed_at=' '": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:changed_at=''": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:changed_at='bogus_op'": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:changed_at='x'": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:changed_at=0": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:changed_at=5": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:changed_at=None": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:changed_at=['a', '']": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:changed_at=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:changed_at=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:changed_at=[]": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:changed_at={}": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:confidence=' '": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:confidence=''": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:confidence='bogus_op'": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:confidence='x'": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:confidence=0": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:confidence=5": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:confidence=None": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:confidence=['a', '']": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:confidence=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:confidence=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:confidence=[]": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:confidence={}": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:decision=' '": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:decision=''": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:decision='bogus_op'": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:decision='x'": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:decision=0": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:decision=5": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:decision=None": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:decision=['a', '']": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:decision=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:decision=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:decision=[]": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:decision={}": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:event_id=' '": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:event_id=''": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:event_id='bogus_op'": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:event_id='x'": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:event_id=0": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:event_id=5": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:event_id=None": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:event_id=['a', '']": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:event_id=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:event_id=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:event_id=[]": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:event_id={}": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:field_name=' '": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:field_name=''": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:field_name='bogus_op'": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:field_name='x'": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:field_name=0": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:field_name=5": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:field_name=None": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:field_name=['a', '']": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:field_name=['a', 'a']": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:field_name=['a', 'b']": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:field_name=[]": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:field_name={}": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:final_value=' '": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:final_value=''": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:final_value='bogus_op'": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:final_value='x'": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:final_value=0": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:final_value=5": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:final_value=None": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:final_value=['a', '']": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:final_value=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:final_value=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:final_value=[]": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:final_value={}": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:member_row_id=' '": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:member_row_id=''": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:member_row_id='bogus_op'": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:member_row_id='x'": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:member_row_id=0": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:member_row_id=5": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:member_row_id=None": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:member_row_id=['a', '']": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:member_row_id=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:member_row_id=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:member_row_id=[]": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:member_row_id={}": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:metadata=' '": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:metadata=''": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:metadata='bogus_op'": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:metadata='x'": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:metadata=0": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:metadata=5": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:metadata=None": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:metadata=['a', '']": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:metadata=['a', 'a']": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:metadata=['a', 'b']": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:metadata=[]": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:metadata={}": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:model_version=' '": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:model_version=''": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:model_version='bogus_op'": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:model_version='x'": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:model_version=0": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:model_version=5": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:model_version=None": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:model_version=['a', '']": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:model_version=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:model_version=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:model_version=[]": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:model_version={}": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:operation=' '": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:operation=''": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:operation='bogus_op'": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:operation='x'": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:operation=0": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:operation=5": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:operation=None": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:operation=['a', '']": [
+  "raised",
+  "TypeError",
+  "unhashable type: 'list'"
+ ],
+ "2:row_added/set:operation=['a', 'a']": [
+  "raised",
+  "TypeError",
+  "unhashable type: 'list'"
+ ],
+ "2:row_added/set:operation=['a', 'b']": [
+  "raised",
+  "TypeError",
+  "unhashable type: 'list'"
+ ],
+ "2:row_added/set:operation=[]": [
+  "raised",
+  "TypeError",
+  "unhashable type: 'list'"
+ ],
+ "2:row_added/set:operation={}": [
+  "raised",
+  "TypeError",
+  "unhashable type: 'dict'"
+ ],
+ "2:row_added/set:previous_value=' '": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:previous_value=''": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:previous_value='bogus_op'": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:previous_value='x'": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:previous_value=0": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:previous_value=5": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:previous_value=None": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:previous_value=['a', '']": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:previous_value=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:previous_value=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:previous_value=[]": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:previous_value={}": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:quote_dataset_id=' '": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:quote_dataset_id=''": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:quote_dataset_id='bogus_op'": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:quote_dataset_id='x'": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:quote_dataset_id=0": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:quote_dataset_id=5": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:quote_dataset_id=None": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:quote_dataset_id=['a', '']": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:quote_dataset_id=['a', 'a']": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:quote_dataset_id=['a', 'b']": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:quote_dataset_id=[]": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:quote_dataset_id={}": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:rule_version=' '": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:rule_version=''": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:rule_version='bogus_op'": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:rule_version='x'": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:rule_version=0": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:rule_version=5": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:rule_version=None": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:rule_version=['a', '']": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:rule_version=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:rule_version=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:rule_version=[]": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:rule_version={}": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:schema_version=' '": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:schema_version=''": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:schema_version='bogus_op'": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:schema_version='x'": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:schema_version=0": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:schema_version=5": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:schema_version=None": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:schema_version=['a', '']": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:schema_version=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:schema_version=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:schema_version=[]": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:schema_version={}": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:sheet_name=' '": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:sheet_name=''": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:sheet_name='bogus_op'": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:sheet_name='x'": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:sheet_name=0": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:sheet_name=5": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:sheet_name=None": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:sheet_name=['a', '']": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:sheet_name=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:sheet_name=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:sheet_name=[]": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:sheet_name={}": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:source_dataset_id=' '": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:source_dataset_id=''": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:source_dataset_id='bogus_op'": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:source_dataset_id='x'": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:source_dataset_id=0": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:source_dataset_id=5": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:source_dataset_id=None": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:source_dataset_id=['a', '']": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:source_dataset_id=['a', 'a']": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:source_dataset_id=['a', 'b']": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:source_dataset_id=[]": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:source_dataset_id={}": [
+  "ok",
+  false
+ ],
+ "2:row_added/set:suggested_value=' '": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:suggested_value=''": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:suggested_value='bogus_op'": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:suggested_value='x'": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:suggested_value=0": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:suggested_value=5": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:suggested_value=None": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:suggested_value=['a', '']": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:suggested_value=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:suggested_value=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:suggested_value=[]": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:suggested_value={}": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:suggestion_source=' '": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:suggestion_source=''": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:suggestion_source='bogus_op'": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:suggestion_source='x'": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:suggestion_source=0": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:suggestion_source=5": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:suggestion_source=None": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:suggestion_source=['a', '']": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:suggestion_source=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:suggestion_source=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:suggestion_source=[]": [
+  "ok",
+  true
+ ],
+ "2:row_added/set:suggestion_source={}": [
+  "ok",
+  true
+ ],
+ "3:row_removed/drop:change_source": [
+  "ok",
+  true
+ ],
+ "3:row_removed/drop:changed_at": [
+  "ok",
+  false
+ ],
+ "3:row_removed/drop:confidence": [
+  "ok",
+  true
+ ],
+ "3:row_removed/drop:decision": [
+  "ok",
+  true
+ ],
+ "3:row_removed/drop:event_id": [
+  "ok",
+  false
+ ],
+ "3:row_removed/drop:field_name": [
+  "ok",
+  true
+ ],
+ "3:row_removed/drop:final_value": [
+  "ok",
+  true
+ ],
+ "3:row_removed/drop:member_row_id": [
+  "ok",
+  false
+ ],
+ "3:row_removed/drop:metadata": [
+  "ok",
+  false
+ ],
+ "3:row_removed/drop:model_version": [
+  "ok",
+  true
+ ],
+ "3:row_removed/drop:operation": [
+  "ok",
+  false
+ ],
+ "3:row_removed/drop:previous_value": [
+  "ok",
+  true
+ ],
+ "3:row_removed/drop:quote_dataset_id": [
+  "ok",
+  false
+ ],
+ "3:row_removed/drop:rule_version": [
+  "ok",
+  true
+ ],
+ "3:row_removed/drop:schema_version": [
+  "ok",
+  true
+ ],
+ "3:row_removed/drop:sheet_name": [
+  "ok",
+  false
+ ],
+ "3:row_removed/drop:source_dataset_id": [
+  "ok",
+  false
+ ],
+ "3:row_removed/drop:suggested_value": [
+  "ok",
+  true
+ ],
+ "3:row_removed/drop:suggestion_source": [
+  "ok",
+  true
+ ],
+ "3:row_removed/duplicate_id": [
+  "ok",
+  false
+ ],
+ "3:row_removed/meta:affected_member_row_ids=' '": [
+  "ok",
+  true
+ ],
+ "3:row_removed/meta:affected_member_row_ids=''": [
+  "ok",
+  true
+ ],
+ "3:row_removed/meta:affected_member_row_ids='bogus_op'": [
+  "ok",
+  true
+ ],
+ "3:row_removed/meta:affected_member_row_ids='x'": [
+  "ok",
+  true
+ ],
+ "3:row_removed/meta:affected_member_row_ids=0": [
+  "ok",
+  true
+ ],
+ "3:row_removed/meta:affected_member_row_ids=5": [
+  "ok",
+  true
+ ],
+ "3:row_removed/meta:affected_member_row_ids=None": [
+  "ok",
+  true
+ ],
+ "3:row_removed/meta:affected_member_row_ids=['a', '']": [
+  "ok",
+  true
+ ],
+ "3:row_removed/meta:affected_member_row_ids=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "3:row_removed/meta:affected_member_row_ids=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "3:row_removed/meta:affected_member_row_ids=[]": [
+  "ok",
+  true
+ ],
+ "3:row_removed/meta:affected_member_row_ids={}": [
+  "ok",
+  true
+ ],
+ "3:row_removed/meta:source_quote_dataset_id=' '": [
+  "ok",
+  true
+ ],
+ "3:row_removed/meta:source_quote_dataset_id=''": [
+  "ok",
+  true
+ ],
+ "3:row_removed/meta:source_quote_dataset_id='bogus_op'": [
+  "ok",
+  true
+ ],
+ "3:row_removed/meta:source_quote_dataset_id='x'": [
+  "ok",
+  true
+ ],
+ "3:row_removed/meta:source_quote_dataset_id=0": [
+  "ok",
+  true
+ ],
+ "3:row_removed/meta:source_quote_dataset_id=5": [
+  "ok",
+  true
+ ],
+ "3:row_removed/meta:source_quote_dataset_id=None": [
+  "ok",
+  true
+ ],
+ "3:row_removed/meta:source_quote_dataset_id=['a', '']": [
+  "ok",
+  true
+ ],
+ "3:row_removed/meta:source_quote_dataset_id=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "3:row_removed/meta:source_quote_dataset_id=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "3:row_removed/meta:source_quote_dataset_id=[]": [
+  "ok",
+  true
+ ],
+ "3:row_removed/meta:source_quote_dataset_id={}": [
+  "ok",
+  true
+ ],
+ "3:row_removed/meta:source_sheet=' '": [
+  "ok",
+  true
+ ],
+ "3:row_removed/meta:source_sheet=''": [
+  "ok",
+  true
+ ],
+ "3:row_removed/meta:source_sheet='bogus_op'": [
+  "ok",
+  true
+ ],
+ "3:row_removed/meta:source_sheet='x'": [
+  "ok",
+  true
+ ],
+ "3:row_removed/meta:source_sheet=0": [
+  "ok",
+  true
+ ],
+ "3:row_removed/meta:source_sheet=5": [
+  "ok",
+  true
+ ],
+ "3:row_removed/meta:source_sheet=None": [
+  "ok",
+  true
+ ],
+ "3:row_removed/meta:source_sheet=['a', '']": [
+  "ok",
+  true
+ ],
+ "3:row_removed/meta:source_sheet=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "3:row_removed/meta:source_sheet=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "3:row_removed/meta:source_sheet=[]": [
+  "ok",
+  true
+ ],
+ "3:row_removed/meta:source_sheet={}": [
+  "ok",
+  true
+ ],
+ "3:row_removed/not_dict": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:change_source=' '": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:change_source=''": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:change_source='bogus_op'": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:change_source='x'": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:change_source=0": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:change_source=5": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:change_source=None": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:change_source=['a', '']": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:change_source=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:change_source=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:change_source=[]": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:change_source={}": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:changed_at=' '": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:changed_at=''": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:changed_at='bogus_op'": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:changed_at='x'": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:changed_at=0": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:changed_at=5": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:changed_at=None": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:changed_at=['a', '']": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:changed_at=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:changed_at=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:changed_at=[]": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:changed_at={}": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:confidence=' '": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:confidence=''": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:confidence='bogus_op'": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:confidence='x'": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:confidence=0": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:confidence=5": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:confidence=None": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:confidence=['a', '']": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:confidence=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:confidence=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:confidence=[]": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:confidence={}": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:decision=' '": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:decision=''": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:decision='bogus_op'": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:decision='x'": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:decision=0": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:decision=5": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:decision=None": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:decision=['a', '']": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:decision=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:decision=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:decision=[]": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:decision={}": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:event_id=' '": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:event_id=''": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:event_id='bogus_op'": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:event_id='x'": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:event_id=0": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:event_id=5": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:event_id=None": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:event_id=['a', '']": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:event_id=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:event_id=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:event_id=[]": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:event_id={}": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:field_name=' '": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:field_name=''": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:field_name='bogus_op'": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:field_name='x'": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:field_name=0": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:field_name=5": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:field_name=None": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:field_name=['a', '']": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:field_name=['a', 'a']": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:field_name=['a', 'b']": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:field_name=[]": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:field_name={}": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:final_value=' '": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:final_value=''": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:final_value='bogus_op'": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:final_value='x'": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:final_value=0": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:final_value=5": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:final_value=None": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:final_value=['a', '']": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:final_value=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:final_value=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:final_value=[]": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:final_value={}": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:member_row_id=' '": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:member_row_id=''": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:member_row_id='bogus_op'": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:member_row_id='x'": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:member_row_id=0": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:member_row_id=5": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:member_row_id=None": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:member_row_id=['a', '']": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:member_row_id=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:member_row_id=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:member_row_id=[]": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:member_row_id={}": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:metadata=' '": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:metadata=''": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:metadata='bogus_op'": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:metadata='x'": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:metadata=0": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:metadata=5": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:metadata=None": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:metadata=['a', '']": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:metadata=['a', 'a']": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:metadata=['a', 'b']": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:metadata=[]": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:metadata={}": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:model_version=' '": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:model_version=''": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:model_version='bogus_op'": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:model_version='x'": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:model_version=0": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:model_version=5": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:model_version=None": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:model_version=['a', '']": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:model_version=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:model_version=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:model_version=[]": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:model_version={}": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:operation=' '": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:operation=''": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:operation='bogus_op'": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:operation='x'": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:operation=0": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:operation=5": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:operation=None": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:operation=['a', '']": [
+  "raised",
+  "TypeError",
+  "unhashable type: 'list'"
+ ],
+ "3:row_removed/set:operation=['a', 'a']": [
+  "raised",
+  "TypeError",
+  "unhashable type: 'list'"
+ ],
+ "3:row_removed/set:operation=['a', 'b']": [
+  "raised",
+  "TypeError",
+  "unhashable type: 'list'"
+ ],
+ "3:row_removed/set:operation=[]": [
+  "raised",
+  "TypeError",
+  "unhashable type: 'list'"
+ ],
+ "3:row_removed/set:operation={}": [
+  "raised",
+  "TypeError",
+  "unhashable type: 'dict'"
+ ],
+ "3:row_removed/set:previous_value=' '": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:previous_value=''": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:previous_value='bogus_op'": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:previous_value='x'": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:previous_value=0": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:previous_value=5": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:previous_value=None": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:previous_value=['a', '']": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:previous_value=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:previous_value=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:previous_value=[]": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:previous_value={}": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:quote_dataset_id=' '": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:quote_dataset_id=''": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:quote_dataset_id='bogus_op'": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:quote_dataset_id='x'": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:quote_dataset_id=0": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:quote_dataset_id=5": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:quote_dataset_id=None": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:quote_dataset_id=['a', '']": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:quote_dataset_id=['a', 'a']": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:quote_dataset_id=['a', 'b']": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:quote_dataset_id=[]": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:quote_dataset_id={}": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:rule_version=' '": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:rule_version=''": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:rule_version='bogus_op'": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:rule_version='x'": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:rule_version=0": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:rule_version=5": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:rule_version=None": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:rule_version=['a', '']": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:rule_version=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:rule_version=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:rule_version=[]": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:rule_version={}": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:schema_version=' '": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:schema_version=''": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:schema_version='bogus_op'": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:schema_version='x'": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:schema_version=0": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:schema_version=5": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:schema_version=None": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:schema_version=['a', '']": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:schema_version=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:schema_version=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:schema_version=[]": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:schema_version={}": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:sheet_name=' '": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:sheet_name=''": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:sheet_name='bogus_op'": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:sheet_name='x'": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:sheet_name=0": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:sheet_name=5": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:sheet_name=None": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:sheet_name=['a', '']": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:sheet_name=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:sheet_name=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:sheet_name=[]": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:sheet_name={}": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:source_dataset_id=' '": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:source_dataset_id=''": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:source_dataset_id='bogus_op'": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:source_dataset_id='x'": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:source_dataset_id=0": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:source_dataset_id=5": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:source_dataset_id=None": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:source_dataset_id=['a', '']": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:source_dataset_id=['a', 'a']": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:source_dataset_id=['a', 'b']": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:source_dataset_id=[]": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:source_dataset_id={}": [
+  "ok",
+  false
+ ],
+ "3:row_removed/set:suggested_value=' '": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:suggested_value=''": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:suggested_value='bogus_op'": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:suggested_value='x'": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:suggested_value=0": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:suggested_value=5": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:suggested_value=None": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:suggested_value=['a', '']": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:suggested_value=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:suggested_value=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:suggested_value=[]": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:suggested_value={}": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:suggestion_source=' '": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:suggestion_source=''": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:suggestion_source='bogus_op'": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:suggestion_source='x'": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:suggestion_source=0": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:suggestion_source=5": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:suggestion_source=None": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:suggestion_source=['a', '']": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:suggestion_source=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:suggestion_source=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:suggestion_source=[]": [
+  "ok",
+  true
+ ],
+ "3:row_removed/set:suggestion_source={}": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/drop:change_source": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/drop:changed_at": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/drop:confidence": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/drop:decision": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/drop:event_id": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/drop:field_name": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/drop:final_value": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/drop:member_row_id": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/drop:metadata": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/drop:model_version": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/drop:operation": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/drop:previous_value": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/drop:quote_dataset_id": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/drop:rule_version": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/drop:schema_version": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/drop:sheet_name": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/drop:source_dataset_id": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/drop:suggested_value": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/drop:suggestion_source": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/duplicate_id": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/meta:affected_member_row_ids=' '": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/meta:affected_member_row_ids=''": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/meta:affected_member_row_ids='bogus_op'": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/meta:affected_member_row_ids='x'": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/meta:affected_member_row_ids=0": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/meta:affected_member_row_ids=5": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/meta:affected_member_row_ids=None": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/meta:affected_member_row_ids=['a', '']": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/meta:affected_member_row_ids=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/meta:affected_member_row_ids=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/meta:affected_member_row_ids=[]": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/meta:affected_member_row_ids={}": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/meta:source_quote_dataset_id=' '": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/meta:source_quote_dataset_id=''": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/meta:source_quote_dataset_id='bogus_op'": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/meta:source_quote_dataset_id='x'": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/meta:source_quote_dataset_id=0": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/meta:source_quote_dataset_id=5": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/meta:source_quote_dataset_id=None": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/meta:source_quote_dataset_id=['a', '']": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/meta:source_quote_dataset_id=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/meta:source_quote_dataset_id=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/meta:source_quote_dataset_id=[]": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/meta:source_quote_dataset_id={}": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/meta:source_sheet=' '": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/meta:source_sheet=''": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/meta:source_sheet='bogus_op'": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/meta:source_sheet='x'": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/meta:source_sheet=0": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/meta:source_sheet=5": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/meta:source_sheet=None": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/meta:source_sheet=['a', '']": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/meta:source_sheet=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/meta:source_sheet=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/meta:source_sheet=[]": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/meta:source_sheet={}": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/not_dict": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:change_source=' '": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:change_source=''": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:change_source='bogus_op'": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:change_source='x'": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:change_source=0": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:change_source=5": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:change_source=None": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:change_source=['a', '']": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:change_source=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:change_source=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:change_source=[]": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:change_source={}": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:changed_at=' '": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:changed_at=''": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:changed_at='bogus_op'": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:changed_at='x'": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:changed_at=0": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:changed_at=5": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:changed_at=None": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:changed_at=['a', '']": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:changed_at=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:changed_at=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:changed_at=[]": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:changed_at={}": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:confidence=' '": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:confidence=''": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:confidence='bogus_op'": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:confidence='x'": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:confidence=0": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:confidence=5": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:confidence=None": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:confidence=['a', '']": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:confidence=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:confidence=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:confidence=[]": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:confidence={}": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:decision=' '": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:decision=''": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:decision='bogus_op'": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:decision='x'": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:decision=0": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:decision=5": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:decision=None": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:decision=['a', '']": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:decision=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:decision=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:decision=[]": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:decision={}": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:event_id=' '": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:event_id=''": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:event_id='bogus_op'": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:event_id='x'": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:event_id=0": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:event_id=5": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:event_id=None": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:event_id=['a', '']": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:event_id=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:event_id=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:event_id=[]": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:event_id={}": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:field_name=' '": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:field_name=''": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:field_name='bogus_op'": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:field_name='x'": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:field_name=0": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:field_name=5": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:field_name=None": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:field_name=['a', '']": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:field_name=['a', 'a']": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:field_name=['a', 'b']": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:field_name=[]": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:field_name={}": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:final_value=' '": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:final_value=''": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:final_value='bogus_op'": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:final_value='x'": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:final_value=0": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:final_value=5": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:final_value=None": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:final_value=['a', '']": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:final_value=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:final_value=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:final_value=[]": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:final_value={}": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:member_row_id=' '": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:member_row_id=''": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:member_row_id='bogus_op'": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:member_row_id='x'": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:member_row_id=0": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:member_row_id=5": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:member_row_id=None": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:member_row_id=['a', '']": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:member_row_id=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:member_row_id=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:member_row_id=[]": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:member_row_id={}": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:metadata=' '": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:metadata=''": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:metadata='bogus_op'": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:metadata='x'": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:metadata=0": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:metadata=5": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:metadata=None": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:metadata=['a', '']": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:metadata=['a', 'a']": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:metadata=['a', 'b']": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:metadata=[]": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:metadata={}": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:model_version=' '": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:model_version=''": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:model_version='bogus_op'": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:model_version='x'": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:model_version=0": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:model_version=5": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:model_version=None": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:model_version=['a', '']": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:model_version=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:model_version=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:model_version=[]": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:model_version={}": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:operation=' '": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:operation=''": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:operation='bogus_op'": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:operation='x'": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:operation=0": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:operation=5": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:operation=None": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:operation=['a', '']": [
+  "raised",
+  "TypeError",
+  "unhashable type: 'list'"
+ ],
+ "4:duplicate_row_removed/set:operation=['a', 'a']": [
+  "raised",
+  "TypeError",
+  "unhashable type: 'list'"
+ ],
+ "4:duplicate_row_removed/set:operation=['a', 'b']": [
+  "raised",
+  "TypeError",
+  "unhashable type: 'list'"
+ ],
+ "4:duplicate_row_removed/set:operation=[]": [
+  "raised",
+  "TypeError",
+  "unhashable type: 'list'"
+ ],
+ "4:duplicate_row_removed/set:operation={}": [
+  "raised",
+  "TypeError",
+  "unhashable type: 'dict'"
+ ],
+ "4:duplicate_row_removed/set:previous_value=' '": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:previous_value=''": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:previous_value='bogus_op'": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:previous_value='x'": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:previous_value=0": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:previous_value=5": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:previous_value=None": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:previous_value=['a', '']": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:previous_value=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:previous_value=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:previous_value=[]": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:previous_value={}": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:quote_dataset_id=' '": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:quote_dataset_id=''": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:quote_dataset_id='bogus_op'": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:quote_dataset_id='x'": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:quote_dataset_id=0": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:quote_dataset_id=5": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:quote_dataset_id=None": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:quote_dataset_id=['a', '']": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:quote_dataset_id=['a', 'a']": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:quote_dataset_id=['a', 'b']": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:quote_dataset_id=[]": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:quote_dataset_id={}": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:rule_version=' '": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:rule_version=''": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:rule_version='bogus_op'": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:rule_version='x'": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:rule_version=0": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:rule_version=5": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:rule_version=None": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:rule_version=['a', '']": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:rule_version=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:rule_version=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:rule_version=[]": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:rule_version={}": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:schema_version=' '": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:schema_version=''": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:schema_version='bogus_op'": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:schema_version='x'": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:schema_version=0": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:schema_version=5": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:schema_version=None": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:schema_version=['a', '']": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:schema_version=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:schema_version=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:schema_version=[]": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:schema_version={}": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:sheet_name=' '": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:sheet_name=''": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:sheet_name='bogus_op'": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:sheet_name='x'": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:sheet_name=0": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:sheet_name=5": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:sheet_name=None": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:sheet_name=['a', '']": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:sheet_name=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:sheet_name=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:sheet_name=[]": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:sheet_name={}": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:source_dataset_id=' '": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:source_dataset_id=''": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:source_dataset_id='bogus_op'": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:source_dataset_id='x'": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:source_dataset_id=0": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:source_dataset_id=5": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:source_dataset_id=None": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:source_dataset_id=['a', '']": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:source_dataset_id=['a', 'a']": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:source_dataset_id=['a', 'b']": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:source_dataset_id=[]": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:source_dataset_id={}": [
+  "ok",
+  false
+ ],
+ "4:duplicate_row_removed/set:suggested_value=' '": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:suggested_value=''": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:suggested_value='bogus_op'": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:suggested_value='x'": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:suggested_value=0": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:suggested_value=5": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:suggested_value=None": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:suggested_value=['a', '']": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:suggested_value=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:suggested_value=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:suggested_value=[]": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:suggested_value={}": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:suggestion_source=' '": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:suggestion_source=''": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:suggestion_source='bogus_op'": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:suggestion_source='x'": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:suggestion_source=0": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:suggestion_source=5": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:suggestion_source=None": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:suggestion_source=['a', '']": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:suggestion_source=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:suggestion_source=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:suggestion_source=[]": [
+  "ok",
+  true
+ ],
+ "4:duplicate_row_removed/set:suggestion_source={}": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/drop:change_source": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/drop:changed_at": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/drop:confidence": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/drop:decision": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/drop:event_id": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/drop:field_name": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/drop:final_value": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/drop:member_row_id": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/drop:metadata": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/drop:model_version": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/drop:operation": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/drop:previous_value": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/drop:quote_dataset_id": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/drop:rule_version": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/drop:schema_version": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/drop:sheet_name": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/drop:source_dataset_id": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/drop:suggested_value": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/drop:suggestion_source": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/duplicate_id": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/meta:affected_member_row_ids=' '": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/meta:affected_member_row_ids=''": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/meta:affected_member_row_ids='bogus_op'": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/meta:affected_member_row_ids='x'": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/meta:affected_member_row_ids=0": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/meta:affected_member_row_ids=5": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/meta:affected_member_row_ids=None": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/meta:affected_member_row_ids=['a', '']": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/meta:affected_member_row_ids=['a', 'a']": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/meta:affected_member_row_ids=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/meta:affected_member_row_ids=[]": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/meta:affected_member_row_ids={}": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/meta:source_quote_dataset_id=' '": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/meta:source_quote_dataset_id=''": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/meta:source_quote_dataset_id='bogus_op'": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/meta:source_quote_dataset_id='x'": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/meta:source_quote_dataset_id=0": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/meta:source_quote_dataset_id=5": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/meta:source_quote_dataset_id=None": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/meta:source_quote_dataset_id=['a', '']": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/meta:source_quote_dataset_id=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/meta:source_quote_dataset_id=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/meta:source_quote_dataset_id=[]": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/meta:source_quote_dataset_id={}": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/meta:source_sheet=' '": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/meta:source_sheet=''": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/meta:source_sheet='bogus_op'": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/meta:source_sheet='x'": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/meta:source_sheet=0": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/meta:source_sheet=5": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/meta:source_sheet=None": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/meta:source_sheet=['a', '']": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/meta:source_sheet=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/meta:source_sheet=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/meta:source_sheet=[]": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/meta:source_sheet={}": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/not_dict": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/set:change_source=' '": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:change_source=''": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:change_source='bogus_op'": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:change_source='x'": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:change_source=0": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:change_source=5": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:change_source=None": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:change_source=['a', '']": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:change_source=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:change_source=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:change_source=[]": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:change_source={}": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:changed_at=' '": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:changed_at=''": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:changed_at='bogus_op'": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:changed_at='x'": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:changed_at=0": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:changed_at=5": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:changed_at=None": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:changed_at=['a', '']": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:changed_at=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:changed_at=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:changed_at=[]": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:changed_at={}": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:confidence=' '": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:confidence=''": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:confidence='bogus_op'": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:confidence='x'": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:confidence=0": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:confidence=5": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:confidence=None": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:confidence=['a', '']": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:confidence=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:confidence=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:confidence=[]": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:confidence={}": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:decision=' '": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:decision=''": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:decision='bogus_op'": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:decision='x'": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:decision=0": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:decision=5": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:decision=None": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:decision=['a', '']": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:decision=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:decision=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:decision=[]": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:decision={}": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:event_id=' '": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/set:event_id=''": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/set:event_id='bogus_op'": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:event_id='x'": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:event_id=0": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/set:event_id=5": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:event_id=None": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/set:event_id=['a', '']": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:event_id=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:event_id=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:event_id=[]": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/set:event_id={}": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/set:field_name=' '": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/set:field_name=''": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:field_name='bogus_op'": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/set:field_name='x'": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/set:field_name=0": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/set:field_name=5": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/set:field_name=None": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:field_name=['a', '']": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/set:field_name=['a', 'a']": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/set:field_name=['a', 'b']": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/set:field_name=[]": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/set:field_name={}": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/set:final_value=' '": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:final_value=''": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:final_value='bogus_op'": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:final_value='x'": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:final_value=0": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:final_value=5": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:final_value=None": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:final_value=['a', '']": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:final_value=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:final_value=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:final_value=[]": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:final_value={}": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:member_row_id=' '": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:member_row_id=''": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:member_row_id='bogus_op'": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:member_row_id='x'": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:member_row_id=0": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:member_row_id=5": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:member_row_id=None": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:member_row_id=['a', '']": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:member_row_id=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:member_row_id=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:member_row_id=[]": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:member_row_id={}": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:metadata=' '": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/set:metadata=''": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/set:metadata='bogus_op'": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/set:metadata='x'": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/set:metadata=0": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/set:metadata=5": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/set:metadata=None": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/set:metadata=['a', '']": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/set:metadata=['a', 'a']": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/set:metadata=['a', 'b']": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/set:metadata=[]": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/set:metadata={}": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:model_version=' '": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:model_version=''": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:model_version='bogus_op'": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:model_version='x'": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:model_version=0": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:model_version=5": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:model_version=None": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:model_version=['a', '']": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:model_version=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:model_version=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:model_version=[]": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:model_version={}": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:operation=' '": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/set:operation=''": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/set:operation='bogus_op'": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/set:operation='x'": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/set:operation=0": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/set:operation=5": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/set:operation=None": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/set:operation=['a', '']": [
+  "raised",
+  "TypeError",
+  "unhashable type: 'list'"
+ ],
+ "5:sheet_cleared/set:operation=['a', 'a']": [
+  "raised",
+  "TypeError",
+  "unhashable type: 'list'"
+ ],
+ "5:sheet_cleared/set:operation=['a', 'b']": [
+  "raised",
+  "TypeError",
+  "unhashable type: 'list'"
+ ],
+ "5:sheet_cleared/set:operation=[]": [
+  "raised",
+  "TypeError",
+  "unhashable type: 'list'"
+ ],
+ "5:sheet_cleared/set:operation={}": [
+  "raised",
+  "TypeError",
+  "unhashable type: 'dict'"
+ ],
+ "5:sheet_cleared/set:previous_value=' '": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:previous_value=''": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:previous_value='bogus_op'": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:previous_value='x'": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:previous_value=0": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:previous_value=5": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:previous_value=None": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:previous_value=['a', '']": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:previous_value=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:previous_value=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:previous_value=[]": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:previous_value={}": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:quote_dataset_id=' '": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/set:quote_dataset_id=''": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/set:quote_dataset_id='bogus_op'": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/set:quote_dataset_id='x'": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/set:quote_dataset_id=0": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/set:quote_dataset_id=5": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/set:quote_dataset_id=None": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/set:quote_dataset_id=['a', '']": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/set:quote_dataset_id=['a', 'a']": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/set:quote_dataset_id=['a', 'b']": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/set:quote_dataset_id=[]": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/set:quote_dataset_id={}": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/set:rule_version=' '": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:rule_version=''": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:rule_version='bogus_op'": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:rule_version='x'": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:rule_version=0": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:rule_version=5": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:rule_version=None": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:rule_version=['a', '']": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:rule_version=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:rule_version=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:rule_version=[]": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:rule_version={}": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:schema_version=' '": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:schema_version=''": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:schema_version='bogus_op'": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:schema_version='x'": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:schema_version=0": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:schema_version=5": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:schema_version=None": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:schema_version=['a', '']": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:schema_version=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:schema_version=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:schema_version=[]": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:schema_version={}": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:sheet_name=' '": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/set:sheet_name=''": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/set:sheet_name='bogus_op'": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:sheet_name='x'": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:sheet_name=0": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/set:sheet_name=5": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:sheet_name=None": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/set:sheet_name=['a', '']": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:sheet_name=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:sheet_name=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:sheet_name=[]": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/set:sheet_name={}": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/set:source_dataset_id=' '": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/set:source_dataset_id=''": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/set:source_dataset_id='bogus_op'": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/set:source_dataset_id='x'": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/set:source_dataset_id=0": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/set:source_dataset_id=5": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/set:source_dataset_id=None": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/set:source_dataset_id=['a', '']": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/set:source_dataset_id=['a', 'a']": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/set:source_dataset_id=['a', 'b']": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/set:source_dataset_id=[]": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/set:source_dataset_id={}": [
+  "ok",
+  false
+ ],
+ "5:sheet_cleared/set:suggested_value=' '": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:suggested_value=''": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:suggested_value='bogus_op'": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:suggested_value='x'": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:suggested_value=0": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:suggested_value=5": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:suggested_value=None": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:suggested_value=['a', '']": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:suggested_value=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:suggested_value=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:suggested_value=[]": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:suggested_value={}": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:suggestion_source=' '": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:suggestion_source=''": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:suggestion_source='bogus_op'": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:suggestion_source='x'": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:suggestion_source=0": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:suggestion_source=5": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:suggestion_source=None": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:suggestion_source=['a', '']": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:suggestion_source=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:suggestion_source=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:suggestion_source=[]": [
+  "ok",
+  true
+ ],
+ "5:sheet_cleared/set:suggestion_source={}": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/drop:change_source": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/drop:changed_at": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/drop:confidence": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/drop:decision": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/drop:event_id": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/drop:field_name": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/drop:final_value": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/drop:member_row_id": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/drop:metadata": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/drop:model_version": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/drop:operation": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/drop:previous_value": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/drop:quote_dataset_id": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/drop:rule_version": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/drop:schema_version": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/drop:sheet_name": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/drop:source_dataset_id": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/drop:suggested_value": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/drop:suggestion_source": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/duplicate_id": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/meta:affected_member_row_ids=' '": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/meta:affected_member_row_ids=''": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/meta:affected_member_row_ids='bogus_op'": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/meta:affected_member_row_ids='x'": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/meta:affected_member_row_ids=0": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/meta:affected_member_row_ids=5": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/meta:affected_member_row_ids=None": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/meta:affected_member_row_ids=['a', '']": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/meta:affected_member_row_ids=['a', 'a']": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/meta:affected_member_row_ids=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/meta:affected_member_row_ids=[]": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/meta:affected_member_row_ids={}": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/meta:source_quote_dataset_id=' '": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/meta:source_quote_dataset_id=''": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/meta:source_quote_dataset_id='bogus_op'": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/meta:source_quote_dataset_id='x'": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/meta:source_quote_dataset_id=0": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/meta:source_quote_dataset_id=5": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/meta:source_quote_dataset_id=None": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/meta:source_quote_dataset_id=['a', '']": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/meta:source_quote_dataset_id=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/meta:source_quote_dataset_id=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/meta:source_quote_dataset_id=[]": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/meta:source_quote_dataset_id={}": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/meta:source_sheet=' '": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/meta:source_sheet=''": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/meta:source_sheet='bogus_op'": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/meta:source_sheet='x'": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/meta:source_sheet=0": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/meta:source_sheet=5": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/meta:source_sheet=None": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/meta:source_sheet=['a', '']": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/meta:source_sheet=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/meta:source_sheet=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/meta:source_sheet=[]": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/meta:source_sheet={}": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/not_dict": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/set:change_source=' '": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:change_source=''": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:change_source='bogus_op'": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:change_source='x'": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:change_source=0": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:change_source=5": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:change_source=None": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:change_source=['a', '']": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:change_source=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:change_source=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:change_source=[]": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:change_source={}": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:changed_at=' '": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:changed_at=''": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:changed_at='bogus_op'": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:changed_at='x'": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:changed_at=0": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:changed_at=5": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:changed_at=None": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:changed_at=['a', '']": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:changed_at=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:changed_at=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:changed_at=[]": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:changed_at={}": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:confidence=' '": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:confidence=''": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:confidence='bogus_op'": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:confidence='x'": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:confidence=0": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:confidence=5": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:confidence=None": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:confidence=['a', '']": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:confidence=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:confidence=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:confidence=[]": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:confidence={}": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:decision=' '": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:decision=''": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:decision='bogus_op'": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:decision='x'": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:decision=0": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:decision=5": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:decision=None": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:decision=['a', '']": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:decision=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:decision=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:decision=[]": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:decision={}": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:event_id=' '": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/set:event_id=''": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/set:event_id='bogus_op'": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:event_id='x'": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:event_id=0": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/set:event_id=5": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:event_id=None": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/set:event_id=['a', '']": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:event_id=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:event_id=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:event_id=[]": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/set:event_id={}": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/set:field_name=' '": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/set:field_name=''": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:field_name='bogus_op'": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/set:field_name='x'": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/set:field_name=0": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/set:field_name=5": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/set:field_name=None": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:field_name=['a', '']": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/set:field_name=['a', 'a']": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/set:field_name=['a', 'b']": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/set:field_name=[]": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/set:field_name={}": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/set:final_value=' '": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:final_value=''": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:final_value='bogus_op'": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:final_value='x'": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:final_value=0": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:final_value=5": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:final_value=None": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:final_value=['a', '']": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:final_value=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:final_value=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:final_value=[]": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:final_value={}": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:member_row_id=' '": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:member_row_id=''": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:member_row_id='bogus_op'": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:member_row_id='x'": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:member_row_id=0": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:member_row_id=5": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:member_row_id=None": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:member_row_id=['a', '']": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:member_row_id=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:member_row_id=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:member_row_id=[]": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:member_row_id={}": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:metadata=' '": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/set:metadata=''": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/set:metadata='bogus_op'": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/set:metadata='x'": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/set:metadata=0": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/set:metadata=5": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/set:metadata=None": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/set:metadata=['a', '']": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/set:metadata=['a', 'a']": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/set:metadata=['a', 'b']": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/set:metadata=[]": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/set:metadata={}": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:model_version=' '": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:model_version=''": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:model_version='bogus_op'": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:model_version='x'": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:model_version=0": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:model_version=5": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:model_version=None": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:model_version=['a', '']": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:model_version=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:model_version=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:model_version=[]": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:model_version={}": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:operation=' '": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/set:operation=''": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/set:operation='bogus_op'": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/set:operation='x'": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/set:operation=0": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/set:operation=5": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/set:operation=None": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/set:operation=['a', '']": [
+  "raised",
+  "TypeError",
+  "unhashable type: 'list'"
+ ],
+ "6:sheet_imported/set:operation=['a', 'a']": [
+  "raised",
+  "TypeError",
+  "unhashable type: 'list'"
+ ],
+ "6:sheet_imported/set:operation=['a', 'b']": [
+  "raised",
+  "TypeError",
+  "unhashable type: 'list'"
+ ],
+ "6:sheet_imported/set:operation=[]": [
+  "raised",
+  "TypeError",
+  "unhashable type: 'list'"
+ ],
+ "6:sheet_imported/set:operation={}": [
+  "raised",
+  "TypeError",
+  "unhashable type: 'dict'"
+ ],
+ "6:sheet_imported/set:previous_value=' '": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:previous_value=''": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:previous_value='bogus_op'": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:previous_value='x'": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:previous_value=0": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:previous_value=5": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:previous_value=None": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:previous_value=['a', '']": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:previous_value=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:previous_value=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:previous_value=[]": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:previous_value={}": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:quote_dataset_id=' '": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/set:quote_dataset_id=''": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/set:quote_dataset_id='bogus_op'": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/set:quote_dataset_id='x'": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/set:quote_dataset_id=0": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/set:quote_dataset_id=5": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/set:quote_dataset_id=None": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/set:quote_dataset_id=['a', '']": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/set:quote_dataset_id=['a', 'a']": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/set:quote_dataset_id=['a', 'b']": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/set:quote_dataset_id=[]": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/set:quote_dataset_id={}": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/set:rule_version=' '": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:rule_version=''": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:rule_version='bogus_op'": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:rule_version='x'": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:rule_version=0": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:rule_version=5": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:rule_version=None": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:rule_version=['a', '']": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:rule_version=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:rule_version=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:rule_version=[]": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:rule_version={}": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:schema_version=' '": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:schema_version=''": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:schema_version='bogus_op'": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:schema_version='x'": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:schema_version=0": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:schema_version=5": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:schema_version=None": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:schema_version=['a', '']": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:schema_version=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:schema_version=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:schema_version=[]": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:schema_version={}": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:sheet_name=' '": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/set:sheet_name=''": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/set:sheet_name='bogus_op'": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:sheet_name='x'": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:sheet_name=0": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/set:sheet_name=5": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:sheet_name=None": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/set:sheet_name=['a', '']": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:sheet_name=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:sheet_name=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:sheet_name=[]": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/set:sheet_name={}": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/set:source_dataset_id=' '": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/set:source_dataset_id=''": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/set:source_dataset_id='bogus_op'": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/set:source_dataset_id='x'": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/set:source_dataset_id=0": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/set:source_dataset_id=5": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/set:source_dataset_id=None": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/set:source_dataset_id=['a', '']": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/set:source_dataset_id=['a', 'a']": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/set:source_dataset_id=['a', 'b']": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/set:source_dataset_id=[]": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/set:source_dataset_id={}": [
+  "ok",
+  false
+ ],
+ "6:sheet_imported/set:suggested_value=' '": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:suggested_value=''": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:suggested_value='bogus_op'": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:suggested_value='x'": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:suggested_value=0": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:suggested_value=5": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:suggested_value=None": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:suggested_value=['a', '']": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:suggested_value=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:suggested_value=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:suggested_value=[]": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:suggested_value={}": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:suggestion_source=' '": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:suggestion_source=''": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:suggestion_source='bogus_op'": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:suggestion_source='x'": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:suggestion_source=0": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:suggestion_source=5": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:suggestion_source=None": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:suggestion_source=['a', '']": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:suggestion_source=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:suggestion_source=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:suggestion_source=[]": [
+  "ok",
+  true
+ ],
+ "6:sheet_imported/set:suggestion_source={}": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/drop:change_source": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/drop:changed_at": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/drop:confidence": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/drop:decision": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/drop:event_id": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/drop:field_name": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/drop:final_value": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/drop:member_row_id": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/drop:metadata": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/drop:model_version": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/drop:operation": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/drop:previous_value": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/drop:quote_dataset_id": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/drop:rule_version": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/drop:schema_version": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/drop:sheet_name": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/drop:source_dataset_id": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/drop:suggested_value": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/drop:suggestion_source": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/duplicate_id": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/meta:affected_member_row_ids=' '": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/meta:affected_member_row_ids=''": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/meta:affected_member_row_ids='bogus_op'": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/meta:affected_member_row_ids='x'": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/meta:affected_member_row_ids=0": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/meta:affected_member_row_ids=5": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/meta:affected_member_row_ids=None": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/meta:affected_member_row_ids=['a', '']": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/meta:affected_member_row_ids=['a', 'a']": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/meta:affected_member_row_ids=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/meta:affected_member_row_ids=[]": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/meta:affected_member_row_ids={}": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/meta:source_quote_dataset_id=' '": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/meta:source_quote_dataset_id=''": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/meta:source_quote_dataset_id='bogus_op'": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/meta:source_quote_dataset_id='x'": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/meta:source_quote_dataset_id=0": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/meta:source_quote_dataset_id=5": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/meta:source_quote_dataset_id=None": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/meta:source_quote_dataset_id=['a', '']": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/meta:source_quote_dataset_id=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/meta:source_quote_dataset_id=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/meta:source_quote_dataset_id=[]": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/meta:source_quote_dataset_id={}": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/meta:source_sheet=' '": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/meta:source_sheet=''": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/meta:source_sheet='bogus_op'": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/meta:source_sheet='x'": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/meta:source_sheet=0": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/meta:source_sheet=5": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/meta:source_sheet=None": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/meta:source_sheet=['a', '']": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/meta:source_sheet=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/meta:source_sheet=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/meta:source_sheet=[]": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/meta:source_sheet={}": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/not_dict": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/set:change_source=' '": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:change_source=''": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:change_source='bogus_op'": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:change_source='x'": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:change_source=0": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:change_source=5": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:change_source=None": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:change_source=['a', '']": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:change_source=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:change_source=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:change_source=[]": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:change_source={}": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:changed_at=' '": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:changed_at=''": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:changed_at='bogus_op'": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:changed_at='x'": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:changed_at=0": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:changed_at=5": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:changed_at=None": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:changed_at=['a', '']": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:changed_at=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:changed_at=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:changed_at=[]": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:changed_at={}": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:confidence=' '": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:confidence=''": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:confidence='bogus_op'": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:confidence='x'": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:confidence=0": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:confidence=5": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:confidence=None": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:confidence=['a', '']": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:confidence=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:confidence=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:confidence=[]": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:confidence={}": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:decision=' '": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:decision=''": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:decision='bogus_op'": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:decision='x'": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:decision=0": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:decision=5": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:decision=None": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:decision=['a', '']": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:decision=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:decision=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:decision=[]": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:decision={}": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:event_id=' '": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/set:event_id=''": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/set:event_id='bogus_op'": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:event_id='x'": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:event_id=0": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/set:event_id=5": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:event_id=None": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/set:event_id=['a', '']": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:event_id=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:event_id=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:event_id=[]": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/set:event_id={}": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/set:field_name=' '": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/set:field_name=''": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:field_name='bogus_op'": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/set:field_name='x'": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/set:field_name=0": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/set:field_name=5": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/set:field_name=None": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:field_name=['a', '']": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/set:field_name=['a', 'a']": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/set:field_name=['a', 'b']": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/set:field_name=[]": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/set:field_name={}": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/set:final_value=' '": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:final_value=''": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:final_value='bogus_op'": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:final_value='x'": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:final_value=0": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:final_value=5": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:final_value=None": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:final_value=['a', '']": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:final_value=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:final_value=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:final_value=[]": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:final_value={}": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:member_row_id=' '": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:member_row_id=''": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:member_row_id='bogus_op'": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:member_row_id='x'": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:member_row_id=0": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:member_row_id=5": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:member_row_id=None": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:member_row_id=['a', '']": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:member_row_id=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:member_row_id=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:member_row_id=[]": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:member_row_id={}": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:metadata=' '": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/set:metadata=''": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/set:metadata='bogus_op'": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/set:metadata='x'": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/set:metadata=0": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/set:metadata=5": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/set:metadata=None": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/set:metadata=['a', '']": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/set:metadata=['a', 'a']": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/set:metadata=['a', 'b']": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/set:metadata=[]": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/set:metadata={}": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/set:model_version=' '": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:model_version=''": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:model_version='bogus_op'": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:model_version='x'": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:model_version=0": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:model_version=5": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:model_version=None": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:model_version=['a', '']": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:model_version=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:model_version=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:model_version=[]": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:model_version={}": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:operation=' '": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/set:operation=''": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/set:operation='bogus_op'": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/set:operation='x'": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/set:operation=0": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/set:operation=5": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/set:operation=None": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/set:operation=['a', '']": [
+  "raised",
+  "TypeError",
+  "unhashable type: 'list'"
+ ],
+ "7:sheet_derived/set:operation=['a', 'a']": [
+  "raised",
+  "TypeError",
+  "unhashable type: 'list'"
+ ],
+ "7:sheet_derived/set:operation=['a', 'b']": [
+  "raised",
+  "TypeError",
+  "unhashable type: 'list'"
+ ],
+ "7:sheet_derived/set:operation=[]": [
+  "raised",
+  "TypeError",
+  "unhashable type: 'list'"
+ ],
+ "7:sheet_derived/set:operation={}": [
+  "raised",
+  "TypeError",
+  "unhashable type: 'dict'"
+ ],
+ "7:sheet_derived/set:previous_value=' '": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:previous_value=''": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:previous_value='bogus_op'": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:previous_value='x'": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:previous_value=0": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:previous_value=5": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:previous_value=None": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:previous_value=['a', '']": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:previous_value=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:previous_value=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:previous_value=[]": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:previous_value={}": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:quote_dataset_id=' '": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/set:quote_dataset_id=''": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/set:quote_dataset_id='bogus_op'": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/set:quote_dataset_id='x'": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/set:quote_dataset_id=0": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/set:quote_dataset_id=5": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/set:quote_dataset_id=None": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/set:quote_dataset_id=['a', '']": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/set:quote_dataset_id=['a', 'a']": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/set:quote_dataset_id=['a', 'b']": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/set:quote_dataset_id=[]": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/set:quote_dataset_id={}": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/set:rule_version=' '": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:rule_version=''": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:rule_version='bogus_op'": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:rule_version='x'": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:rule_version=0": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:rule_version=5": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:rule_version=None": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:rule_version=['a', '']": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:rule_version=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:rule_version=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:rule_version=[]": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:rule_version={}": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:schema_version=' '": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:schema_version=''": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:schema_version='bogus_op'": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:schema_version='x'": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:schema_version=0": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:schema_version=5": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:schema_version=None": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:schema_version=['a', '']": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:schema_version=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:schema_version=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:schema_version=[]": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:schema_version={}": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:sheet_name=' '": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/set:sheet_name=''": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/set:sheet_name='bogus_op'": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:sheet_name='x'": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:sheet_name=0": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/set:sheet_name=5": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:sheet_name=None": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/set:sheet_name=['a', '']": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:sheet_name=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:sheet_name=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:sheet_name=[]": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/set:sheet_name={}": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/set:source_dataset_id=' '": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/set:source_dataset_id=''": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/set:source_dataset_id='bogus_op'": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/set:source_dataset_id='x'": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/set:source_dataset_id=0": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/set:source_dataset_id=5": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/set:source_dataset_id=None": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/set:source_dataset_id=['a', '']": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/set:source_dataset_id=['a', 'a']": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/set:source_dataset_id=['a', 'b']": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/set:source_dataset_id=[]": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/set:source_dataset_id={}": [
+  "ok",
+  false
+ ],
+ "7:sheet_derived/set:suggested_value=' '": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:suggested_value=''": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:suggested_value='bogus_op'": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:suggested_value='x'": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:suggested_value=0": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:suggested_value=5": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:suggested_value=None": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:suggested_value=['a', '']": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:suggested_value=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:suggested_value=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:suggested_value=[]": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:suggested_value={}": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:suggestion_source=' '": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:suggestion_source=''": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:suggestion_source='bogus_op'": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:suggestion_source='x'": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:suggestion_source=0": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:suggestion_source=5": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:suggestion_source=None": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:suggestion_source=['a', '']": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:suggestion_source=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:suggestion_source=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:suggestion_source=[]": [
+  "ok",
+  true
+ ],
+ "7:sheet_derived/set:suggestion_source={}": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/drop:change_source": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/drop:changed_at": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/drop:confidence": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/drop:decision": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/drop:event_id": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/drop:field_name": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/drop:final_value": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/drop:member_row_id": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/drop:metadata": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/drop:model_version": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/drop:operation": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/drop:previous_value": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/drop:quote_dataset_id": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/drop:rule_version": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/drop:schema_version": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/drop:sheet_name": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/drop:source_dataset_id": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/drop:suggested_value": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/drop:suggestion_source": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/duplicate_id": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/meta:affected_member_row_ids=' '": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/meta:affected_member_row_ids=''": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/meta:affected_member_row_ids='bogus_op'": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/meta:affected_member_row_ids='x'": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/meta:affected_member_row_ids=0": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/meta:affected_member_row_ids=5": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/meta:affected_member_row_ids=None": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/meta:affected_member_row_ids=['a', '']": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/meta:affected_member_row_ids=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/meta:affected_member_row_ids=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/meta:affected_member_row_ids=[]": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/meta:affected_member_row_ids={}": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/meta:source_quote_dataset_id=' '": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/meta:source_quote_dataset_id=''": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/meta:source_quote_dataset_id='bogus_op'": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/meta:source_quote_dataset_id='x'": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/meta:source_quote_dataset_id=0": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/meta:source_quote_dataset_id=5": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/meta:source_quote_dataset_id=None": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/meta:source_quote_dataset_id=['a', '']": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/meta:source_quote_dataset_id=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/meta:source_quote_dataset_id=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/meta:source_quote_dataset_id=[]": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/meta:source_quote_dataset_id={}": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/meta:source_sheet=' '": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/meta:source_sheet=''": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/meta:source_sheet='bogus_op'": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/meta:source_sheet='x'": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/meta:source_sheet=0": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/meta:source_sheet=5": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/meta:source_sheet=None": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/meta:source_sheet=['a', '']": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/meta:source_sheet=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/meta:source_sheet=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/meta:source_sheet=[]": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/meta:source_sheet={}": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/not_dict": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:change_source=' '": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:change_source=''": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:change_source='bogus_op'": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:change_source='x'": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:change_source=0": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:change_source=5": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:change_source=None": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:change_source=['a', '']": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:change_source=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:change_source=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:change_source=[]": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:change_source={}": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:changed_at=' '": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:changed_at=''": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:changed_at='bogus_op'": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:changed_at='x'": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:changed_at=0": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:changed_at=5": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:changed_at=None": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:changed_at=['a', '']": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:changed_at=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:changed_at=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:changed_at=[]": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:changed_at={}": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:confidence=' '": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:confidence=''": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:confidence='bogus_op'": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:confidence='x'": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:confidence=0": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:confidence=5": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:confidence=None": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:confidence=['a', '']": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:confidence=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:confidence=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:confidence=[]": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:confidence={}": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:decision=' '": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:decision=''": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:decision='bogus_op'": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:decision='x'": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:decision=0": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:decision=5": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:decision=None": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:decision=['a', '']": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:decision=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:decision=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:decision=[]": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:decision={}": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:event_id=' '": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:event_id=''": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:event_id='bogus_op'": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:event_id='x'": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:event_id=0": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:event_id=5": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:event_id=None": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:event_id=['a', '']": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:event_id=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:event_id=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:event_id=[]": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:event_id={}": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:field_name=' '": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:field_name=''": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:field_name='bogus_op'": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:field_name='x'": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:field_name=0": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:field_name=5": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:field_name=None": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:field_name=['a', '']": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:field_name=['a', 'a']": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:field_name=['a', 'b']": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:field_name=[]": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:field_name={}": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:final_value=' '": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:final_value=''": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:final_value='bogus_op'": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:final_value='x'": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:final_value=0": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:final_value=5": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:final_value=None": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:final_value=['a', '']": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:final_value=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:final_value=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:final_value=[]": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:final_value={}": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:member_row_id=' '": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:member_row_id=''": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:member_row_id='bogus_op'": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:member_row_id='x'": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:member_row_id=0": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:member_row_id=5": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:member_row_id=None": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:member_row_id=['a', '']": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:member_row_id=['a', 'a']": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:member_row_id=['a', 'b']": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:member_row_id=[]": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:member_row_id={}": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:metadata=' '": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:metadata=''": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:metadata='bogus_op'": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:metadata='x'": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:metadata=0": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:metadata=5": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:metadata=None": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:metadata=['a', '']": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:metadata=['a', 'a']": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:metadata=['a', 'b']": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:metadata=[]": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:metadata={}": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:model_version=' '": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:model_version=''": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:model_version='bogus_op'": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:model_version='x'": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:model_version=0": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:model_version=5": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:model_version=None": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:model_version=['a', '']": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:model_version=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:model_version=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:model_version=[]": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:model_version={}": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:operation=' '": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:operation=''": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:operation='bogus_op'": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:operation='x'": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:operation=0": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:operation=5": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:operation=None": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:operation=['a', '']": [
+  "raised",
+  "TypeError",
+  "unhashable type: 'list'"
+ ],
+ "8:member_book_copied/set:operation=['a', 'a']": [
+  "raised",
+  "TypeError",
+  "unhashable type: 'list'"
+ ],
+ "8:member_book_copied/set:operation=['a', 'b']": [
+  "raised",
+  "TypeError",
+  "unhashable type: 'list'"
+ ],
+ "8:member_book_copied/set:operation=[]": [
+  "raised",
+  "TypeError",
+  "unhashable type: 'list'"
+ ],
+ "8:member_book_copied/set:operation={}": [
+  "raised",
+  "TypeError",
+  "unhashable type: 'dict'"
+ ],
+ "8:member_book_copied/set:previous_value=' '": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:previous_value=''": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:previous_value='bogus_op'": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:previous_value='x'": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:previous_value=0": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:previous_value=5": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:previous_value=None": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:previous_value=['a', '']": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:previous_value=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:previous_value=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:previous_value=[]": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:previous_value={}": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:quote_dataset_id=' '": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:quote_dataset_id=''": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:quote_dataset_id='bogus_op'": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:quote_dataset_id='x'": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:quote_dataset_id=0": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:quote_dataset_id=5": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:quote_dataset_id=None": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:quote_dataset_id=['a', '']": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:quote_dataset_id=['a', 'a']": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:quote_dataset_id=['a', 'b']": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:quote_dataset_id=[]": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:quote_dataset_id={}": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:rule_version=' '": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:rule_version=''": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:rule_version='bogus_op'": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:rule_version='x'": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:rule_version=0": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:rule_version=5": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:rule_version=None": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:rule_version=['a', '']": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:rule_version=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:rule_version=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:rule_version=[]": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:rule_version={}": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:schema_version=' '": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:schema_version=''": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:schema_version='bogus_op'": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:schema_version='x'": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:schema_version=0": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:schema_version=5": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:schema_version=None": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:schema_version=['a', '']": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:schema_version=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:schema_version=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:schema_version=[]": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:schema_version={}": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:sheet_name=' '": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:sheet_name=''": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:sheet_name='bogus_op'": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:sheet_name='x'": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:sheet_name=0": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:sheet_name=5": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:sheet_name=None": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:sheet_name=['a', '']": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:sheet_name=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:sheet_name=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:sheet_name=[]": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:sheet_name={}": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:source_dataset_id=' '": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:source_dataset_id=''": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:source_dataset_id='bogus_op'": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:source_dataset_id='x'": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:source_dataset_id=0": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:source_dataset_id=5": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:source_dataset_id=None": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:source_dataset_id=['a', '']": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:source_dataset_id=['a', 'a']": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:source_dataset_id=['a', 'b']": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:source_dataset_id=[]": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:source_dataset_id={}": [
+  "ok",
+  false
+ ],
+ "8:member_book_copied/set:suggested_value=' '": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:suggested_value=''": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:suggested_value='bogus_op'": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:suggested_value='x'": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:suggested_value=0": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:suggested_value=5": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:suggested_value=None": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:suggested_value=['a', '']": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:suggested_value=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:suggested_value=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:suggested_value=[]": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:suggested_value={}": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:suggestion_source=' '": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:suggestion_source=''": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:suggestion_source='bogus_op'": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:suggestion_source='x'": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:suggestion_source=0": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:suggestion_source=5": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:suggestion_source=None": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:suggestion_source=['a', '']": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:suggestion_source=['a', 'a']": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:suggestion_source=['a', 'b']": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:suggestion_source=[]": [
+  "ok",
+  true
+ ],
+ "8:member_book_copied/set:suggestion_source={}": [
+  "ok",
+  true
+ ],
+ "lineage/changes='x'": [
+  "ok",
+  false
+ ],
+ "lineage/changes=None": [
+  "ok",
+  false
+ ],
+ "lineage/changes={}": [
+  "ok",
+  false
+ ],
+ "lineage/quote_dataset_id_changed": [
+  "ok",
+  false
+ ],
+ "lineage/source_dataset_id_changed": [
+  "ok",
+  false
+ ],
+ "valid": [
+  "ok",
+  true
+ ]
+}

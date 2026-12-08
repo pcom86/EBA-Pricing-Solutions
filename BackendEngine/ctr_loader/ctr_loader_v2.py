@@ -2,9 +2,10 @@ from __future__ import annotations
 
 import hashlib
 import logging
+import math
 import time
 from dataclasses import dataclass, replace
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 import polars as pl
@@ -308,7 +309,7 @@ _CATEGORY_SPLIT_SHEET_ORDER = ("gla", "gip", "tip", "fc")
 _CATEGORY_SPLIT_ROW_OFFSETS = (0, 1, 2, 3)
 
 
-def _read_product_options(ws) -> dict[str, bool]:
+def _read_product_options(ws) -> tuple[dict[str, bool], dict[str, str]]:
     express: dict[str, bool] = {}
     for i, pkey in enumerate(_PRODUCT_OPTION_ORDER):
         row = _PRODUCT_OPT_START_ROW + i
@@ -539,6 +540,28 @@ def _parse_ext_fc_age_band_string(raw) -> list[dict]:
     return bands
 
 
+def _validate_ext_fc_age_bands(raw, cat_num: int, relative_type: str) -> list[dict]:
+    context = f"Ext-FC category {cat_num} {relative_type} age bands"
+    if not isinstance(raw, str) or not raw.strip():
+        raise ValueError(f"{context}: a selected relative type requires age bands; got {raw!r}")
+
+    bands = []
+    for chunk in raw.split(";"):
+        chunk = chunk.strip()
+        if not chunk:
+            continue
+        parts = chunk.split(",")
+        if len(parts) == 3 and not any(part.strip() for part in parts):
+            continue
+        parsed = _parse_ext_fc_age_band_string(chunk)
+        if not parsed or not all(math.isfinite(value) for value in parsed[0].values()):
+            raise ValueError(f"{context}: malformed band {chunk!r}")
+        bands.extend(parsed)
+    if not bands:
+        raise ValueError(f"{context}: a selected relative type requires age bands; got {raw!r}")
+    return bands
+
+
 def _read_ext_fc_catinput_fields(
     ws,
     active_categories: dict[str, tuple[int, ...]],
@@ -552,18 +575,28 @@ def _read_ext_fc_catinput_fields(
     if not ext_fc_active_cats:
         return out
 
-    if ws.ncols <= 251:
-        return out
-
-    for cat_num in ext_fc_active_cats:
-        row = _CAT_DATA_START_ROW + int(cat_num) - 1
-        if row >= ws.nrows:
+    num_cats = to_int(_safe_cell_value(ws, *_CAT_NUM_CATEGORIES_CELL))
+    end_row = min(_CAT_DATA_START_ROW + num_cats, ws.nrows) if num_cats else ws.nrows
+    active_set = set(ext_fc_active_cats)
+    for row in range(_CAT_DATA_START_ROW, end_row):
+        cat_num = to_int(_safe_cell_value(ws, row, 0))
+        if cat_num not in active_set:
             continue
+
+        selected = {
+            "parents": (clean_text(_safe_cell_value(ws, row, 245)) or "").lower() == "yes",
+            "extended_family": (clean_text(_safe_cell_value(ws, row, 244)) or "").lower() == "yes",
+        }
 
         for col, (attr, kind) in _EXT_FC_CATINPUT_FIELD_MAP.items():
             raw = _safe_cell_value(ws, row, col)
             if kind == "float":
                 val = to_float(raw)
+                if any(selected.values()) and clean_text(raw) is not None:
+                    if val is None or not math.isfinite(val):
+                        raise ValueError(f"Ext-FC category {cat_num} {attr}: invalid value {raw!r}")
+                    if attr == "ext_fc_pct_male" and not 0 <= val <= 1:
+                        raise ValueError(f"Ext-FC category {cat_num} {attr}: expected 0 to 1, got {raw!r}")
             else:
                 val = clean_text(raw)
             if val is not None:
@@ -572,7 +605,8 @@ def _read_ext_fc_catinput_fields(
         bands_for_cat: dict[str, list] = {}
         for col, band_key in _EXT_FC_AGE_BAND_COLS.items():
             raw = _safe_cell_value(ws, row, col)
-            parsed = _parse_ext_fc_age_band_string(raw)
+            parsed = (_validate_ext_fc_age_bands(raw, cat_num, band_key)
+                      if selected[band_key] else _parse_ext_fc_age_band_string(raw))
             if parsed:
                 bands_for_cat[band_key] = parsed
         if bands_for_cat:
@@ -679,8 +713,8 @@ def _read_max_cover_caps(
     scheme: SchemeRecord,
     products: tuple[str, ...],
     active_categories: dict[str, tuple[int, ...]] | None = None,
-) -> dict[str, dict[int, float | None]]:
-    caps: dict[str, dict[int, float | None]] = {}
+) -> dict[str, dict[int, float]]:
+    caps: dict[str, dict[int, float]] = {}
 
     for pkey in products:
         spec = PRODUCT_REGISTRY[pkey]
@@ -692,7 +726,7 @@ def _read_max_cover_caps(
         if col is None:
             continue
 
-        product_caps: dict[int, float | None] = {}
+        product_caps: dict[int, float] = {}
         active_set = set(active_categories.get(pkey, ())) if active_categories else None
 
         for r in range(_MAX_COVER_ROW_START, min(_MAX_COVER_ROW_END, ws.nrows)):
@@ -900,7 +934,7 @@ def _load_catinput_section(wb, available, scheme, active_products, warnings, ws)
     spouse_use_sp_sheet = False
     express_over_gla: dict[str, bool] = {}
     category_split: dict[str, str] = {}
-    max_cover_per_category: dict[str, dict[int, float | None]] = {}
+    max_cover_per_category: dict[str, dict[int, float]] = {}
 
     if "CatInput-Save" in available:
         t = time.perf_counter()
@@ -1071,7 +1105,7 @@ def load_ctr(ctr_path: str | Path,
     warnings: list[str] = []
 
     fp = _fingerprint(str(ctr_path))
-    loaded_at = datetime.now(UTC).isoformat(timespec="seconds").replace("+00:00", "Z")
+    loaded_at = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
 
     t0 = time.perf_counter()
     wb = _open_workbook(ctr_path)
@@ -1173,3 +1207,4 @@ def _read_education_catinput_fields(ws) -> dict[str, dict]:
             out["education_multiple"][cat] = to_float(multiple_raw)
 
     return out
+

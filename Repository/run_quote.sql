@@ -1,0 +1,22 @@
+CREATE TABLE IF NOT EXISTS pricing.run_quote (
+    run_quote_id uuid NOT NULL CONSTRAINT DF_run_quote_id DEFAULT gen_random_uuid(),
+    run_id uuid NOT NULL,
+    quote_version_id uuid NOT NULL,
+    batch_slot smallint NOT NULL,
+    attempt_number int NOT NULL CONSTRAINT DF_run_quote_attempt DEFAULT (1),
+    status_code varchar(30) NOT NULL,
+    error_code varchar(50) NULL,
+    error_summary varchar(2000) NULL,
+    started_at timestamp with time zone NULL,
+    completed_at timestamp with time zone NULL,
+    CONSTRAINT PK_run_quote PRIMARY KEY (run_quote_id),
+    CONSTRAINT UQ_run_quote_slot UNIQUE (run_id, batch_slot),
+    CONSTRAINT UQ_run_quote_attempt UNIQUE (run_id, quote_version_id, attempt_number),
+    CONSTRAINT FK_run_quote_run FOREIGN KEY (run_id) REFERENCES pricing.run(run_id),
+    CONSTRAINT FK_run_quote_version FOREIGN KEY (quote_version_id) REFERENCES pricing.quote_version(quote_version_id),
+    CONSTRAINT FK_run_quote_status FOREIGN KEY (status_code) REFERENCES pricing.status_code(status_code),
+    CONSTRAINT FK_run_quote_error FOREIGN KEY (error_code) REFERENCES pricing.error_code(error_code),
+    CONSTRAINT CK_run_quote_slot CHECK (batch_slot BETWEEN 1 AND 6),
+    CONSTRAINT CK_run_quote_attempt CHECK (attempt_number >= 1),
+    CONSTRAINT CK_run_quote_dates CHECK (completed_at IS NULL OR started_at IS NULL OR completed_at >= started_at)
+);

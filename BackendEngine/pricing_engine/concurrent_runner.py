@@ -5,7 +5,6 @@ import threading
 import time
 import traceback
 import uuid
-from collections.abc import Sequence
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
 from pathlib import Path
@@ -111,7 +110,13 @@ def run_single_quote(ctr_path: str | Path,
                      quote_seq: int | None = None,
                      wait_for_reports: bool = False,
                      basis_folder: str | None = None,
-                     assump_folder: str | None = None) -> QuoteResult:
+    assump_folder: str | None = None,
+    persistence_quote=None) -> QuoteResult:
+    """Price a quote; async OK means report work was scheduled, not completed.
+
+    With wait_for_reports=True, OK also requires report publication and any
+    enabled database persistence to succeed.
+    """
     from ctr_loader.ctr_loader_v2 import load_ctr
 
     from .engine import build_context, price_all_products
@@ -145,6 +150,45 @@ def run_single_quote(ctr_path: str | Path,
 
         all_results = price_all_products(ctr, basis, assump, ctx)
         n_products = len(all_results)
+
+        settings = get_settings()
+
+        if settings.pricing_persistence_enabled:
+            if persistence_quote is None:
+                raise ValueError(
+                    "Pricing persistence is enabled but no "
+                    "manifest quote was supplied for "
+                    f"{ctr_path.name!r}"
+                )
+
+            from .persistence.manifest import (
+                resolve_persistence_plan,
+            )
+            from .persistence.integration import (
+                persist_priced_quote,
+            )
+
+            plan = resolve_persistence_plan(
+                settings.pricing_persistence_connection_string,
+                quote=persistence_quote,
+                ctr=ctr,
+                all_results=all_results,
+            )
+
+            persisted = persist_priced_quote(
+                settings.pricing_persistence_connection_string,
+                ctr=ctr,
+                all_results=all_results,
+                plan=plan,
+            )
+
+            logger.info(
+                "[pricing_persistence] persisted %s "
+                "run=%s quote=%s",
+                ctr_path.name,
+                persisted.execution.run_id,
+                persisted.parent_graph.quote_id,
+            )
         from datetime import datetime as _dt_priced
         logger.info(f"[PRICING DONE] {_dt_priced.now().strftime('%H:%M:%S.%f')[:-3]} "
               f"{scheme_name or ctr_path.stem} -- all {n_products} products priced, "
@@ -271,6 +315,7 @@ def _write_report_worker(job: ReportWriteJob) -> None:
     logger.info(f"[REPORT START] {_dt_marker2.now().strftime('%H:%M:%S.%f')[:-3]} "
           f"{scheme_name or ctr_path.stem} -- report worker actually begins now")
     local_dir = None
+    local_dir_registered = False
     try:
         local_dir = get_settings().staging_dir / \
             f"{_slug(scheme_name or ctr_path.stem)}_{time.strftime('%Y%m%d_%H%M%S')}_{uuid.uuid4().hex[:8]}"
@@ -313,6 +358,7 @@ def _write_report_worker(job: ReportWriteJob) -> None:
             _will_db_load = False
         _consumer_count = (1 if _sync_pairs else 0) + (1 if _will_db_load else 0)
         async_state.register_local_dir(str(local_dir), _consumer_count)
+        local_dir_registered = True
 
         if _sync_pairs:
             def _sync_worker(pairs=_sync_pairs, ldir=str(local_dir)):
@@ -386,11 +432,11 @@ def _write_report_worker(job: ReportWriteJob) -> None:
         logger.info(f"[REPORT DONE] {_dt_marker3.now().strftime('%H:%M:%S.%f')[:-3]} "
               f"{scheme_name or ctr_path.stem} -- report worker finished")
         async_state.report_write_finished()
-        if job.wait_for_reports and local_dir is not None:
+        if local_dir is not None and (job.wait_for_reports or not local_dir_registered):
             async_state.register_local_dir(str(local_dir), 0)
 
 
-def run_quotes_concurrent(ctr_paths: Sequence[str | Path],
+def run_quotes_concurrent(ctr_paths: list[str | Path],
                           basis: Any,
                           assump: Any,
                           out_dir: str | Path,
@@ -402,9 +448,52 @@ def run_quotes_concurrent(ctr_paths: Sequence[str | Path],
                           result_sink=None,
                           wait_for_reports: bool = False,
                           basis_folder: str | None = None,
-                          assump_folder: str | None = None) -> pl.DataFrame:
+                          assump_folder: str | None = None,
+                          persistence_manifest=None) -> pl.DataFrame:
     ctr_paths = [str(p) for p in ctr_paths]
-    max_workers = max_workers if max_workers is not None else get_settings().pricing_workers
+
+    typed_persistence_manifest = None
+    settings = get_settings()
+
+    if settings.pricing_persistence_enabled:
+        if persistence_manifest is None:
+            raise ValueError(
+                "Pricing persistence is enabled but no "
+                "persistence manifest was supplied"
+            )
+
+        from .persistence.manifest import (
+            load_persistence_manifest,
+        )
+
+        typed_persistence_manifest = (
+            load_persistence_manifest(
+                persistence_manifest
+            )
+        )
+
+        missing_manifest_entries = [
+            Path(ctr_path).name
+            for ctr_path in ctr_paths
+            if Path(ctr_path).name
+            not in typed_persistence_manifest.quotes
+        ]
+
+        if missing_manifest_entries:
+            raise ValueError(
+                "Persistence manifest has no entries for: "
+                + ", ".join(
+                    sorted(missing_manifest_entries)
+                )
+            )
+
+    elif persistence_manifest is not None:
+        raise ValueError(
+            "A persistence manifest was supplied but "
+            "pricing persistence is disabled"
+        )
+
+    max_workers = max_workers if max_workers is not None else settings.pricing_workers
 
     if verbose:
         logger.info(f"⚡ Batch pricing {len(ctr_paths)} quotes with {max_workers} workers")
@@ -440,6 +529,13 @@ def run_quotes_concurrent(ctr_paths: Sequence[str | Path],
                 wait_for_reports = wait_for_reports,
                 basis_folder    = basis_folder,
                 assump_folder   = assump_folder,
+                persistence_quote = (
+                    typed_persistence_manifest.quote_for_path(
+                        ctr_path
+                    )
+                    if typed_persistence_manifest is not None
+                    else None
+                ),
             ): ctr_path
             for ctr_path in ctr_paths
         }
