@@ -1,0 +1,107 @@
+#nullable enable
+
+using System.Text.Json;
+using System.Text.Json.Serialization;
+
+namespace TenderTool.Infrastructure.PricingApi;
+
+public sealed record ProductInfo(
+    [property: JsonPropertyName("key")] string Key,
+    [property: JsonPropertyName("display_name")] string DisplayName,
+    [property: JsonPropertyName("rating_type")] string RatingType,
+    [property: JsonPropertyName("member_source")] string MemberSource,
+    [property: JsonPropertyName("cover_column")] string CoverColumn);
+
+public sealed record ProductsResponse(
+    [property: JsonPropertyName("products")] IReadOnlyList<ProductInfo> Products);
+
+public sealed record SnapshotInfo(
+    [property: JsonPropertyName("versions")] IReadOnlyList<string> Versions,
+    [property: JsonPropertyName("default")] string? Default);
+
+public sealed record SnapshotsResponse(
+    [property: JsonPropertyName("basis")] SnapshotInfo Basis,
+    [property: JsonPropertyName("assumptions")] SnapshotInfo Assumptions);
+
+public sealed record ValidateRequest(
+    [property: JsonPropertyName("input_name")] string? InputName = null,
+    [property: JsonPropertyName("upload_id")] string? UploadId = null,
+    [property: JsonPropertyName("basis_version")] string? BasisVersion = null,
+    [property: JsonPropertyName("assumption_version")] string? AssumptionVersion = null);
+
+public sealed record ValidateResponse(
+    [property: JsonPropertyName("valid")] bool Valid,
+    [property: JsonPropertyName("input_name")] string InputName,
+    [property: JsonPropertyName("active_products")] IReadOnlyList<string> ActiveProducts,
+    [property: JsonPropertyName("warnings")] IReadOnlyList<string> Warnings,
+    [property: JsonPropertyName("errors")] IReadOnlyList<string> Errors,
+    [property: JsonPropertyName("basis_version")] string BasisVersion,
+    [property: JsonPropertyName("assumption_version")] string AssumptionVersion);
+
+public sealed record UploadResponse(
+    [property: JsonPropertyName("upload_id")] string UploadId,
+    [property: JsonPropertyName("input_name")] string InputName,
+    [property: JsonPropertyName("size_bytes")] long SizeBytes);
+
+public sealed record JobRequest(
+    [property: JsonPropertyName("kind")] string Kind = "pricing",
+    [property: JsonPropertyName("input_name")] string? InputName = null,
+    [property: JsonPropertyName("upload_id")] string? UploadId = null,
+    [property: JsonPropertyName("basis_version")] string? BasisVersion = null,
+    [property: JsonPropertyName("assumption_version")] string? AssumptionVersion = null,
+    [property: JsonPropertyName("idempotency_key")] string? IdempotencyKey = null);
+
+public sealed record JobError(
+    [property: JsonPropertyName("code")] string Code,
+    [property: JsonPropertyName("message")] string Message);
+
+public sealed record JobSubmitted(
+    [property: JsonPropertyName("job_id")] string JobId,
+    [property: JsonPropertyName("status")] string Status);
+
+public sealed record JobStatus(
+    [property: JsonPropertyName("id")] string Id,
+    [property: JsonPropertyName("status")] string Status,
+    [property: JsonPropertyName("phase")] string? Phase,
+    [property: JsonPropertyName("result_id")] string? ResultId,
+    [property: JsonPropertyName("error")] JobError? Error);
+
+public sealed record ProductSummaryRow(
+    [property: JsonPropertyName("product")] string Product,
+    [property: JsonPropertyName("members")] int Members,
+    [property: JsonPropertyName("covered_members")] int CoveredMembers,
+    [property: JsonPropertyName("total_annual_premium")] double TotalAnnualPremium,
+    [property: JsonPropertyName("total_cover")] double TotalCover,
+    [property: JsonPropertyName("average_premium")] double AveragePremium);
+
+public sealed record QuoteSummary(
+    [property: JsonPropertyName("result_id")] string ResultId,
+    [property: JsonPropertyName("scheme_name")] string SchemeName,
+    [property: JsonPropertyName("quote_number")] string QuoteNumber,
+    [property: JsonPropertyName("calculation_date")] string CalculationDate,
+    [property: JsonPropertyName("active_products")] IReadOnlyList<string> ActiveProducts,
+    [property: JsonPropertyName("aggregates")] IReadOnlyDictionary<string, double> Aggregates,
+    [property: JsonPropertyName("warnings")] IReadOnlyList<string> Warnings,
+    [property: JsonPropertyName("timings")] IReadOnlyDictionary<string, double> Timings,
+    [property: JsonPropertyName("basis_version")] string BasisVersion,
+    [property: JsonPropertyName("assumption_version")] string AssumptionVersion,
+    [property: JsonPropertyName("products")] IReadOnlyList<ProductSummaryRow> Products);
+
+public sealed record MembersPage(
+    [property: JsonPropertyName("result_id")] string ResultId,
+    [property: JsonPropertyName("product")] string Product,
+    [property: JsonPropertyName("offset")] int Offset,
+    [property: JsonPropertyName("limit")] int Limit,
+    [property: JsonPropertyName("total")] int Total,
+    [property: JsonPropertyName("columns")] IReadOnlyList<string> Columns,
+    [property: JsonPropertyName("rows")] IReadOnlyList<Dictionary<string, JsonElement>> Rows);
+
+public sealed record ReadyResponse(
+    [property: JsonPropertyName("ready")] bool Ready);
+
+internal sealed record ApiErrorEnvelope(
+    [property: JsonPropertyName("error")] ApiErrorBody? Error);
+
+internal sealed record ApiErrorBody(
+    [property: JsonPropertyName("code")] string? Code,
+    [property: JsonPropertyName("message")] string? Message);

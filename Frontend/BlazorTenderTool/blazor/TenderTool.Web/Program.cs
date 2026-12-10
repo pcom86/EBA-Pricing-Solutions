@@ -4,6 +4,7 @@ using TenderTool.Application;
 using TenderTool.Application.Progress;
 using TenderTool.Infrastructure;
 using TenderTool.Infrastructure.Persistence;
+using TenderTool.Infrastructure.PricingApi;
 using TenderTool.Infrastructure.Products;
 using TenderTool.Domain.Products;
 using TenderTool.Domain.Orb;
@@ -49,13 +50,30 @@ var progressLimits = builder.Configuration.GetRequiredSection("ProgressFiles").G
 progressLimits.Validate();
 builder.Services.AddSingleton(progressLimits);
 builder.Services.AddTenderToolInfrastructure();
-var productFiles = builder.Configuration.GetRequiredSection("ProductReferenceFiles").Get<LocalProductReferenceFiles>()
-    ?? throw new InvalidOperationException("ProductReferenceFiles configuration is required.");
-builder.Services.AddLocalProducts(await LocalProductReferenceLoader.LoadAsync(
-    productFiles, builder.Environment.ContentRootPath));
-var orbFile = builder.Configuration["OrbReferenceFile"]
-    ?? throw new InvalidOperationException("OrbReferenceFile configuration is required.");
-var orbReferences = await LocalOrbReferenceData.LoadAsync(orbFile, builder.Environment.ContentRootPath);
+builder.Services.AddPricingApiClient(builder.Configuration);
+
+// All pricing-engine traffic goes through the pricing API, including the
+// reference datasets the editors need at startup.
+var bootstrapOptions = builder.Configuration
+    .GetRequiredSection(PricingApiOptions.SectionName).Get<PricingApiOptions>()
+    ?? throw new InvalidOperationException("PricingApi configuration is required.");
+using var bootstrapHttp = new HttpClient
+{
+    BaseAddress = new Uri(bootstrapOptions.BaseUrl, UriKind.Absolute),
+    Timeout = TimeSpan.FromSeconds(bootstrapOptions.TimeoutSeconds),
+};
+var bootstrapApi = new PricingApiClient(bootstrapHttp, bootstrapOptions);
+try
+{
+    builder.Services.AddLocalProducts(await ApiReferenceData.LoadProductsAsync(bootstrapApi));
+}
+catch (HttpRequestException exception)
+{
+    throw new InvalidOperationException(
+        $"Pricing API is unreachable at {bootstrapOptions.BaseUrl}; start it before the web app.",
+        exception);
+}
+var orbReferences = await ApiReferenceData.LoadOrbAsync(bootstrapApi);
 builder.Services.AddSingleton<IOrbMasterReferenceData>(orbReferences);
 builder.Services.AddSingleton<OrbMasterData>();
 builder.Services.AddScoped<CircuitHandler, LocalAutosaveCircuitHandler>();

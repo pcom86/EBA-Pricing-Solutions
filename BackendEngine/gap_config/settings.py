@@ -75,6 +75,7 @@ class Settings:
     artifact_root: str
     basis_root: str
     assumption_root: str
+    master_data_root: str
     basis_snapshot: str | None
     assumption_snapshot: str | None
     db_enabled: bool
@@ -106,7 +107,7 @@ def load_settings(config_file: str | Path | None = None,
     except (OSError, ValueError) as exc:
         raise ConfigurationError(f"Cannot read configuration file: {path}") from exc
     schema = {
-        "paths": {"input", "output", "cache", "staging", "artifacts", "basis", "assumptions"},
+        "paths": {"input", "output", "cache", "staging", "artifacts", "basis", "assumptions", "master_data"},
         "snapshots": {"basis", "assumptions"},
         "database": {"enabled"},
         "pricing_persistence": {"enabled"},
@@ -193,6 +194,7 @@ def load_settings(config_file: str | Path | None = None,
         artifact_root=location("artifacts", "GAP_ARTIFACT_ROOT", "local_s3_bucket"),
         basis_root=location("basis", "GAP_BASIS_ROOT", "basis_snapshots"),
         assumption_root=location("assumptions", "GAP_ASSUMPTION_ROOT", "assumption_snapshots"),
+        master_data_root=location("master_data", "GAP_MASTER_DATA_DIR", "master_data"),
         basis_snapshot=snapshot("basis", "GAP_BASIS_SNAPSHOT"),
         assumption_snapshot=snapshot("assumptions", "GAP_ASSUMPTION_SNAPSHOT"),
         db_enabled=enabled, db_connection_string=connection,

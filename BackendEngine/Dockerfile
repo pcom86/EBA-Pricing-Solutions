@@ -10,6 +10,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 	GAP_CTR_CACHE_DIR=/tmp/gap/cache \
 	GAP_STAGING_DIR=/tmp/gap/staging \
 	GAP_ARTIFACT_ROOT=/data/output/artifacts \
+	GAP_MASTER_DATA_DIR=/data/master-data \
 	GAP_DB_ENABLED=false \
 	HOME=/tmp/gap
 
@@ -38,6 +39,15 @@ COPY requirements-s3.txt /app/requirements-s3.txt
 RUN python -m pip install --no-cache-dir -r /app/requirements-s3.txt
 USER 10001:10001
 ENTRYPOINT ["python", "-B", "-m", "pricing_engine"]
+
+FROM engine-base AS api
+USER root
+COPY requirements-api.txt /app/requirements-api.txt
+RUN python -m pip install --no-cache-dir -r /app/requirements-api.txt
+COPY pricing_api/ /app/pricing_api/
+USER 10001:10001
+EXPOSE 8000
+ENTRYPOINT ["python", "-B", "-m", "uvicorn", "pricing_api:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000"]
 
 FROM engine-base AS app
 USER root

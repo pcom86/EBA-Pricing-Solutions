@@ -1,0 +1,6 @@
+# HTTP API boundary for the GAP pricing engine (Blazor sole client).
+fastapi==0.166.0
+uvicorn==0.56.0
+python-multipart==0.0.34
+# Test client dependency for API smoke tests.
+httpx==0.29.0

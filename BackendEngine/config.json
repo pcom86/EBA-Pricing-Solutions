@@ -6,7 +6,8 @@
     "staging": null,
     "artifacts": "local_s3_bucket",
     "basis": "basis_snapshots",
-    "assumptions": "assumption_snapshots"
+    "assumptions": "assumption_snapshots",
+    "master_data": "../Frontend/BlazorTenderTool/shared/master-data"
   },
   "snapshots": {
     "basis": "basis_v2026_08",

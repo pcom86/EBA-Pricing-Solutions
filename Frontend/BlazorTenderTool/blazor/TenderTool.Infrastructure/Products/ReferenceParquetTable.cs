@@ -18,6 +18,11 @@ internal sealed class ReferenceParquetTable
             Mode = FileMode.Open, Access = FileAccess.Read, Share = FileShare.Read,
             Options = FileOptions.Asynchronous | FileOptions.SequentialScan
         });
+        return await ReadAsync(source, cancellationToken);
+    }
+
+    public static async Task<ReferenceParquetTable> ReadAsync(Stream source, CancellationToken cancellationToken)
+    {
         await using var reader = await ParquetReader.CreateAsync(source, cancellationToken: cancellationToken);
         var fields = reader.Schema.DataFields;
         var rows = new List<ReferenceParquetRow>();

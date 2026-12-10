@@ -19,11 +19,22 @@ public sealed class LocalOrbReferenceData : IOrbMasterReferenceData
 
     public IReadOnlyList<OrbOptionGroup> GetOptionGroups() => _groups;
 
-    public static async Task<LocalOrbReferenceData> LoadAsync(
+    public static Task<LocalOrbReferenceData> LoadAsync(
         string path, string contentRoot, CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(path);
-        var table = await ReferenceParquetTable.ReadAsync(Path.GetFullPath(path, contentRoot), cancellationToken);
+        return LoadAsync(new FileStream(path: Path.GetFullPath(path, contentRoot),
+            new FileStreamOptions
+            {
+                Mode = FileMode.Open, Access = FileAccess.Read, Share = FileShare.Read,
+                Options = FileOptions.Asynchronous | FileOptions.SequentialScan
+            }), cancellationToken);
+    }
+
+    public static async Task<LocalOrbReferenceData> LoadAsync(
+        Stream source, CancellationToken cancellationToken = default)
+    {
+        var table = await ReferenceParquetTable.ReadAsync(source, cancellationToken);
         // standards-allow: HARDCODED_LIST -- Parquet schema columns, not business values.
         table.RequireColumns(["record_type", "key", "group", "order", "value", "label", "section", "notes"]);
         var fields = table.Rows.Where(row => row.Required("record_type") == "field").Select(row =>

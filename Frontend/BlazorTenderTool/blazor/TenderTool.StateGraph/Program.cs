@@ -1,4 +1,3 @@
-using System.Text.Json;
 using Microsoft.Extensions.DependencyInjection;
 using TenderTool.Domain.Products;
 using TenderTool.Infrastructure.Products;
@@ -9,9 +8,18 @@ if (args.Length != 1)
 
 var nodes = ReachableStateGraph.DiscoverPersistenceRoot();
 var root = FindWebRoot();
-using var settings = JsonDocument.Parse(await File.ReadAllTextAsync(Path.Combine(root, "appsettings.json")));
-var files = settings.RootElement.GetProperty("ProductReferenceFiles").Deserialize<LocalProductReferenceFiles>()
-    ?? throw new InvalidDataException("Missing product reference files.");
+// This tool must run without the pricing API, so it reads master data directly.
+var categoryDir = Path.GetFullPath(
+    Path.Combine(root, "..", "..", "shared", "master-data", "category"));
+var files = new LocalProductReferenceFiles
+{
+    Fields = Path.Combine(categoryDir, "category_fields.parquet"),
+    DetailFields = Path.Combine(categoryDir, "category_detail_fields.parquet"),
+    Dropdowns = Path.Combine(categoryDir, "category_dropdowns.parquet"),
+    KeyedCaps = Path.Combine(categoryDir, "category_keyed_caps.parquet"),
+    CrossFieldRules = Path.Combine(categoryDir, "category_cross_field_rules.parquet"),
+    Defaults = Path.Combine(categoryDir, "field_defaults.parquet"),
+};
 var references = await LocalProductReferenceLoader.LoadAsync(files, root);
 using var provider = new ServiceCollection().AddLocalProducts(references).BuildServiceProvider();
 File.WriteAllText(args[0], StateGraphManifest.Render(nodes, provider.GetRequiredService<ProductRegistry>()));

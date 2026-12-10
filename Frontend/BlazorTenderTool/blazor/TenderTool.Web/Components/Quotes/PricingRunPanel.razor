@@ -1,0 +1,74 @@
+@using TenderTool.Infrastructure.PricingApi
+
+<section id="pricing-run" class="tt-panel tt-pricing-panel" aria-label="Pricing run">
+    <h2>Pricing run</h2>
+    <p>Send the active quote to the pricing engine and view the result summary.</p>
+    @if (!string.IsNullOrWhiteSpace(_apiStatus))
+    {
+        <p class="tt-feedback-status" role="status">@_apiStatus</p>
+    }
+    <button type="button" class="btn btn-primary" disabled="@_busy" @onclick="RunPricingAsync">
+        Run pricing
+    </button>
+    @if (!string.IsNullOrWhiteSpace(_status))
+    {
+        <p class="tt-feedback-status" role="status">@_status</p>
+    }
+    @if (_validation is not null)
+    {
+        <p class="tt-recovery-note">
+            Engine check: @(_validation.Valid ? "valid" : "invalid") —
+            products: @string.Join(", ", _validation.ActiveProducts).
+            Basis @_validation.BasisVersion, assumptions @_validation.AssumptionVersion.
+        </p>
+        @foreach (var warning in _validation.Warnings)
+        {
+            <div class="alert alert-warning" role="status">@warning</div>
+        }
+        @foreach (var error in _validation.Errors)
+        {
+            <div class="alert alert-danger" role="alert">@error</div>
+        }
+    }
+    @if (_summary is not null)
+    {
+        <section aria-label="Pricing result">
+            <h3>@_summary.SchemeName — @_summary.QuoteNumber</h3>
+            <p class="tt-recovery-note">
+                Calculated @_summary.CalculationDate · basis @_summary.BasisVersion ·
+                assumptions @_summary.AssumptionVersion
+            </p>
+            <table class="table table-sm">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Members</th>
+                        <th>Covered</th>
+                        <th>Annual premium</th>
+                        <th>Total cover</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var row in _summary.Products)
+                    {
+                        <tr>
+                            <td>@row.Product</td>
+                            <td>@row.Members</td>
+                            <td>@row.CoveredMembers</td>
+                            <td>@row.TotalAnnualPremium.ToString("N2")</td>
+                            <td>@row.TotalCover.ToString("N2")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            @foreach (var warning in _summary.Warnings)
+            {
+                <div class="alert alert-warning" role="status">@warning</div>
+            }
+        </section>
+    }
+    @if (_error is not null)
+    {
+        <div class="alert alert-danger" role="alert">@_error</div>
+    }
+</section>
