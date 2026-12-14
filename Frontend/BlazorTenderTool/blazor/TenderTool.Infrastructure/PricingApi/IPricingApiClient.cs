@@ -10,6 +10,27 @@ public interface IPricingApiClient
 {
     Task<bool> IsReadyAsync(CancellationToken cancellationToken = default);
 
+    Task<SchemeReferenceOptionsResponse> GetSchemeReferenceOptionsAsync(
+        CancellationToken cancellationToken = default);
+
+    Task<IReadOnlyList<string>> GetSchemeReferenceAssignmentsAsync(
+        string role,
+        string quoteType,
+        CancellationToken cancellationToken = default);
+
+    Task<IReadOnlyList<string>> GetSchemeSecondaryIndustriesAsync(
+        string primaryIndustry,
+        CancellationToken cancellationToken = default);
+
+    Task<IReadOnlyList<SchemeCommissionBandResponse>> GetSchemeCommissionBandsAsync(
+        string commissionScale,
+        string intermediary,
+        CancellationToken cancellationToken = default);
+
+    Task<SchemeReferenceImportResponse> ImportSchemeReferenceSnapshotAsync(
+        SchemeReferenceImportRequest request,
+        CancellationToken cancellationToken = default);
+
     Task<SnapshotsResponse> GetSnapshotsAsync(CancellationToken cancellationToken = default);
 
     Task<ProductsResponse> GetProductsAsync(CancellationToken cancellationToken = default);
@@ -50,5 +71,39 @@ public interface IPricingApiClient
         string product,
         int offset = 0,
         int limit = 200,
+        CancellationToken cancellationToken = default);
+
+    Task<AutosaveMetadataResponse> SaveAutosaveAsync(
+        AutosaveSaveRequest request,
+        CancellationToken cancellationToken = default);
+
+    Task<AutosaveListResponse> ListRecoverableAutosavesAsync(
+        CancellationToken cancellationToken = default);
+
+    Task<AutosaveSnapshotResponse> GetRecoverableAutosaveAsync(
+        Guid workspaceId,
+        long version,
+        CancellationToken cancellationToken = default);
+
+    Task ClearRecoverableAutosaveAsync(
+        Guid workspaceId,
+        long version,
+        CancellationToken cancellationToken = default);
+
+    Task ReleaseAutosaveAsync(
+        Guid workspaceId,
+        long version,
+        CancellationToken cancellationToken = default);
+
+    Task<LegacyAutosaveImportResponse> ImportLegacyAutosaveAsync(
+        LegacyAutosaveImportRequest request,
+        CancellationToken cancellationToken = default);
+
+    Task<bool> IsLegacyAutosaveMigrationCompleteAsync(
+        string sourceFingerprint,
+        CancellationToken cancellationToken = default);
+
+    Task CompleteLegacyAutosaveMigrationAsync(
+        string sourceFingerprint,
         CancellationToken cancellationToken = default);
 }

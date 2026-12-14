@@ -24,13 +24,13 @@ in the normal Playwright browser cache, not the repository.
 
 ## Isolation and troubleshooting
 
-Each test launches its own Release server on an operating-system-assigned
-loopback port, with a separate temporary application-data directory and
-autosave and reference databases. Browser contexts and member data are
-synthetic. The application reads the repository's normal reference files.
-The fixture does not connect to an existing server and filters inherited
-application configuration. It stops only the server it started and removes
-its temporary directory after the server exits.
+Each test launches its own FastAPI and Release Blazor servers on
+operating-system-assigned loopback ports, with a separate temporary
+application-data directory and autosave and reference databases. Browser
+contexts and member data are synthetic. The application reads the repository's
+normal reference files. The fixture does not connect to an existing server
+and filters inherited application configuration. It stops only the servers it
+started and removes its temporary directory after both servers exit.
 
 Tests fail on browser errors and report bounded server output on failure. If
 startup fails, check the Release build and the reported server output. If

@@ -74,7 +74,7 @@ internal sealed class EditorNavigationFixture : IAsyncDisposable
         }
         services.AddSingleton<ISchemeReferenceData>(new SchemeEditorReferenceData());
         services.AddSingleton(TimeProvider.System);
-        services.AddSingleton(new AutosaveDatabaseOptions { DatabasePath = "test" });
+        services.AddSingleton(new AutosaveClientOptions());
         services.AddSingleton<IJSRuntime>(javaScript);
         services.AddSingleton<NavigationManager>(navigation);
         services.AddSingleton<IAutosaveRepository>(repository);

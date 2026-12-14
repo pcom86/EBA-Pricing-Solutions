@@ -9,6 +9,7 @@ using TenderTool.Application.Schemes.Editing;
 using TenderTool.Domain.Schemes;
 using TenderTool.Domain.Validation;
 using TenderTool.Infrastructure.Persistence;
+using TenderTool.Infrastructure.PricingApi;
 using TenderTool.Web.Navigation;
 using DomainScheme = TenderTool.Domain.Schemes.Scheme;
 
@@ -19,7 +20,7 @@ public partial class Scheme : IAsyncDisposable
     [Inject] private SchemeEditor Editor { get; set; } = default!;
     [Inject] private QuoteService Quotes { get; set; } = default!;
     [Inject] private LocalAutosaveSession Autosave { get; set; } = default!;
-    [Inject] private AutosaveDatabaseOptions Settings { get; set; } = default!;
+    [Inject] private AutosaveClientOptions Settings { get; set; } = default!;
     [Inject] private ILogger<Scheme> Logger { get; set; } = default!;
     [Inject] private EditorNavigationGuard NavigationGuard { get; set; } = default!;
     [Inject] private EditorInputCommitter InputCommitter { get; set; } = default!;
@@ -169,7 +170,12 @@ public partial class Scheme : IAsyncDisposable
             _error = exception.Message;
             _saveStatus = "Invalid input has not been saved.";
         }
-        catch (Exception exception) when (exception is InvalidOperationException or DbException or IOException)
+        catch (Exception exception) when (
+            exception is InvalidOperationException
+                or DbException
+                or IOException
+                or HttpRequestException
+                or PricingApiException)
         {
             Logger.LogError(exception, "Scheme reference loading or editing failed.");
             _error = "Scheme could not be loaded or updated. Reload and retry. If reference data is unavailable, "

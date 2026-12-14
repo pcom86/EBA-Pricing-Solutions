@@ -1,8 +1,10 @@
 #nullable enable
 
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Configuration;
 using TenderTool.Application;
 using TenderTool.Application.Benefits;
+using TenderTool.Application.Persistence;
 using TenderTool.Application.Quotes;
 using TenderTool.Application.Progress;
 using TenderTool.Application.Schemes;
@@ -12,12 +14,13 @@ using TenderTool.Domain.Core;
 using TenderTool.Domain.Quotes;
 using TenderTool.Domain.Products;
 using TenderTool.Infrastructure;
+using TenderTool.Infrastructure.Persistence;
 using TenderTool.Infrastructure.Schemes;
-using TenderTool.Infrastructure.Schemes.Import;
 using TenderTool.Infrastructure.Schemes.Persistence;
 using TenderTool.Tests.Schemes;
 using TenderTool.Infrastructure.Progress;
 using TenderTool.Infrastructure.Products;
+using TenderTool.Infrastructure.PricingApi;
 using TenderTool.Tests.Progress;
 
 namespace TenderTool.Tests;
@@ -75,24 +78,51 @@ public sealed class DependencyInjectionTests
     }
 
     [Fact]
-    public void InfrastructureRegistersReferenceDataServicesAsScoped()
+    public void InfrastructureRegistersProgressServicesWithoutLocalReferenceDatabase()
     {
         var services = new ServiceCollection()
             .AddTenderToolInfrastructure();
 
-        AssertRegisteredScoped<ReferenceDataDbContext>(services);
-        AssertRegisteredScoped<
-            ISchemeReferenceData,
-            EfSchemeReferenceData>(services);
-        AssertRegisteredScoped<
-            ISchemeReferenceImporter,
-            EfSchemeReferenceImporter>(services);
         AssertRegisteredScoped<IProgressFileCodec, ProgressFileCodec>(services);
+        Assert.DoesNotContain(
+            services,
+            descriptor => descriptor.ServiceType == typeof(ReferenceDataDbContext));
+        Assert.DoesNotContain(
+            services,
+            descriptor => descriptor.ServiceType == typeof(ISchemeReferenceData));
+        Assert.DoesNotContain(
+            services,
+            descriptor => descriptor.ServiceType == typeof(ISchemeReferenceImporter));
         Assert.Contains(
             services,
             descriptor =>
                 descriptor.ServiceType == typeof(TimeProvider)
                 && descriptor.Lifetime == ServiceLifetime.Singleton);
+    }
+
+    [Fact]
+    public void PricingApiRegistersSchemeReferenceServicesThroughApiClient()
+    {
+        var configuration = new ConfigurationBuilder()
+            .AddInMemoryCollection(new Dictionary<string, string?>
+            {
+                ["PricingApi:BaseUrl"] = "http://localhost:8000",
+            })
+            .Build();
+        var services = new ServiceCollection()
+            .AddPricingApiClient(configuration);
+
+        AssertRegisteredScoped<ISchemeReferenceData, ApiSchemeReferenceData>(services);
+        AssertRegisteredScoped<ISchemeReferenceImporter, ApiSchemeReferenceImporter>(services);
+    }
+
+    [Fact]
+    public void AutosaveIsRegisteredThroughFastApi()
+    {
+        var services = new ServiceCollection()
+            .AddFastApiAutosave(new AutosaveClientOptions());
+
+        AssertRegisteredScoped<IAutosaveRepository, ApiAutosaveRepository>(services);
     }
 
     private static void AssertRegisteredScoped<TService>(

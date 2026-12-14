@@ -102,12 +102,12 @@ their Python paths and test counts predate the `pyside6/` move. For a new local
 reference database, from the repository root run:
 
 ```powershell
-python -m pip install -r pyside6\requirements.txt
+python -m pip install -r Frontend\BlazorTenderTool\pyside6\requirements.txt
 $work = Join-Path $env:LOCALAPPDATA 'TenderTool\developer-setup'
 New-Item -ItemType Directory -Force -Path $work | Out-Null
-python pyside6\tools\export_scheme_reference_data.py --output-dir $work
+python Frontend\BlazorTenderTool\pyside6\tools\export_scheme_reference_data.py --output-dir $work
 $reference = Join-Path $work 'reference-data.db'
-dotnet run --project dotnet\TenderTool.ReferenceBootstrap\TenderTool.ReferenceBootstrap.csproj -- `
+dotnet run --project Frontend\BlazorTenderTool\blazor\TenderTool.ReferenceBootstrap\TenderTool.ReferenceBootstrap.csproj -- `
     (Join-Path $work 'scheme_reference_data.json') `
     (Join-Path $work 'scheme_reference_data.sha256') `
     $reference 'Initial local development snapshot'
@@ -116,16 +116,38 @@ $env:TENDERTOOL_REFERENCE_DB = $reference
 
 Check each command for errors. The bootstrap requires a new, nonexistent database
 path and does not overwrite existing data. The handover describes configuration,
-verification and deployment limitations. Start the trusted-local-user application
-with .NET 8:
+verification and deployment limitations. Start FastAPI first in a separate
+PowerShell window, setting the same reference database path:
 
 ```powershell
+Set-Location .\BackendEngine
+$env:TENDERTOOL_REFERENCE_DB = $reference
+python -m uvicorn pricing_api:create_app --factory --host 127.0.0.1 --port 8000
+```
+
+In the Blazor PowerShell window, set the path there too and start the trusted-local-user
+application with .NET 8:
+
+```powershell
+Set-Location BackendEngine
+$reference = Join-Path $env:LOCALAPPDATA 'TenderTool\developer-setup\reference-data.db'
+$env:TENDERTOOL_REFERENCE_DB = $reference
+python -m uvicorn pricing_api:create_app --factory --host 127.0.0.1 --port 8000
+```
+
+In a second PowerShell window opened at the repository root, set the same path
+and start Blazor:
+
+```powershell
+$reference = Join-Path $env:LOCALAPPDATA 'TenderTool\developer-setup\reference-data.db'
+$env:TENDERTOOL_REFERENCE_DB = $reference
 $env:ASPNETCORE_ENVIRONMENT = "Development"
-dotnet run --no-launch-profile --project .\dotnet\TenderTool.Web\TenderTool.Web.csproj
+dotnet run --no-launch-profile --project Frontend\BlazorTenderTool\blazor\TenderTool.Web\TenderTool.Web.csproj
 ```
 
 Development enables the scoped static-asset mappings for this source-checkout
-command. The application is not a shared-server deployment.
+command. Blazor routes Scheme reference reads and imports through FastAPI; both
+processes must use the same SQLite file. The application is not a shared-server deployment.
 
 Open <http://127.0.0.1:5160/>. The application is restricted to a trusted local
 user. Scheme editing requires a migrated reference database and a published,

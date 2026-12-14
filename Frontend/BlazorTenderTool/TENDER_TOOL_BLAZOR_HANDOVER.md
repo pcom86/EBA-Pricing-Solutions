@@ -21,7 +21,7 @@ for actual verification and follow-ups.
 
 - `dotnet\TenderTool.Domain`: domain state, rules and calculations.
 - `dotnet\TenderTool.Application`: workflows, contracts and orchestration.
-- `dotnet\TenderTool.Infrastructure`: SQLite, Parquet, persistence and imports.
+- `dotnet\TenderTool.Infrastructure`: API clients, local persistence and import tooling.
 - `dotnet\TenderTool.Web`: interactive-server Blazor UI and loopback host.
 - `dotnet\TenderTool.ReferenceBootstrap`: explicit Scheme database bootstrap.
 - `dotnet\TenderTool.StateGraph`: persistence evidence tooling used by tests.
@@ -45,15 +45,15 @@ repository root. Use a private, writable local folder; it must not contain
 another user's or production data.
 
 ```powershell
-python -m pip install -r requirements.txt
-dotnet restore dotnet\TenderTool.sln
-dotnet build dotnet\TenderTool.sln -c Release
+python -m pip install -r Frontend\BlazorTenderTool\pyside6\requirements.txt
+dotnet restore Frontend\BlazorTenderTool\blazor\TenderTool.sln
+dotnet build Frontend\BlazorTenderTool\blazor\TenderTool.sln -c Release
 
 $work = Join-Path $env:LOCALAPPDATA 'TenderTool\developer-setup'
 New-Item -ItemType Directory -Force -Path $work | Out-Null
-python export_scheme_reference_data.py --output-dir $work
+python Frontend\BlazorTenderTool\pyside6\tools\export_scheme_reference_data.py --output-dir $work
 $reference = Join-Path $work 'reference-data.db'
-dotnet run --project dotnet\TenderTool.ReferenceBootstrap\TenderTool.ReferenceBootstrap.csproj -c Release --no-build -- `
+dotnet run --project Frontend\BlazorTenderTool\blazor\TenderTool.ReferenceBootstrap\TenderTool.ReferenceBootstrap.csproj -c Release --no-build -- `
     (Join-Path $work 'scheme_reference_data.json') `
     (Join-Path $work 'scheme_reference_data.sha256') `
     $reference 'Initial local development snapshot'
@@ -71,23 +71,41 @@ delete or overwrite a live database.
 
 ```powershell
 $env:TENDERTOOL_REFERENCE_DB = $reference
-$env:LocalAutosave__DatabasePath = Join-Path $work 'autosave.db'
 $env:LocalAutosave__ListenUrl = 'http://127.0.0.1:5160'
 $env:ASPNETCORE_ENVIRONMENT = 'Production'
-dotnet run --project dotnet\TenderTool.Web\TenderTool.Web.csproj -c Release --no-build --no-launch-profile
 ```
 
-Open the configured loopback URL. Scheme should show published reference-data
-version 1. Stop the process with Ctrl+C. `Development` is available for local
-debugging and uses `appsettings.Development.json` and launch profiles; Release
-is a build configuration, not an ASP.NET environment. Use the `Production`
-environment and `--no-launch-profile` for the Release command above.
+Start FastAPI first in a separate PowerShell window from `BackendEngine`, with
+the same reference database path:
 
 ```powershell
-dotnet test dotnet\TenderTool.sln -c Release
+$reference = Join-Path $env:LOCALAPPDATA 'TenderTool\developer-setup\reference-data.db'
+$env:TENDERTOOL_REFERENCE_DB = $reference
+Set-Location BackendEngine
+python -m uvicorn pricing_api:create_app --factory --host 127.0.0.1 --port 8000
+```
+
+Then run Blazor in the first PowerShell window. Blazor reads and imports Scheme
+reference data through the loopback FastAPI API; FastAPI and Blazor must point to
+the same `TENDERTOOL_REFERENCE_DB` file.
+
+```powershell
+dotnet run --project Frontend\BlazorTenderTool\blazor\TenderTool.Web\TenderTool.Web.csproj -c Release --no-build --no-launch-profile
+```
+
+Open the configured loopback URL. Scheme should show the published reference
+data version. Stop each process with Ctrl+C. `Development` is available for
+local debugging and uses `appsettings.Development.json` and launch profiles;
+Release is a build configuration, not an ASP.NET environment. Use the
+`Production` environment and `--no-launch-profile` for the Release command above.
+
+```powershell
+dotnet test Frontend\BlazorTenderTool\blazor\TenderTool.sln -c Release
+Set-Location Frontend\BlazorTenderTool
 python -m tests.run_tests
+Set-Location ..\..
 python .migration\tools\code_standards.py --baseline --changed-since d560fa1
-dotnet test dotnet\TenderTool.Tests\TenderTool.Tests.csproj -c Release --no-build --filter 'FullyQualifiedName~SemanticClosureTests|FullyQualifiedName~ProductMatrix|FullyQualifiedName~Ctr|FullyQualifiedName~Validation|FullyQualifiedName~Compatib'
+dotnet test Frontend\BlazorTenderTool\blazor\TenderTool.Tests\TenderTool.Tests.csproj -c Release --no-build --filter 'FullyQualifiedName~SemanticClosureTests|FullyQualifiedName~ProductMatrix|FullyQualifiedName~Ctr|FullyQualifiedName~Validation|FullyQualifiedName~Compatib'
 ```
 
 The full .NET suite includes the Python-to-EF reference equivalence test and
@@ -98,29 +116,32 @@ run layout; a standalone published deployment has not been validated.
 
 `export_scheme_reference_data.py` reads the existing Python/Parquet master
 data, cross-checks the legacy lookups, and emits deterministic schema-version-1
-JSON, a SHA-256 sidecar and a legacy lookup oracle. The importer validates
-normalization, relationships and schema, and stores the snapshot, version and
-audit provenance in SQLite. The bootstrap uses the two existing EF migrations:
-`InitialReferenceData` and `AddReferenceDataProvenance`. The application reads
-active rows and the latest published version; it does not administer reference
-data or automatically migrate/import the database on startup.
+JSON, a SHA-256 sidecar and a legacy lookup oracle. The standalone bootstrap
+validates normalization, relationships and schema, applies the EF migrations,
+and transactionally publishes the initial snapshot and audit provenance.
+During normal operation, FastAPI owns Scheme reference-data reads and the
+loopback-only, checksum/idempotency-guarded import endpoint. Blazor does not
+open this SQLite database directly. The API does not automatically migrate or
+initialize the database on startup.
 
 `TENDERTOOL_REFERENCE_DB` selects the SQLite file. Without it, the default is
 `%LOCALAPPDATA%\TenderTool\reference-data.db`; do not assume that a pre-existing
-developer database exists. The provider can create an empty SQLite file when
-the target is missing, but Scheme loading fails if its schema, settings or
-published version are absent. An older incompatible schema can fail queries;
-there is no automatic source-freshness or migration-version check. Verify the
-version shown in Scheme and run `SchemeReferenceImportEquivalenceTests` to
-compare all supported options and lookups against Python.
+developer database exists. Set the variable in both the FastAPI and Blazor
+process environments so they share the same file. FastAPI does not create an
+empty file or schema; it reports unavailable reference data if the database,
+settings or published version is absent. An older incompatible schema can
+fail queries; there is no automatic source-freshness or migration-version
+check. Verify the version shown in Scheme and run
+`SchemeReferenceImportEquivalenceTests` to compare supported lookups against
+the legacy data.
 
 For a new snapshot, run the exporter and bootstrap into a **new** database,
-verify parity, then stop the application and switch the configured path after
+verify parity, then stop both processes and switch the configured path after
 the snapshot has been approved. Preserve the old database and its SQLite WAL
-state using an appropriate SQLite-consistent backup. The underlying importer
-accepts a repeated identical checksum, but rejects a different source after
-publication; the bootstrap command deliberately only creates new databases.
-No live reference-data administration workflow is provided.
+state using an appropriate SQLite-consistent backup. The importer accepts a
+repeated identical checksum, but rejects a different source after publication;
+the bootstrap command deliberately only creates new databases. No Scheme
+administration UI is provided.
 
 Product and ORB references are separate tracked Parquet files configured by
 `ProductReferenceFiles` and `OrbReferenceFile` in `appsettings.json`; their
@@ -131,13 +152,25 @@ platform-appropriate overrides and independent validation.
 
 ## Autosave and persistence
 
-`LocalAutosave__DatabasePath` overrides the default
-`%LOCALAPPDATA%\TenderTool\autosave.db`. Startup creates its parent directory
-and schema. The process needs read/write/create access to the directory,
-including SQLite WAL and shared-memory files. The defaults are 30-day
-retention, two-minute leases and a 30-second periodic interval; editor
-operations also save. Expired, unleased snapshots are pruned on save/list.
-Retention and leases are operational recovery, not a backup policy.
+FastAPI owns autosave persistence in
+`%LOCALAPPDATA%\TenderTool\api-autosaves.sqlite3`; set
+`GAP_AUTOSAVE_DATABASE_PATH` to override it. The API also accepts
+`GAP_AUTOSAVE_RETENTION_DAYS` (default 30),
+`GAP_AUTOSAVE_LEASE_SECONDS` (default 120), and
+`GAP_AUTOSAVE_MAX_SNAPSHOT_BYTES` (default 64 MiB). Run FastAPI on loopback
+before Blazor; autosave requests are accepted only from loopback clients, and
+Blazor rejects a non-loopback `PricingApi:BaseUrl`.
+
+On startup, Blazor checks the configured legacy `LocalAutosave:DatabasePath`
+(or the old `%LOCALAPPDATA%\TenderTool\autosave.db` default) read-only. If it
+exists, rows are fingerprinted and imported idempotently; FastAPI records
+completion only after the source remains unchanged. The original database is
+never modified or deleted. Stop any older Blazor instance before migration.
+An import conflict, unavailable API, or changed source prevents Blazor startup
+and requires resolving the reported issue before retrying. The periodic save
+interval remains 30 seconds; editor operations also save. Expired, unleased
+snapshots are pruned on save/list. Retention and leases are operational
+recovery, not a backup policy.
 
 Quotes > Local recovery lists unleased snapshots. **Recover copy** persists the
 candidate before replacing the current tender and retains the original

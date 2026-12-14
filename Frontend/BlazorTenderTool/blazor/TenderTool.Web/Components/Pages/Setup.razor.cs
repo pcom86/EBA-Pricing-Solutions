@@ -47,6 +47,7 @@ public partial class Setup : IAsyncDisposable
     private bool _saveFailed;
     private string? _error;
     private string _saveStatus = "Setup changes have not been saved from this page yet.";
+    private long _operationSequence;
     private int MaximumCategories => Constants.MAX_CATEGORIES;
 
     protected override void OnInitialized()
@@ -241,21 +242,34 @@ public partial class Setup : IAsyncDisposable
 
     private Task RunAsync(Func<Task> action)
     {
-        if (_busy || _stop.IsCancellationRequested)
+        if (_stop.IsCancellationRequested)
         {
             return Task.CompletedTask;
         }
 
+        var previous = _operation;
+        var operationSequence = ++_operationSequence;
         _busy = true;
-        _error = null;
-        return _operation = RunOperationAsync(action);
+        return _operation = RunOperationAsync(previous, action, operationSequence);
     }
 
-    private async Task RunOperationAsync(Func<Task> action)
+    private async Task RunOperationAsync(
+        Task? previous,
+        Func<Task> action,
+        long operationSequence)
     {
         try
         {
-            await action();
+            if (previous is not null)
+            {
+                await previous;
+            }
+
+            if (!_stop.IsCancellationRequested)
+            {
+                _error = null;
+                await action();
+            }
         }
         catch (Exception exception) when (
             exception is AutosaveException or DbException or IOException or InvalidOperationException)
@@ -270,7 +284,10 @@ public partial class Setup : IAsyncDisposable
         }
         finally
         {
-            _busy = false;
+            if (operationSequence == _operationSequence)
+            {
+                _busy = false;
+            }
         }
     }
 

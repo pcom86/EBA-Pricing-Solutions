@@ -13,7 +13,7 @@ public partial class Quotes : IAsyncDisposable
     [Inject] private QuoteService QuoteService { get; set; } = default!;
     [Inject] private LocalAutosaveSession Autosave { get; set; } = default!;
     [Inject] private IAutosaveRepository Repository { get; set; } = default!;
-    [Inject] private AutosaveDatabaseOptions Options { get; set; } = default!;
+    [Inject] private AutosaveClientOptions Options { get; set; } = default!;
     [Inject] private ILogger<Quotes> Logger { get; set; } = default!;
     [Inject] private ShellStateNotifier ShellState { get; set; } = default!;
 

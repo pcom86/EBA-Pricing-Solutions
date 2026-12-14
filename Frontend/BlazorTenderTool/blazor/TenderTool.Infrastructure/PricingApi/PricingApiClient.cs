@@ -22,6 +22,46 @@ public sealed class PricingApiClient(HttpClient http, PricingApiOptions options)
         return ready?.Ready ?? false;
     }
 
+    public Task<SchemeReferenceOptionsResponse> GetSchemeReferenceOptionsAsync(
+        CancellationToken cancellationToken = default) =>
+        GetRequiredAsync<SchemeReferenceOptionsResponse>(
+            "api/v1/scheme-reference/options", cancellationToken);
+
+    public Task<IReadOnlyList<string>> GetSchemeReferenceAssignmentsAsync(
+        string role,
+        string quoteType,
+        CancellationToken cancellationToken = default) =>
+        GetRequiredAsync<IReadOnlyList<string>>(
+            "api/v1/scheme-reference/assignments"
+            + $"?role={Uri.EscapeDataString(role)}"
+            + $"&quote_type={Uri.EscapeDataString(quoteType)}",
+            cancellationToken);
+
+    public Task<IReadOnlyList<string>> GetSchemeSecondaryIndustriesAsync(
+        string primaryIndustry,
+        CancellationToken cancellationToken = default) =>
+        GetRequiredAsync<IReadOnlyList<string>>(
+            "api/v1/scheme-reference/secondary-industries"
+            + $"?primary_industry={Uri.EscapeDataString(primaryIndustry)}",
+            cancellationToken);
+
+    public Task<IReadOnlyList<SchemeCommissionBandResponse>>
+        GetSchemeCommissionBandsAsync(
+            string commissionScale,
+            string intermediary,
+            CancellationToken cancellationToken = default) =>
+        GetRequiredAsync<IReadOnlyList<SchemeCommissionBandResponse>>(
+            "api/v1/scheme-reference/commission-bands"
+            + $"?commission_scale={Uri.EscapeDataString(commissionScale)}"
+            + $"&intermediary={Uri.EscapeDataString(intermediary)}",
+            cancellationToken);
+
+    public Task<SchemeReferenceImportResponse> ImportSchemeReferenceSnapshotAsync(
+        SchemeReferenceImportRequest request,
+        CancellationToken cancellationToken = default) =>
+        PostRequiredAsync<SchemeReferenceImportRequest, SchemeReferenceImportResponse>(
+            "api/v1/scheme-reference/import", request, cancellationToken);
+
     public Task<SnapshotsResponse> GetSnapshotsAsync(CancellationToken cancellationToken = default) =>
         GetRequiredAsync<SnapshotsResponse>("api/v1/snapshots", cancellationToken);
 
@@ -116,10 +156,97 @@ public sealed class PricingApiClient(HttpClient http, PricingApiOptions options)
             $"?product={Uri.EscapeDataString(product)}&offset={offset}&limit={limit}",
             cancellationToken);
 
+    public Task<AutosaveMetadataResponse> SaveAutosaveAsync(
+        AutosaveSaveRequest request,
+        CancellationToken cancellationToken = default) =>
+        PostRequiredAsync<AutosaveSaveRequest, AutosaveMetadataResponse>(
+            "api/v1/autosaves", request, cancellationToken);
+
+    public Task<AutosaveListResponse> ListRecoverableAutosavesAsync(
+        CancellationToken cancellationToken = default) =>
+        GetRequiredAsync<AutosaveListResponse>(
+            "api/v1/autosaves/recoverable", cancellationToken);
+
+    public Task<AutosaveSnapshotResponse> GetRecoverableAutosaveAsync(
+        Guid workspaceId,
+        long version,
+        CancellationToken cancellationToken = default) =>
+        GetRequiredAsync<AutosaveSnapshotResponse>(
+            $"api/v1/autosaves/{workspaceId:D}?version={version}", cancellationToken);
+
+    public Task ClearRecoverableAutosaveAsync(
+        Guid workspaceId,
+        long version,
+        CancellationToken cancellationToken = default) =>
+        SendNoContentAsync(
+            HttpMethod.Delete,
+            $"api/v1/autosaves/{workspaceId:D}?version={version}",
+            cancellationToken);
+
+    public Task ReleaseAutosaveAsync(
+        Guid workspaceId,
+        long version,
+        CancellationToken cancellationToken = default) =>
+        PostNoContentAsync(
+            $"api/v1/autosaves/{workspaceId:D}/release",
+            new AutosaveReleaseRequest(version),
+            cancellationToken);
+
+    public Task<LegacyAutosaveImportResponse> ImportLegacyAutosaveAsync(
+        LegacyAutosaveImportRequest request,
+        CancellationToken cancellationToken = default) =>
+        PostRequiredAsync<LegacyAutosaveImportRequest, LegacyAutosaveImportResponse>(
+            "api/v1/autosaves/legacy/import", request, cancellationToken);
+
+    public async Task<bool> IsLegacyAutosaveMigrationCompleteAsync(
+        string sourceFingerprint,
+        CancellationToken cancellationToken = default)
+    {
+        var response = await GetRequiredAsync<AutosaveMigrationResponse>(
+            $"api/v1/autosaves/legacy-migrations/{Uri.EscapeDataString(sourceFingerprint)}",
+            cancellationToken).ConfigureAwait(false);
+        return response.Completed;
+    }
+
+    public Task CompleteLegacyAutosaveMigrationAsync(
+        string sourceFingerprint,
+        CancellationToken cancellationToken = default) =>
+        SendNoContentAsync(
+            HttpMethod.Post,
+            $"api/v1/autosaves/legacy-migrations/{Uri.EscapeDataString(sourceFingerprint)}/complete",
+            cancellationToken);
+
     private async Task<T> GetRequiredAsync<T>(string path, CancellationToken cancellationToken)
     {
         using var response = await _http.GetAsync(path, cancellationToken).ConfigureAwait(false);
         return await ReadRequiredAsync<T>(response, cancellationToken).ConfigureAwait(false);
+    }
+
+    private Task PostNoContentAsync<TRequest>(
+        string path,
+        TRequest body,
+        CancellationToken cancellationToken) =>
+        SendNoContentAsync(
+            HttpMethod.Post,
+            path,
+            cancellationToken,
+            JsonContent.Create(body, options: JsonOptions));
+
+    private async Task SendNoContentAsync(
+        HttpMethod method,
+        string path,
+        CancellationToken cancellationToken,
+        HttpContent? content = null)
+    {
+        using (content)
+        using (var request = new HttpRequestMessage(method, path) { Content = content })
+        using (var response = await _http.SendAsync(request, cancellationToken).ConfigureAwait(false))
+        {
+            if (!response.IsSuccessStatusCode)
+            {
+                await ThrowApiErrorAsync(response, cancellationToken).ConfigureAwait(false);
+            }
+        }
     }
 
     private async Task<TResponse> PostRequiredAsync<TRequest, TResponse>(
@@ -137,8 +264,8 @@ public sealed class PricingApiClient(HttpClient http, PricingApiOptions options)
         string path,
         CancellationToken cancellationToken)
     {
-        using var response = await _http.SendAsync(
-            new HttpRequestMessage(method, path), cancellationToken).ConfigureAwait(false);
+        using var request = new HttpRequestMessage(method, path);
+        using var response = await _http.SendAsync(request, cancellationToken).ConfigureAwait(false);
         if (!response.IsSuccessStatusCode)
         {
             await ThrowApiErrorAsync(response, cancellationToken).ConfigureAwait(false);

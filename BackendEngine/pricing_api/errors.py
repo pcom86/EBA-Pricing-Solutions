@@ -23,8 +23,10 @@ class ApiError(Exception):
 
 def envelope(code: str, message: str,
              details: dict[str, Any] | None = None) -> dict[str, Any]:
-    return {"error": {"code": code, "message": message,
-                      "details": details or None}}
+    error: dict[str, Any] = {"code": code, "message": message}
+    if details:
+        error["details"] = details
+    return {"error": error}
 
 
 def not_found(message: str = "Resource not found") -> ApiError:

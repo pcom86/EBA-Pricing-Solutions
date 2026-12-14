@@ -3,13 +3,15 @@ from __future__ import annotations
 import pytest
 from fastapi.testclient import TestClient
 from pricing_api import create_app
+from pricing_api.errors import envelope
 
 pytestmark = pytest.mark.unit
 
 
 @pytest.fixture(scope="module")
-def client():
-    with TestClient(create_app()) as test_client:
+def client(tmp_path_factory):
+    database_path = tmp_path_factory.mktemp("pricing-api") / "autosaves.sqlite3"
+    with TestClient(create_app(autosave_database_path=database_path)) as test_client:
         yield test_client
 
 
@@ -17,6 +19,12 @@ def test_live(client: TestClient):
     response = client.get("/health/live")
     assert response.status_code == 200
     assert response.json() == {"status": "ok"}
+
+
+def test_root_redirects_to_api_docs(client: TestClient):
+    response = client.get("/", follow_redirects=False)
+    assert response.status_code == 307
+    assert response.headers["location"] == "/docs"
 
 
 def test_ready(client: TestClient):
@@ -64,6 +72,22 @@ def test_validate_requires_exactly_one_input(client: TestClient):
 def test_unknown_job_is_404(client: TestClient):
     response = client.get("/api/v1/jobs/does-not-exist")
     assert response.status_code == 404
+    assert response.json() == {
+        "error": {
+            "code": "ARTIFACT_NOT_FOUND",
+            "message": "No job with id does-not-exist",
+        }
+    }
+
+
+def test_error_envelope_includes_nonempty_details():
+    assert envelope("INVALID_INPUT", "Bad value", {"field": "name"}) == {
+        "error": {
+            "code": "INVALID_INPUT",
+            "message": "Bad value",
+            "details": {"field": "name"},
+        }
+    }
 
 
 def test_reference_datasets_lists_groups(client: TestClient):

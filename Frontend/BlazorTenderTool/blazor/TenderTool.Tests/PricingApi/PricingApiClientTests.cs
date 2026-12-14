@@ -3,7 +3,10 @@
 using System.Net;
 using System.Text;
 using System.Text.Json;
+using TenderTool.Application.Schemes;
+using TenderTool.Application.Schemes.Import;
 using TenderTool.Infrastructure.PricingApi;
+using TenderTool.Infrastructure.Schemes;
 
 namespace TenderTool.Tests.PricingApi;
 
@@ -44,6 +47,21 @@ public sealed class PricingApiClientTests
     }
 
     [Fact]
+    public void Bootstrap_client_uses_shared_api_configuration()
+    {
+        var options = new PricingApiOptions
+        {
+            BaseUrl = "http://localhost:8000",
+            TimeoutSeconds = 37,
+        };
+
+        using var http = PricingApiHttpClient.Create(options);
+
+        Assert.Equal(new Uri(options.BaseUrl), http.BaseAddress);
+        Assert.Equal(TimeSpan.FromSeconds(37), http.Timeout);
+    }
+
+    [Fact]
     public async Task GetJobAsync_deserializes_job_status()
     {
         var client = CreateClient(_ => Json(new
@@ -61,6 +79,161 @@ public sealed class PricingApiClientTests
         Assert.Equal("running", status.Status);
         Assert.Equal("pricing", status.Phase);
         Assert.Null(status.ResultId);
+    }
+
+    [Fact]
+    public async Task GetSchemeReferenceOptionsAsync_deserializes_reference_contract()
+    {
+        var client = CreateClient(_ => Json(new
+        {
+            quote_types = new[]
+            {
+                new
+                {
+                    id = "c907b8d2-8e61-4d51-88ef-20c4df361909",
+                    list = "QuoteType",
+                    value = "Plan",
+                    display_order = 1,
+                    is_active = true,
+                    concurrency_token = "token",
+                },
+            },
+            quote_groups = Array.Empty<object>(),
+            quote_numbers = new[] { 1, 2 },
+            intermediaries = Array.Empty<object>(),
+            branches = Array.Empty<object>(),
+            commission_scales = Array.Empty<object>(),
+            premium_frequencies = Array.Empty<object>(),
+            fee_structures = Array.Empty<object>(),
+            industries = Array.Empty<object>(),
+            regions = Array.Empty<object>(),
+            salary_definitions = Array.Empty<object>(),
+            effective_data_minimum_date = "2022-01-01",
+            calculation_minimum_date = "2022-02-01",
+            commencement_minimum_date = "2022-03-01",
+            version = new
+            {
+                version = 1,
+                published_at = "2026-01-02T03:04:05+00:00",
+                published_by = "admin",
+                change_reason = "Bootstrap",
+            },
+        }));
+
+        var result = await client.GetSchemeReferenceOptionsAsync();
+
+        Assert.Equal("Plan", Assert.Single(result.QuoteTypes).Value);
+        Assert.Equal(SchemeReferenceList.QuoteType, result.QuoteTypes[0].List);
+        Assert.Equal(new DateOnly(2022, 1, 1), result.EffectiveDataMinimumDate);
+        Assert.Equal(1, result.Version.Version);
+    }
+
+    [Fact]
+    public async Task SchemeReferenceAssignments_escape_query_values()
+    {
+        HttpRequestMessage? captured = null;
+        var client = CreateClient(request =>
+        {
+            captured = request;
+            return Json(new[] { "Alice" });
+        });
+
+        var result = await client.GetSchemeReferenceAssignmentsAsync(
+            "DOER", "Plan & Group");
+
+        Assert.Equal(new[] { "Alice" }, result);
+        Assert.Contains("role=DOER", captured!.RequestUri!.Query);
+        Assert.Contains("quote_type=Plan%20%26%20Group", captured.RequestUri.Query);
+    }
+
+    [Fact]
+    public async Task GetSchemeCommissionBandsAsync_accepts_decimal_strings_without_precision_loss()
+    {
+        var client = CreateClient(_ => Json(new[]
+        {
+            new
+            {
+                id = "c907b8d2-8e61-4d51-88ef-20c4df361909",
+                commission_scale = "Standard",
+                intermediary = "Broker A",
+                band_number = 1,
+                rate = "0.123456789012345678",
+                threshold = "1000.25",
+                is_active = true,
+                concurrency_token = "token",
+            },
+        }));
+
+        var band = Assert.Single(await client.GetSchemeCommissionBandsAsync(
+            "Standard", "Broker A"));
+
+        Assert.Equal(0.123456789012345678m, band.Rate);
+        Assert.Equal(1000.25m, band.Threshold);
+    }
+
+    [Fact]
+    public async Task ImportSchemeReferenceSnapshotAsync_sends_camel_case_snapshot()
+    {
+        HttpRequestMessage? captured = null;
+        var client = CreateClient(request =>
+        {
+            captured = request;
+            return Json(new
+            {
+                outcome = "Published",
+                version = 1,
+                source_checksum = new string('a', 64),
+            });
+        });
+        var snapshot = new ValidatedSchemeReferenceSnapshot(
+            "LegacyParquet",
+            "source.xlsx",
+            1,
+            new DateOnly(2022, 1, 1),
+            new DateOnly(2022, 1, 1),
+            new DateOnly(2022, 1, 1),
+            Array.Empty<ValidatedSchemeOption>(),
+            Array.Empty<ValidatedDoerCheckerAssignment>(),
+            Array.Empty<ValidatedSecondaryIndustry>(),
+            Array.Empty<ValidatedCommissionBand>());
+
+        var result = await client.ImportSchemeReferenceSnapshotAsync(
+            new SchemeReferenceImportRequest(
+                snapshot, new string('a', 64), "admin", "Bootstrap"));
+
+        Assert.Equal("Published", result.Outcome);
+        var body = await captured!.Content!.ReadAsStringAsync();
+        Assert.Contains("\"sourceType\":\"LegacyParquet\"", body);
+        Assert.Contains("\"effectiveDataMinimumDate\":\"2022-01-01\"", body);
+    }
+
+    [Fact]
+    public async Task ApiSchemeReferenceImporter_maps_published_outcome()
+    {
+        var checksum = new string('a', 64);
+        var client = CreateClient(_ => Json(new
+        {
+            outcome = "Published",
+            version = 1,
+            source_checksum = checksum,
+        }));
+        var snapshot = new ValidatedSchemeReferenceSnapshot(
+            "LegacyParquet",
+            "source.xlsx",
+            1,
+            new DateOnly(2022, 1, 1),
+            new DateOnly(2022, 1, 1),
+            new DateOnly(2022, 1, 1),
+            Array.Empty<ValidatedSchemeOption>(),
+            Array.Empty<ValidatedDoerCheckerAssignment>(),
+            Array.Empty<ValidatedSecondaryIndustry>(),
+            Array.Empty<ValidatedCommissionBand>());
+
+        var result = await new ApiSchemeReferenceImporter(client).ImportAsync(
+            snapshot, checksum, "admin", "Bootstrap");
+
+        Assert.Equal(ReferenceDataImportOutcome.Published, result.Outcome);
+        Assert.Equal(checksum, result.SourceChecksum);
     }
 
     [Fact]

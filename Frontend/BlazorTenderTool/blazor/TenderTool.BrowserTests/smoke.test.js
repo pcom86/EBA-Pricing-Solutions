@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { spawn, spawnSync } from "node:child_process";
+import { existsSync } from "node:fs";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -8,11 +9,15 @@ import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
+const repositoryRoot = path.resolve(here, "../../../../");
 const webRoot = path.resolve(here, "../TenderTool.Web");
+const apiRoot = path.join(repositoryRoot, "BackendEngine");
+const pythonVenv = path.join(repositoryRoot, ".venv", "Scripts", "python.exe");
+const python = process.env.PYTHON || (existsSync(pythonVenv) ? pythonVenv : "python");
 const webDll = path.join(webRoot, "bin", "Release", "net8.0", "TenderTool.Web.dll");
 
-function isolatedEnvironment(work) {
-  const allowed = /^(PATH|PATHEXT|SYSTEMROOT|WINDIR|COMSPEC|DOTNET_ROOT|DOTNET_ROOT\(X86\))$/i;
+function isolatedEnvironment(work, apiOrigin) {
+  const allowed = /^(PATH|PATHEXT|SYSTEMROOT|WINDIR|COMSPEC|DOTNET_ROOT|DOTNET_ROOT\(X86\)|PROCESSOR_ARCHITECTURE|PROCESSOR_ARCHITEW6432|PROCESSOR_IDENTIFIER|NUMBER_OF_PROCESSORS)$/i;
   const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => allowed.test(key)));
   return {
     ...env,
@@ -26,8 +31,37 @@ function isolatedEnvironment(work) {
     ASPNETCORE_ENVIRONMENT: "Development",
     LocalAutosave__ListenUrl: "http://127.0.0.1:0",
     LocalAutosave__DatabasePath: path.join(work, "autosave.db"),
-    TENDERTOOL_REFERENCE_DB: path.join(work, "reference.db")
+    TENDERTOOL_REFERENCE_DB: path.join(work, "reference.db"),
+    GAP_AUTOSAVE_DATABASE_PATH: path.join(work, "api-autosaves.sqlite3"),
+    ...(apiOrigin ? { PricingApi__BaseUrl: apiOrigin } : {})
   };
+}
+
+function waitForApiServer(server, diagnostics) {
+  return new Promise((resolve, reject) => {
+    let settled = false;
+    const timer = setTimeout(() => finish(new Error("FastAPI startup timed out")), 60000);
+    const onError = error => finish(error);
+    const onExit = code => finish(new Error(`FastAPI exited during startup (${code})`));
+    const read = chunk => {
+      diagnostics.api = (diagnostics.api + chunk.toString()).slice(-16000);
+      const match = diagnostics.api.match(/Uvicorn running on (http:\/\/127\.0\.0\.1:\d+)/);
+      if (match) finish(null, match[1]);
+    };
+    function finish(error, origin) {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      server.removeListener("error", onError);
+      server.removeListener("exit", onExit);
+      if (error) reject(error);
+      else resolve(origin);
+    }
+    server.once("error", onError);
+    server.once("exit", onExit);
+    server.stdout.on("data", read);
+    server.stderr.on("data", read);
+  });
 }
 
 function waitForServer(server, diagnostics) {
@@ -79,14 +113,16 @@ async function stopServer(server) {
 
 async function isolatedTest(t, run, { schemeReference = false } = {}) {
   const work = await mkdtemp(path.join(tmpdir(), "tender-tool-browser-"));
-  const diagnostics = { server: "", browser: [] };
+  const diagnostics = { api: "", server: "", browser: [] };
+  let apiServer;
   let server;
   let browser;
+  let apiStopped = false;
   let serverStopped = false;
   try {
     if (schemeReference) {
       const exporter = path.resolve(here, "../../pyside6/tools/export_scheme_reference_data.py");
-      const snapshot = spawnSync("python", [exporter, "--output-dir", work], { encoding: "utf8" });
+      const snapshot = spawnSync(python, [exporter, "--output-dir", work], { encoding: "utf8" });
       if (snapshot.status !== 0) throw new Error(`Reference export failed: ${snapshot.stderr}`);
       const bootstrap = path.resolve(here, "../TenderTool.ReferenceBootstrap/bin/Release/net8.0/TenderTool.ReferenceBootstrap.dll");
       const result = spawnSync("dotnet", [bootstrap, path.join(work, "scheme_reference_data.json"),
@@ -94,9 +130,18 @@ async function isolatedTest(t, run, { schemeReference = false } = {}) {
         "Synthetic browser test"], { encoding: "utf8" });
       if (result.status !== 0) throw new Error(`Reference bootstrap failed: ${result.stderr}`);
     }
+    apiServer = spawn(python, [
+      "-m", "uvicorn", "pricing_api:create_app", "--factory",
+      "--host", "127.0.0.1", "--port", "0"
+    ], {
+      cwd: apiRoot,
+      env: isolatedEnvironment(work),
+      stdio: ["ignore", "pipe", "pipe"]
+    });
+    const apiOrigin = await waitForApiServer(apiServer, diagnostics);
     server = spawn("dotnet", [webDll], {
       cwd: webRoot,
-      env: isolatedEnvironment(work),
+      env: isolatedEnvironment(work, apiOrigin),
       stdio: ["ignore", "pipe", "pipe"]
     });
     const origin = await waitForServer(server, diagnostics);
@@ -107,13 +152,17 @@ async function isolatedTest(t, run, { schemeReference = false } = {}) {
     await run({ page, origin, work, diagnostics });
     assert.deepEqual(diagnostics.browser, [], "Unexpected browser errors");
   } catch (error) {
-    t.diagnostic(`Server output:\n${diagnostics.server}\nBrowser errors:\n${diagnostics.browser.join("\n")}`);
+    t.diagnostic(
+      `FastAPI output:\n${diagnostics.api}\nBlazor output:\n${diagnostics.server}`
+      + `\nBrowser errors:\n${diagnostics.browser.join("\n")}`
+    );
     throw error;
   } finally {
     const errors = [];
     try { if (browser) await browser.close(); } catch (error) { errors.push(error); }
     try { await stopServer(server); serverStopped = true; } catch (error) { errors.push(error); }
-    if (serverStopped) {
+    try { await stopServer(apiServer); apiStopped = true; } catch (error) { errors.push(error); }
+    if (serverStopped && apiStopped) {
       try { await rm(work, { recursive: true, force: true }); } catch (error) { errors.push(error); }
     }
     if (errors.length) throw new AggregateError(errors, `Cleanup failed; temporary directory: ${work}`);

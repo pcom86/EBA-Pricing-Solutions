@@ -2,6 +2,9 @@
 
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using TenderTool.Application.Schemes;
+using TenderTool.Application.Schemes.Import;
+using TenderTool.Infrastructure.Schemes;
 
 namespace TenderTool.Infrastructure.PricingApi;
 
@@ -18,10 +21,9 @@ public static class PricingApiDependencyInjection
         options.Validate();
         services.AddSingleton(options);
         services.AddHttpClient<IPricingApiClient, PricingApiClient>(client =>
-        {
-            client.BaseAddress = new Uri(options.BaseUrl, UriKind.Absolute);
-            client.Timeout = TimeSpan.FromSeconds(options.TimeoutSeconds);
-        });
+            PricingApiHttpClient.Configure(client, options));
+        services.AddScoped<ISchemeReferenceData, ApiSchemeReferenceData>();
+        services.AddScoped<ISchemeReferenceImporter, ApiSchemeReferenceImporter>();
         return services;
     }
 }
