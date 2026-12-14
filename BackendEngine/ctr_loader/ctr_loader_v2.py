@@ -5,7 +5,7 @@ import logging
 import math
 import time
 from dataclasses import dataclass, replace
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import polars as pl
@@ -309,7 +309,7 @@ _CATEGORY_SPLIT_SHEET_ORDER = ("gla", "gip", "tip", "fc")
 _CATEGORY_SPLIT_ROW_OFFSETS = (0, 1, 2, 3)
 
 
-def _read_product_options(ws) -> tuple[dict[str, bool], dict[str, str]]:
+def _read_product_options(ws) -> dict[str, bool]:
     express: dict[str, bool] = {}
     for i, pkey in enumerate(_PRODUCT_OPTION_ORDER):
         row = _PRODUCT_OPT_START_ROW + i
@@ -713,8 +713,8 @@ def _read_max_cover_caps(
     scheme: SchemeRecord,
     products: tuple[str, ...],
     active_categories: dict[str, tuple[int, ...]] | None = None,
-) -> dict[str, dict[int, float]]:
-    caps: dict[str, dict[int, float]] = {}
+) -> dict[str, dict[int, float | None]]:
+    caps: dict[str, dict[int, float | None]] = {}
 
     for pkey in products:
         spec = PRODUCT_REGISTRY[pkey]
@@ -726,7 +726,7 @@ def _read_max_cover_caps(
         if col is None:
             continue
 
-        product_caps: dict[int, float] = {}
+        product_caps: dict[int, float | None] = {}
         active_set = set(active_categories.get(pkey, ())) if active_categories else None
 
         for r in range(_MAX_COVER_ROW_START, min(_MAX_COVER_ROW_END, ws.nrows)):
@@ -1105,7 +1105,7 @@ def load_ctr(ctr_path: str | Path,
     warnings: list[str] = []
 
     fp = _fingerprint(str(ctr_path))
-    loaded_at = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+    loaded_at = datetime.now(UTC).isoformat(timespec="seconds").replace("+00:00", "Z")
 
     t0 = time.perf_counter()
     wb = _open_workbook(ctr_path)

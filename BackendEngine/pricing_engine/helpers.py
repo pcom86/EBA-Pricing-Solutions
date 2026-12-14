@@ -57,8 +57,12 @@ def apply_special_premium(df: pl.DataFrame,
     if kind == "fc_composite":
         return _apply_fc_composite(df, spec, basis_tables, assump_tables, ctx)
     if kind == "gip_composite":
+        if assump_tables is None:
+            raise ValueError("GIP composite pricing requires assumption tables")
         return _apply_gip_composite(df, spec, basis_tables, assump_tables, ctx)
     if kind == "tip_composite":
+        if assump_tables is None:
+            raise ValueError("TIP composite pricing requires assumption tables")
         return _apply_tip_composite(df, spec, basis_tables, assump_tables, ctx)
     if kind == "education_guardian_composite":
         return _apply_education_guardian_composite(df, spec, basis_tables, assump_tables, ctx)

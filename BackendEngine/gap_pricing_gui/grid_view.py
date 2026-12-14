@@ -41,11 +41,14 @@ def populate_table_from_grid(table: QtWidgets.QTableWidget, grid: GridSheet) -> 
                 item.setForeground(QtGui.QBrush(fg))
 
             align_map = {
-                "left": QtCore.Qt.AlignLeft | QtCore.Qt.AlignVCenter,
-                "center": QtCore.Qt.AlignCenter,
-                "right": QtCore.Qt.AlignRight | QtCore.Qt.AlignVCenter,
+                "left": QtCore.Qt.AlignmentFlag.AlignLeft | QtCore.Qt.AlignmentFlag.AlignVCenter,
+                "center": QtCore.Qt.AlignmentFlag.AlignCenter,
+                "right": QtCore.Qt.AlignmentFlag.AlignRight | QtCore.Qt.AlignmentFlag.AlignVCenter,
             }
-            item.setTextAlignment(int(align_map.get(cell.align, QtCore.Qt.AlignLeft)))
+            alignment = align_map.get(cell.align)
+            if alignment is None:
+                alignment = QtCore.Qt.AlignmentFlag.AlignLeft
+            item.setTextAlignment(int(alignment))
 
             table.setItem(r_idx, c_idx, item)
 

@@ -1,9 +1,13 @@
 from __future__ import annotations
 
 import time
+from typing import TYPE_CHECKING
 
 import polars as pl
 from PySide6 import QtWidgets
+
+if TYPE_CHECKING:
+    from reporting.grid_extract import GridSheet
 
 from .grid_view import ProductPillGridView, populate_table_from_grid
 from .single_quote_view import populate_summary_table, product_display_name
@@ -57,8 +61,8 @@ class BatchDetailDialog(QtWidgets.QDialog):
         self.out_dir = out_dir
         self.active_products = list(all_results.keys())
 
-        self._cb_grid = None
-        self._po_grid = None
+        self._cb_grid: GridSheet | None = None
+        self._po_grid: GridSheet | None = None
 
         scheme = ctr.scheme
         self.setWindowTitle(f"{scheme.scheme_name} — Quote {scheme.quote_number}")
@@ -128,7 +132,7 @@ class BatchDetailDialog(QtWidgets.QDialog):
         Vh.addWidget(line1)
 
         rule = QtWidgets.QFrame()
-        rule.setFrameShape(QtWidgets.QFrame.HLine)
+        rule.setFrameShape(QtWidgets.QFrame.Shape.HLine)
         rule.setStyleSheet(f"color:{OM['border']};")
         Vh.addWidget(rule)
         return container
@@ -151,7 +155,10 @@ class BatchDetailDialog(QtWidgets.QDialog):
         from reporting.inputs import gather_cb_data
 
         cb_data = gather_cb_data(self.all_results, self.ctr.scheme, self.assump, ctr=self.ctr)
-        wb = openpyxl.Workbook(); wb.remove(wb.active)
+        wb = openpyxl.Workbook()
+        active_sheet = wb.active
+        if active_sheet is not None:
+            wb.remove(active_sheet)
         write_category_breakdown(wb, cb_data)
         grid = sheet_to_grid(wb["Category Breakdown"], title="Category Breakdown")
         self._cb_grid = grid
@@ -173,7 +180,10 @@ class BatchDetailDialog(QtWidgets.QDialog):
         from reporting.pricing_outputs import write_pricing_outputs
 
         po_data = gather_po_data(self.all_results, self.ctr.scheme, assump=self.assump, ctr=self.ctr)
-        wb = openpyxl.Workbook(); wb.remove(wb.active)
+        wb = openpyxl.Workbook()
+        active_sheet = wb.active
+        if active_sheet is not None:
+            wb.remove(active_sheet)
         write_pricing_outputs(wb, po_data)
         grid = sheet_to_grid(wb["Pricing Outputs"], title="Pricing Outputs")
         from .po_view import filter_po_grid_to_active

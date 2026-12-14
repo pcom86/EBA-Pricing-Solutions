@@ -11,9 +11,10 @@ from datetime import date
 
 import polars as pl
 import pytest
-from ctr_loader import ctr_loader_v2 as cl
 from ctr_loader.ctr_schemas import SchemeRecord
 from ctr_loader.products_registry import PRODUCT_REGISTRY
+
+from ctr_loader import ctr_loader_v2 as cl
 
 pytestmark = pytest.mark.unit
 
@@ -39,7 +40,7 @@ def _ws(cells: dict[tuple[int, int], object], nrows=None, ncols=None) -> FakeWor
     max_c = max((c for _, c in cells), default=-1)
     nrows = nrows if nrows is not None else max_r + 1
     ncols = ncols if ncols is not None else max_c + 1
-    rows = [[""] * ncols for _ in range(nrows)]
+    rows: list[list[object]] = [[""] * ncols for _ in range(nrows)]
     for (r, c), v in cells.items():
         rows[r][c] = v
     return FakeWorksheet(rows)
@@ -49,7 +50,7 @@ class FakeWorkbook:
     def __init__(self, sheets: dict[str, FakeWorksheet]):
         self._sheets = sheets
         self.datemode = 0
-        self.unloaded = []
+        self.unloaded: list[str] = []
 
     def sheet_by_name(self, name):
         return self._sheets[name]

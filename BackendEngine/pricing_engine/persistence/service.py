@@ -8,7 +8,6 @@ one database transaction.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Sequence
 from uuid import UUID
 
 from .connection import connect_transaction
@@ -119,8 +118,8 @@ class PricingExecutionRequest:
             raise ValueError("batch_slot must be between 1 and 6")
 
         object_keys = [
-            item.local_object_key
-            for item in self.pending_input_objects
+            pending_object.local_object_key
+            for pending_object in self.pending_input_objects
         ]
 
         if len(object_keys) != len(set(object_keys)):
@@ -130,20 +129,20 @@ class PricingExecutionRequest:
 
         available_object_keys = set(object_keys)
 
-        for item in self.run_members:
+        for pending_run_member in self.run_members:
             if (
-                item.local_object_key is not None
-                and item.local_object_key
+                pending_run_member.local_object_key is not None
+                and pending_run_member.local_object_key
                 not in available_object_keys
             ):
                 raise ValueError(
                     "Run member refers to unknown local_object_key: "
-                    f"{item.local_object_key}"
+                    f"{pending_run_member.local_object_key}"
                 )
 
         member_keys = [
-            item.local_member_key
-            for item in self.run_members
+            pending_run_member.local_member_key
+            for pending_run_member in self.run_members
         ]
 
         if any(not key.strip() for key in member_keys):
@@ -158,18 +157,18 @@ class PricingExecutionRequest:
 
         available = set(member_keys)
 
-        for item in self.member_results:
-            if item.local_member_key not in available:
+        for pending_result in self.member_results:
+            if pending_result.local_member_key not in available:
                 raise ValueError(
                     "Member result refers to unknown local_member_key: "
-                    f"{item.local_member_key}"
+                    f"{pending_result.local_member_key}"
                 )
 
-        for item in self.member_edits:
-            if item.local_member_key not in available:
+        for pending_edit in self.member_edits:
+            if pending_edit.local_member_key not in available:
                 raise ValueError(
                     "Member edit refers to unknown local_member_key: "
-                    f"{item.local_member_key}"
+                    f"{pending_edit.local_member_key}"
                 )
 
 
@@ -298,27 +297,27 @@ def persist_pricing_execution_cursor(
 
     persisted_run_members = []
 
-    for pending in request.run_members:
-        record = pending.record
+    for pending_run_member in request.run_members:
+        run_member_record = pending_run_member.record
 
         persisted_run_members.append(
             RunMemberRecord(
                 run_quote_id=run_quote_id,
-                member_id=record.member_id,
+                member_id=run_member_record.member_id,
                 source_object_id=(
                     object_id_by_key[
-                        pending.local_object_key
+                        pending_run_member.local_object_key
                     ]
-                    if pending.local_object_key
+                    if pending_run_member.local_object_key
                     is not None
-                    else record.source_object_id
+                    else run_member_record.source_object_id
                 ),
-                source_row_index=record.source_row_index,
-                source_role_code=record.source_role_code,
-                raw_member_json=record.raw_member_json,
-                scheme_category_id=record.scheme_category_id,
-                match_method_code=record.match_method_code,
-                match_confidence=record.match_confidence,
+                source_row_index=run_member_record.source_row_index,
+                source_role_code=run_member_record.source_role_code,
+                raw_member_json=run_member_record.raw_member_json,
+                scheme_category_id=run_member_record.scheme_category_id,
+                match_method_code=run_member_record.match_method_code,
+                match_confidence=run_member_record.match_confidence,
             )
         )
 
@@ -328,8 +327,8 @@ def persist_pricing_execution_cursor(
     )
 
     run_member_ids = {
-        pending.local_member_key: run_member_id
-        for pending, run_member_id in zip(
+        pending_run_member.local_member_key: run_member_id
+        for pending_run_member, run_member_id in zip(
             request.run_members,
             generated_member_ids,
             strict=True,
@@ -338,30 +337,30 @@ def persist_pricing_execution_cursor(
 
     mapped_member_results = []
 
-    for pending in request.member_results:
+    for pending_member_result in request.member_results:
         run_member_id = run_member_ids[
-            pending.local_member_key
+            pending_member_result.local_member_key
         ]
 
         mapped_member_results.append(
             _replace_run_member_id(
                 MemberPricingResult(
                     run_quote_id=run_quote_id,
-                    run_member_id=pending.record.run_member_id,
-                    quote_product_id=pending.record.quote_product_id,
-                    category_config_id=pending.record.category_config_id,
-                    rate_basic=pending.record.rate_basic,
-                    pre_tax_cover=pending.record.pre_tax_cover,
-                    total_cover=pending.record.total_cover,
-                    technical_premium=pending.record.technical_premium,
-                    co_premium=pending.record.co_premium,
-                    waiver_premium=pending.record.waiver_premium,
-                    prb_premium=pending.record.prb_premium,
-                    qx=pending.record.qx,
-                    profit_margin_amount=pending.record.profit_margin_amount,
-                    total_annual_premium=pending.record.total_annual_premium,
-                    reporting_incidence=pending.record.reporting_incidence,
-                    result_json=pending.record.result_json,
+                    run_member_id=pending_member_result.record.run_member_id,
+                    quote_product_id=pending_member_result.record.quote_product_id,
+                    category_config_id=pending_member_result.record.category_config_id,
+                    rate_basic=pending_member_result.record.rate_basic,
+                    pre_tax_cover=pending_member_result.record.pre_tax_cover,
+                    total_cover=pending_member_result.record.total_cover,
+                    technical_premium=pending_member_result.record.technical_premium,
+                    co_premium=pending_member_result.record.co_premium,
+                    waiver_premium=pending_member_result.record.waiver_premium,
+                    prb_premium=pending_member_result.record.prb_premium,
+                    qx=pending_member_result.record.qx,
+                    profit_margin_amount=pending_member_result.record.profit_margin_amount,
+                    total_annual_premium=pending_member_result.record.total_annual_premium,
+                    reporting_incidence=pending_member_result.record.reporting_incidence,
+                    result_json=pending_member_result.record.result_json,
                 ),
                 run_member_id,
             )
@@ -376,74 +375,74 @@ def persist_pricing_execution_cursor(
 
     aggregate_result_ids = []
 
-    for record in request.aggregate_results:
-        mapped = AggregatePricingResult(
+    for aggregate_record in request.aggregate_results:
+        mapped_aggregate = AggregatePricingResult(
             run_quote_id=run_quote_id,
-            quote_product_id=record.quote_product_id,
-            quote_context_code=record.quote_context_code,
-            number_of_members=record.number_of_members,
-            config_hash=record.config_hash,
-            category_config_id=record.category_config_id,
-            gross_premium=record.gross_premium,
-            net_premium=record.net_premium,
-            admin_fees=record.admin_fees,
-            profit_fees=record.profit_fees,
-            co_premium=record.co_premium,
-            ctc_premium=record.ctc_premium,
-            pro_premium=record.pro_premium,
-            average_age=record.average_age,
-            gender_split_json=record.gender_split_json,
-            total_salary=record.total_salary,
-            total_cover=record.total_cover,
-            incidence_tech=record.incidence_tech,
-            acaf_tech=record.acaf_tech,
-            annuity_tech=record.annuity_tech,
+            quote_product_id=aggregate_record.quote_product_id,
+            quote_context_code=aggregate_record.quote_context_code,
+            number_of_members=aggregate_record.number_of_members,
+            config_hash=aggregate_record.config_hash,
+            category_config_id=aggregate_record.category_config_id,
+            gross_premium=aggregate_record.gross_premium,
+            net_premium=aggregate_record.net_premium,
+            admin_fees=aggregate_record.admin_fees,
+            profit_fees=aggregate_record.profit_fees,
+            co_premium=aggregate_record.co_premium,
+            ctc_premium=aggregate_record.ctc_premium,
+            pro_premium=aggregate_record.pro_premium,
+            average_age=aggregate_record.average_age,
+            gender_split_json=aggregate_record.gender_split_json,
+            total_salary=aggregate_record.total_salary,
+            total_cover=aggregate_record.total_cover,
+            incidence_tech=aggregate_record.incidence_tech,
+            acaf_tech=aggregate_record.acaf_tech,
+            annuity_tech=aggregate_record.annuity_tech,
         )
 
         aggregate_result_ids.append(
             add_aggregate_pricing_result(
                 cursor,
-                mapped,
+                mapped_aggregate,
             )
         )
 
 
     ext_fc_rate_result_ids = []
 
-    for record in request.ext_fc_rate_results:
-        mapped = ExtFCRateResult(
+    for ext_fc_record in request.ext_fc_rate_results:
+        mapped_ext_fc = ExtFCRateResult(
             run_quote_id=run_quote_id,
-            quote_product_id=record.quote_product_id,
-            category_config_id=record.category_config_id,
-            relative_type=record.relative_type,
-            band_index=record.band_index,
-            start_age=record.start_age,
-            end_age=record.end_age,
-            cover=record.cover,
+            quote_product_id=ext_fc_record.quote_product_id,
+            category_config_id=ext_fc_record.category_config_id,
+            relative_type=ext_fc_record.relative_type,
+            band_index=ext_fc_record.band_index,
+            start_age=ext_fc_record.start_age,
+            end_age=ext_fc_record.end_age,
+            cover=ext_fc_record.cover,
             risk_premium_per_life_pm=(
-                record.risk_premium_per_life_pm
+                ext_fc_record.risk_premium_per_life_pm
             ),
         )
 
         ext_fc_rate_result_ids.append(
             add_ext_fc_rate_result(
                 cursor,
-                mapped,
+                mapped_ext_fc,
             )
         )
 
     member_edit_ids = []
 
-    for pending in request.member_edits:
+    for pending_member_edit in request.member_edits:
         run_member_id = run_member_ids[
-            pending.local_member_key
+            pending_member_edit.local_member_key
         ]
 
         member_edit_ids.append(
             add_member_edit(
                 cursor,
                 _replace_edit_run_member_id(
-                    pending.record,
+                    pending_member_edit.record,
                     run_member_id,
                 ),
             )

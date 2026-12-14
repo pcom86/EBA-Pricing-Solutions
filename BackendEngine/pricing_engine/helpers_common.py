@@ -1,10 +1,12 @@
 from __future__ import annotations
 
 import re
+from collections.abc import Callable
 from datetime import date
 
 import polars as pl
 
+resolve_ci_mortality_table: Callable[[pl.DataFrame, str, str], dict] | None
 try:
     from ctr_loader.products_registry import resolve_ci_mortality_table
 except ImportError:

@@ -3,8 +3,9 @@ from __future__ import annotations
 import logging
 from pathlib import Path
 
-from gap_config import ConfigurationError
 from PySide6 import QtCore, QtWidgets
+
+from gap_config import ConfigurationError
 
 from .batch_detail_dialog import BatchDetailDialog
 from .category_split_bar import CategorySplitBar
@@ -304,7 +305,9 @@ class GapWindow(QtWidgets.QMainWindow):
         assump = self.result.assump_bundle
         cb_data = gather_cb_data(self.result.per_product_results, ctr.scheme, assump, ctr=ctr)
         wb = openpyxl.Workbook()
-        wb.remove(wb.active)
+        active_sheet = wb.active
+        if active_sheet is not None:
+            wb.remove(active_sheet)
         write_category_breakdown(wb, cb_data)
         grid = sheet_to_grid(wb["Category Breakdown"], title="Category Breakdown")
         self._cb_grid = grid
@@ -333,7 +336,9 @@ class GapWindow(QtWidgets.QMainWindow):
             new_scheme = dataclasses.replace(ctr.scheme, category_split=new_split)
             cb_data = gather_cb_data(self.result.per_product_results, new_scheme, assump, ctr=ctr)
             wb = openpyxl.Workbook()
-            wb.remove(wb.active)
+            active_sheet = wb.active
+            if active_sheet is not None:
+                wb.remove(active_sheet)
             write_category_breakdown(wb, cb_data)
             grid = sheet_to_grid(wb["Category Breakdown"], title="Category Breakdown")
             self._cb_grid = grid
@@ -372,7 +377,9 @@ class GapWindow(QtWidgets.QMainWindow):
         assump = self.result.assump_bundle
         po_data = gather_po_data(self.result.per_product_results, ctr.scheme, assump=assump, ctr=ctr)
         wb = openpyxl.Workbook()
-        wb.remove(wb.active)
+        active_sheet = wb.active
+        if active_sheet is not None:
+            wb.remove(active_sheet)
         write_pricing_outputs(wb, po_data)
         grid = sheet_to_grid(wb["Pricing Outputs"], title="Pricing Outputs")
         from .po_view import compute_visible_products, filter_po_grid_to_active
@@ -416,13 +423,16 @@ class GapWindow(QtWidgets.QMainWindow):
             combo.setCurrentText("Yes" if current else "No")
             combo.setProperty("real_key", real_key)
             combo.setStyleSheet(EXPRESS_COMBO_QSS)
-            combo.setSizePolicy(QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Expanding)
+            combo.setSizePolicy(
+                QtWidgets.QSizePolicy.Policy.Expanding,
+                QtWidgets.QSizePolicy.Policy.Expanding,
+            )
             combo.currentTextChanged.connect(self._on_express_changed)
             self.po_table.setCellWidget(row, col, combo)
 
     def _on_express_changed(self, _text: str) -> None:
         combo = self.sender()
-        if combo is None or not self.result:
+        if not isinstance(combo, QtWidgets.QComboBox) or not self.result:
             return
         real_key = combo.property("real_key")
         if not real_key:
@@ -452,7 +462,9 @@ class GapWindow(QtWidgets.QMainWindow):
 
             po_data = gather_po_data(self.result.per_product_results, new_scheme, assump=assump, ctr=ctr)
             wb_po = openpyxl.Workbook()
-            wb_po.remove(wb_po.active)
+            active_sheet = wb_po.active
+            if active_sheet is not None:
+                wb_po.remove(active_sheet)
             write_pricing_outputs(wb_po, po_data)
             grid_po = sheet_to_grid(wb_po["Pricing Outputs"], title="Pricing Outputs")
             grid_po = filter_po_grid_to_active(grid_po, po_data["products"], self.result.active_products)
@@ -463,7 +475,9 @@ class GapWindow(QtWidgets.QMainWindow):
 
             cb_data = gather_cb_data(self.result.per_product_results, new_scheme, assump, ctr=ctr)
             wb_cb = openpyxl.Workbook()
-            wb_cb.remove(wb_cb.active)
+            active_sheet = wb_cb.active
+            if active_sheet is not None:
+                wb_cb.remove(active_sheet)
             write_category_breakdown(wb_cb, cb_data)
             grid_cb = sheet_to_grid(wb_cb["Category Breakdown"], title="Category Breakdown")
             self._cb_grid = grid_cb
@@ -515,12 +529,15 @@ class GapWindow(QtWidgets.QMainWindow):
                     underlying.setText("")
 
                 edit = QtWidgets.QLineEdit()
-                edit.setAlignment(QtCore.Qt.AlignCenter)
+                edit.setAlignment(QtCore.Qt.AlignmentFlag.AlignCenter)
                 edit.setProperty("pkey", pkey)
                 edit.setProperty("real_key", real_key)
                 edit.setProperty("field_key", field_key)
                 edit.setStyleSheet(MARGIN_EDIT_QSS)
-                edit.setSizePolicy(QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Expanding)
+                edit.setSizePolicy(
+                    QtWidgets.QSizePolicy.Policy.Expanding,
+                    QtWidgets.QSizePolicy.Policy.Expanding,
+                )
 
                 if field_key == "rate_basis":
                     current_rb = rate_basis_map.get(real_key, 1.0)
@@ -537,7 +554,7 @@ class GapWindow(QtWidgets.QMainWindow):
 
     def _on_priced_margin_changed(self) -> None:
         edit = self.sender()
-        if edit is None or not self.result:
+        if not isinstance(edit, QtWidgets.QLineEdit) or not self.result:
             return
         pkey = edit.property("pkey")
         real_key = edit.property("real_key")
@@ -584,7 +601,9 @@ class GapWindow(QtWidgets.QMainWindow):
 
             po_data = gather_po_data(self.result.per_product_results, new_scheme, assump=assump, ctr=new_ctr)
             wb_po = openpyxl.Workbook()
-            wb_po.remove(wb_po.active)
+            active_sheet = wb_po.active
+            if active_sheet is not None:
+                wb_po.remove(active_sheet)
             write_pricing_outputs(wb_po, po_data)
             grid_po = sheet_to_grid(wb_po["Pricing Outputs"], title="Pricing Outputs")
             grid_po = filter_po_grid_to_active(grid_po, po_data["products"], self.result.active_products)
@@ -605,7 +624,7 @@ class GapWindow(QtWidgets.QMainWindow):
 
     def _on_rate_basis_changed(self) -> None:
         edit = self.sender()
-        if edit is None or not self.result:
+        if not isinstance(edit, QtWidgets.QLineEdit) or not self.result:
             return
         pkey = edit.property("pkey")
         real_key = edit.property("real_key")
@@ -647,7 +666,9 @@ class GapWindow(QtWidgets.QMainWindow):
 
             po_data = gather_po_data(self.result.per_product_results, new_scheme, assump=assump, ctr=new_ctr)
             wb_po = openpyxl.Workbook()
-            wb_po.remove(wb_po.active)
+            active_sheet = wb_po.active
+            if active_sheet is not None:
+                wb_po.remove(active_sheet)
             write_pricing_outputs(wb_po, po_data)
             grid_po = sheet_to_grid(wb_po["Pricing Outputs"], title="Pricing Outputs")
             grid_po = filter_po_grid_to_active(grid_po, po_data["products"], self.result.active_products)
@@ -659,7 +680,9 @@ class GapWindow(QtWidgets.QMainWindow):
 
             cb_data = gather_cb_data(self.result.per_product_results, new_scheme, assump, ctr=new_ctr)
             wb_cb = openpyxl.Workbook()
-            wb_cb.remove(wb_cb.active)
+            active_sheet = wb_cb.active
+            if active_sheet is not None:
+                wb_cb.remove(active_sheet)
             write_category_breakdown(wb_cb, cb_data)
             grid_cb = sheet_to_grid(wb_cb["Category Breakdown"], title="Category Breakdown")
             self._cb_grid = grid_cb
@@ -753,9 +776,11 @@ class GapWindow(QtWidgets.QMainWindow):
 
         table = QtWidgets.QTableWidget(df.height, len(cols))
         table.setHorizontalHeaderLabels(headers)
-        table.setSelectionBehavior(QtWidgets.QAbstractItemView.SelectRows)
-        table.setSelectionMode(QtWidgets.QAbstractItemView.SingleSelection)
-        table.setEditTriggers(QtWidgets.QAbstractItemView.NoEditTriggers)
+        table.setSelectionBehavior(
+            QtWidgets.QAbstractItemView.SelectionBehavior.SelectRows
+        )
+        table.setSelectionMode(QtWidgets.QAbstractItemView.SelectionMode.SingleSelection)
+        table.setEditTriggers(QtWidgets.QAbstractItemView.EditTrigger.NoEditTriggers)
         table.horizontalHeader().setStretchLastSection(True)
 
         run_ids = df["run_id"].to_list()
@@ -774,7 +799,11 @@ class GapWindow(QtWidgets.QMainWindow):
                     table.setRowHidden(r, False)
                     continue
                 hay = " ".join(
-                    (table.item(r, c).text() if table.item(r, c) else "")
+                    (
+                        item.text()
+                        if (item := table.item(r, c)) is not None
+                        else ""
+                    )
                     for c in range(table.columnCount())
                 ).lower()
                 table.setRowHidden(r, text not in hay)
@@ -782,7 +811,8 @@ class GapWindow(QtWidgets.QMainWindow):
         search.textChanged.connect(_apply_filter)
 
         btns = QtWidgets.QDialogButtonBox(
-            QtWidgets.QDialogButtonBox.Ok | QtWidgets.QDialogButtonBox.Cancel
+            QtWidgets.QDialogButtonBox.StandardButton.Ok
+            | QtWidgets.QDialogButtonBox.StandardButton.Cancel
         )
         btns.accepted.connect(dlg.accept)
         btns.rejected.connect(dlg.reject)
@@ -790,7 +820,7 @@ class GapWindow(QtWidgets.QMainWindow):
 
         table.doubleClicked.connect(lambda _: dlg.accept())
 
-        if dlg.exec() != QtWidgets.QDialog.Accepted:
+        if dlg.exec() != QtWidgets.QDialog.DialogCode.Accepted:
             return
 
         selected_rows = table.selectionModel().selectedRows()
@@ -886,7 +916,14 @@ class GapWindow(QtWidgets.QMainWindow):
         QtWidgets.QApplication.processEvents()
         try:
             from .quote_runner import save_report
-            p = save_report(self.result, write_xlsx=False, write_parquet=False, write_html=True)
+            p = Path(
+                save_report(
+                    self.result,
+                    write_xlsx=False,
+                    write_parquet=False,
+                    write_html=True,
+                )
+            )
             self.status.showMessage(f"HTML report saved: {p.name}")
             QtWidgets.QMessageBox.information(self, "Saved", f"HTML report written:\n{p}")
         except Exception as e:  # noqa: BLE001 - surface any save failure to the user
@@ -983,6 +1020,8 @@ def run() -> int:
     owns_app = app is None
     if owns_app:
         app = QtWidgets.QApplication([])
+    elif not isinstance(app, QtWidgets.QApplication):
+        raise RuntimeError("A non-GUI Qt application is already running")
 
     from .theme import apply_light_theme
     apply_light_theme(app)

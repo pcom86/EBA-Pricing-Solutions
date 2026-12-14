@@ -87,6 +87,9 @@ The certified quote is `golden_test.ctr` with:
 - 10,000 member rows for each member-based product;
 - 30 Ext-FC rate-card rows.
 
+Golden-dependent tests are skipped when `GAP_GOLDEN_CTR` is unset.
+Set it to the retrieved certified CTR to run the regression gate.
+
 A fresh-kernel execution reproduced the prior engine checkpoint exactly:
 
 | Aggregate | Certified value |

@@ -36,23 +36,25 @@ def _ensure_cols(df: pl.DataFrame) -> pl.DataFrame:
 
 
 def scheme_summary(all_results: dict[str, pl.DataFrame]) -> pl.DataFrame:
-    rows = []
+    rows: list[dict[str, str | int | float | None]] = []
     for pkey, df in all_results.items():
         df = _ensure_cols(df)
         active = df.filter(pl.col("product_active"))
-        row = {
+        metrics = {c: float(active[c].sum()) for c in METRIC_COLS}
+        row: dict[str, str | int | float | None] = {
             "product_key":   pkey,
             "product_name":  PRODUCT_DISPLAY_NAMES.get(pkey, pkey),
             "n_members":     active.height,
+            **metrics,
         }
-        for c in METRIC_COLS:
-            row[c] = float(active[c].sum())
-        row["total_risk_premium"] = row["total_annual_premium"] + row["profit_margin_amount"]
+        row["total_risk_premium"] = (
+            metrics["total_annual_premium"] + metrics["profit_margin_amount"]
+        )
         rows.append(row)
 
     df = pl.DataFrame(rows)
 
-    grand = {
+    grand: dict[str, str | int | float | None] = {
         "product_key":  "GRAND_TOTAL",
         "product_name": "GRAND TOTAL",
         "n_members":    None,

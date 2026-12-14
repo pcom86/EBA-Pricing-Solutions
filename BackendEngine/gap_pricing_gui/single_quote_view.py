@@ -86,7 +86,10 @@ def populate_summary_table(table: QtWidgets.QTableWidget, df: pl.DataFrame) -> N
             val = df[col][r]
             item = QtWidgets.QTableWidgetItem(_fmt(col, val))
             if col in right_align_cols:
-                item.setTextAlignment(QtCore.Qt.AlignRight | QtCore.Qt.AlignVCenter)
+                item.setTextAlignment(
+                    QtCore.Qt.AlignmentFlag.AlignRight
+                    | QtCore.Qt.AlignmentFlag.AlignVCenter
+                )
             table.setItem(r, c, item)
 
     total_row = df.height
@@ -106,7 +109,10 @@ def populate_summary_table(table: QtWidgets.QTableWidget, df: pl.DataFrame) -> N
         f = item.font(); f.setBold(True); item.setFont(f)
         item.setBackground(QtGui.QBrush(QtGui.QColor(OM["panel"])))
         if col in right_align_cols:
-            item.setTextAlignment(QtCore.Qt.AlignRight | QtCore.Qt.AlignVCenter)
+            item.setTextAlignment(
+                QtCore.Qt.AlignmentFlag.AlignRight
+                | QtCore.Qt.AlignmentFlag.AlignVCenter
+            )
         table.setItem(total_row, c, item)
 
     table.setSortingEnabled(True)
@@ -273,7 +279,7 @@ class SingleQuoteView(QtWidgets.QWidget):
         self.summary_layout.addLayout(grid)
 
         rule = QtWidgets.QFrame()
-        rule.setFrameShape(QtWidgets.QFrame.HLine)
+        rule.setFrameShape(QtWidgets.QFrame.Shape.HLine)
         rule.setStyleSheet(f"color:{OM['border']};")
         self.summary_layout.addWidget(rule)
 

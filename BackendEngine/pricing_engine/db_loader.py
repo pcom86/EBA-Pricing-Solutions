@@ -7,7 +7,7 @@ import logging
 import time
 import uuid
 from collections import defaultdict
-from datetime import date, datetime, timezone
+from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
 
@@ -136,7 +136,7 @@ _COMB_EPOCH = datetime(2020, 1, 1)
 
 def sql_seq_guid() -> str:
     rnd = bytearray(uuid.uuid4().bytes[:10])
-    now = datetime.now(timezone.utc).replace(tzinfo=None)
+    now = datetime.now(UTC).replace(tzinfo=None)
     days = (now - _COMB_EPOCH).days
     midnight = now.replace(hour=0, minute=0, second=0, microsecond=0)
     ticks = int((now - midnight).total_seconds() * 1000 / 3.333333)
@@ -278,7 +278,7 @@ def _get_or_create_scheme(cur, ctr, case_id: str | None = None, quote_seq: int |
         if existing_biz_key is None:
             s = ctr.scheme
             internal_gla_code = s.scheme_codes.get("gla", "UNKNOWN")
-            _biz_ts = datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S")
+            _biz_ts = datetime.now(UTC).strftime("%Y%m%d%H%M%S")
             _biz_quote = s.quote_number if s.quote_number is not None else "X"
             healed_biz_key = f"{_biz_ts}_{internal_gla_code}_{_biz_quote}_{ctr.ctr_fingerprint[:8]}"
             cur.execute(
@@ -308,7 +308,7 @@ def _get_or_create_scheme(cur, ctr, case_id: str | None = None, quote_seq: int |
     s = ctr.scheme
     internal_gla_code = s.scheme_codes.get("gla", "UNKNOWN")
 
-    _biz_ts = datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S")
+    _biz_ts = datetime.now(UTC).strftime("%Y%m%d%H%M%S")
     _biz_quote = s.quote_number if s.quote_number is not None else "X"
     scheme_business_key = f"{_biz_ts}_{internal_gla_code}_{_biz_quote}_{ctr.ctr_fingerprint[:8]}"
 
@@ -390,15 +390,17 @@ def _load_category_config(cur, scheme_id: str, ctr) -> int:
         tail = {k: v for k, v in field_map.items() if k not in CORE_CATEGORY_FIELDS}
 
         cat_flag = None
-        if core.get("category_flag") is not None:
+        category_flag = core.get("category_flag")
+        if category_flag is not None:
             try:
-                cat_flag = float(core["category_flag"])
+                cat_flag = float(category_flag)
             except (TypeError, ValueError):
                 cat_flag = None
         bmult = None
-        if core.get("benefit_multiple") is not None:
+        benefit_multiple = core.get("benefit_multiple")
+        if benefit_multiple is not None:
             try:
-                bmult = float(core["benefit_multiple"])
+                bmult = float(benefit_multiple)
             except (TypeError, ValueError):
                 bmult = None
 
@@ -461,10 +463,10 @@ def _load_scheme_product_config(cur, scheme_id: str, ctr) -> int:
     scheme_rec = ctr.scheme
     by_product: dict[str, dict] = {}
 
-    for f in dataclasses.fields(scheme_rec):
-        if f.name not in SPC_FIELDS:
+    for scheme_field in dataclasses.fields(scheme_rec):
+        if scheme_field.name not in SPC_FIELDS:
             continue
-        val = getattr(scheme_rec, f.name)
+        val = getattr(scheme_rec, scheme_field.name)
         if not isinstance(val, dict) or len(val) == 0:
             continue
         keys = list(val.keys())
@@ -473,7 +475,7 @@ def _load_scheme_product_config(cur, scheme_id: str, ctr) -> int:
         if not any(k in products for k in keys):
             continue
         for product_key, leaf_val in val.items():
-            by_product.setdefault(product_key, {})[f.name] = _encode_value(leaf_val)
+            by_product.setdefault(product_key, {})[scheme_field.name] = _encode_value(leaf_val)
 
     normalize_sc = lambda v: None if v == "0.0" else v
 
@@ -490,12 +492,12 @@ def _load_scheme_product_config(cur, scheme_id: str, ctr) -> int:
             old = existing[product]
             new_vals = []
             changed = False
-            for f in SPC_FIELDS:
-                if old.get(f) is None and field_map.get(f) is not None:
-                    new_vals.append(field_map[f])
+            for field_name in SPC_FIELDS:
+                if old.get(field_name) is None and field_map.get(field_name) is not None:
+                    new_vals.append(field_map[field_name])
                     changed = True
                 else:
-                    new_vals.append(old.get(f))
+                    new_vals.append(old.get(field_name))
             if changed:
                 to_update.append((*new_vals, scheme_id, product))
 
@@ -545,19 +547,20 @@ def _load_existing_identities_by_dob(cur, scheme_id, load_started_at):
 def _resolve_member(name, dob, gender, salary, candidates_by_dob, claimed_ids: set):
     candidates = [c for c in candidates_by_dob.get(dob, []) if c["member_id"] not in claimed_ids]
 
-    best_score, best = 0.0, None
+    best_score = 0.0
+    best: dict[str, Any] | None = None
     for cand in candidates:
         score = match_score(name, str(dob), gender, salary,
                              cand["name"], str(cand["dob"]), cand["gender"], cand["salary"])
         if score > best_score:
             best_score, best = score, cand
 
-    if best_score >= MATCH_AUTO_LINK_THRESHOLD:
+    if best is not None and best_score >= MATCH_AUTO_LINK_THRESHOLD:
         claimed_ids.add(best["member_id"])
         return best["member_id"], "fuzzy_auto", best_score, False, None
 
     queue_entry = None
-    if MATCH_QUEUE_THRESHOLD <= best_score < MATCH_AUTO_LINK_THRESHOLD:
+    if best is not None and MATCH_QUEUE_THRESHOLD <= best_score < MATCH_AUTO_LINK_THRESHOLD:
         queue_entry = {"candidate_member_id": best["member_id"], "score": best_score}
 
     return None, "new", best_score, True, queue_entry
@@ -597,7 +600,7 @@ def _insert_pricing_results(cur, run_id, df_result, member_id_map):
 
 
 def _resolve_and_insert_member_identities(cur, scheme_id, gla_df, run_id):
-    load_started_at = datetime.now(timezone.utc)
+    load_started_at = datetime.now(UTC)
     candidates_by_dob = _load_existing_identities_by_dob(cur, scheme_id, load_started_at)
     claimed_ids: set = set()
     new_identity_rows, queue_rows, member_id_map = [], [], {}
@@ -680,7 +683,7 @@ def load_run_to_db(conn_str: str, s3: LocalS3, ctr, df_result, parquet_local_pat
         result["timing"]["s3_write"] = time.perf_counter() - t0
 
         t0 = time.perf_counter()
-        started_at = datetime.now(timezone.utc)
+        started_at = datetime.now(UTC)
 
         basis_bundle_hash = None
         assumption_bundle_hash = None
@@ -741,7 +744,7 @@ def load_run_to_db(conn_str: str, s3: LocalS3, ctr, df_result, parquet_local_pat
 
         cur.execute(
             "UPDATE run SET status='success', completed_at=? WHERE run_id=?",
-            datetime.now(timezone.utc), run_id,
+            datetime.now(UTC), run_id,
         )
         result["timing"]["run_and_pricing_result"] = time.perf_counter() - t0
 
@@ -833,9 +836,12 @@ def reconstruct_ctr_bundle(conn_str: str, s3, run_id: str):
         cur.close()
         conn.close()
 
+    if not ctr_path:
+        raise ValueError(f"Stored CTR path is missing for scheme {scheme_id}")
+
     from ctr_loader.ctr_schemas import CTRBundle
     return CTRBundle(
-        ctr_path=Path(ctr_path) if ctr_path else None,
+        ctr_path=Path(ctr_path),
         ctr_fingerprint=ctr_fingerprint,
         loaded_at=loaded_at,
         scheme=scheme_rec,

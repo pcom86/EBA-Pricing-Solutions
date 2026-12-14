@@ -75,13 +75,19 @@ class ViewPrewarmThread(QtCore.QThread):
 
             cb_data = gather_cb_data(self.per_product_results, self.ctr.scheme,
                                       self.assump, ctr=self.ctr)
-            wb_cb = openpyxl.Workbook(); wb_cb.remove(wb_cb.active)
+            wb_cb = openpyxl.Workbook()
+            active_sheet = wb_cb.active
+            if active_sheet is not None:
+                wb_cb.remove(active_sheet)
             write_category_breakdown(wb_cb, cb_data)
             cb_grid = sheet_to_grid(wb_cb["Category Breakdown"], title="Category Breakdown")
 
             po_data = gather_po_data(self.per_product_results, self.ctr.scheme,
                                       assump=self.assump, ctr=self.ctr)
-            wb_po = openpyxl.Workbook(); wb_po.remove(wb_po.active)
+            wb_po = openpyxl.Workbook()
+            active_sheet = wb_po.active
+            if active_sheet is not None:
+                wb_po.remove(active_sheet)
             write_pricing_outputs(wb_po, po_data)
             po_grid = sheet_to_grid(wb_po["Pricing Outputs"], title="Pricing Outputs")
 

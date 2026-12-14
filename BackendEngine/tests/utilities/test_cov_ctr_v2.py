@@ -14,8 +14,9 @@ from pathlib import Path
 import openpyxl
 import polars as pl
 import pytest
-from ctr_loader import ctr_loader_v2 as cl
 from ctr_loader.ctr_schemas import CTRBundle
+
+from ctr_loader import ctr_loader_v2 as cl
 
 pytestmark = pytest.mark.unit
 
@@ -29,7 +30,9 @@ BATCH_DIR = Path(__file__).resolve().parents[3] / "BackendEngine" / "Test" / "Ba
 def _make_ctr(path: Path, sheets: dict[str, dict[tuple[int, int], object]]) -> Path:
     """Write a synthetic workbook. ``cells`` keys are 0-based (row, col)."""
     wb = openpyxl.Workbook()
-    wb.remove(wb.active)
+    active_sheet = wb.active
+    if active_sheet is not None:
+        wb.remove(active_sheet)
     for name, cells in sheets.items():
         ws = wb.create_sheet(title=name)
         # calamine's to_python() trims to the used range, so the parser's
@@ -157,7 +160,7 @@ def _catinput_cells(spouse_flag: str = "No") -> dict[tuple[int, int], object]:
 
 
 def _member_cells(rows: list[tuple]) -> dict[tuple[int, int], object]:
-    cells = {
+    cells: dict[tuple[int, int], object] = {
         (1, 0): "Member No", (1, 1): "Date of Birth", (1, 2): "Gender",
         (1, 3): "Annual Salary", (1, 4): "Category Flag",
     }

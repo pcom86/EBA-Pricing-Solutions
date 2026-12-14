@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
 from datetime import date
 from typing import Any
@@ -42,7 +42,7 @@ from .recipes import RECIPES
 @dataclass
 class PricingContext:
     scheme: Any
-    globals: dict[str, Any]
+    globals: Mapping[str, Any]
     calc_date: date
     member_count: int
     scheme_size: str
@@ -79,7 +79,7 @@ def build_context(ctr, assump) -> PricingContext:
     threshold = assump.globals.get("scheme_size_large_threshold", 400)
     scheme_size = "Large" if member_count >= threshold else "Small"
 
-    limits = {}
+    limits: dict[str, dict[str, Any]] = {}
     plims = assump.tables.get("product_limits")
     if plims is not None:
         for row in plims.iter_rows(named=True):
@@ -157,17 +157,23 @@ def _apply_addons(df, recipe, cats_wide, assump_slice, ctx) -> pl.DataFrame:
     ineligible = recipe.get("ineligible_status", ())
 
     for addon_name in recipe.get("add_ons", []):
+        if addon_name == "co_premium_lsdb":
+            df = co_premium_lsdb(
+                df,
+                cats_wide,
+                assump_slice,
+                ctx,
+                target="co_premium",
+                ineligible_statuses=ineligible,
+            )
+            continue
+
         handler = _CO_ADDON_HANDLERS.get(addon_name)
         if handler is None:
             df = zero_addon(df, ctx, target=addon_name.replace("_premium", "") + "_premium")
             continue
 
-        if addon_name == "co_premium_lsdb":
-            df = handler(df, cats_wide, assump_slice, ctx,
-                         target="co_premium",
-                         ineligible_statuses=ineligible)
-        else:
-            df = handler(df, cats_wide, assump_slice, ctx, target="co_premium")
+        df = handler(df, cats_wide, assump_slice, ctx, target="co_premium")
 
     return df
 

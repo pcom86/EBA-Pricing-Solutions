@@ -425,7 +425,7 @@ def _fc_db_loading(df: pl.DataFrame, adj: dict,
         gate_raw = (ctx.globals or {}).get(gate_global)
         if isinstance(gate_raw, bool):
             gate_on = gate_raw
-        else:
+        elif gate_raw is not None:
             try:
                 gate_on = float(gate_raw) == 1.0
             except (TypeError, ValueError):

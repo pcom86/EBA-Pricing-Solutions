@@ -5,3 +5,11 @@ extend-exclude = ["*.ipynb"]
 [tool.ruff.lint]
 # Several modules re-export or import names for side effects; auto-removing them breaks the app.
 unfixable = ["F401"]
+
+[[tool.mypy.overrides]]
+module = ["pyodbc", "pyodbc.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["boto3", "boto3.*"]
+ignore_missing_imports = true

@@ -8,6 +8,10 @@ This directory is the authoritative regression baseline for
 The primary oracle is the GAP pricing engine output captured
 after reconciliation against the legacy Combined Tech Tool.
 
+Golden regression tests run when `GAP_GOLDEN_CTR` points to the
+certified `golden_test.ctr`. They are skipped when the variable is
+unset; an invalid configured path remains an error.
+
 Each active product has a member-level Parquet snapshot in
 `products/`.
 

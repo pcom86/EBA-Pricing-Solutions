@@ -90,7 +90,9 @@ def build_full_report_html(cb: dict, po: dict, scheme_name: str = "") -> str:
     from . import pricing_outputs as pomod
 
     wb = openpyxl.Workbook()
-    wb.remove(wb.active)
+    active_sheet = wb.active
+    if active_sheet is not None:
+        wb.remove(active_sheet)
     cbmod.write_category_breakdown(wb, cb)
     pomod.write_pricing_outputs(wb, po)
 

@@ -3,6 +3,9 @@
 # (unpinned ruff versions disagree on isort import classification -> I001 noise).
 ruff==0.17.5
 mypy==2.4.1
+types-openpyxl==3.1.5.20261204
+pandas-stubs==2.3.3.251201
+types-xlrd==2.0.0.20261206
 pytest==9.2.0
 pytest-cov==7.1.0
 coverage==7.17.3

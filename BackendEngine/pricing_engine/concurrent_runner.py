@@ -5,6 +5,7 @@ import threading
 import time
 import traceback
 import uuid
+from collections.abc import Sequence
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
 from pathlib import Path
@@ -15,8 +16,9 @@ logger = logging.getLogger(__name__)
 from concurrent.futures import ThreadPoolExecutor as _ThreadPoolExecutor
 
 import polars as pl
-from gap_config import get_settings
 from gap_config.storage import Storage, is_s3, join_location, local_file
+
+from gap_config import get_settings
 
 _db_executor: _ThreadPoolExecutor | None = None
 _db_reachable: bool | None = None
@@ -161,11 +163,11 @@ def run_single_quote(ctr_path: str | Path,
                     f"{ctr_path.name!r}"
                 )
 
-            from .persistence.manifest import (
-                resolve_persistence_plan,
-            )
             from .persistence.integration import (
                 persist_priced_quote,
+            )
+            from .persistence.manifest import (
+                resolve_persistence_plan,
             )
 
             plan = resolve_persistence_plan(
@@ -436,7 +438,7 @@ def _write_report_worker(job: ReportWriteJob) -> None:
             async_state.register_local_dir(str(local_dir), 0)
 
 
-def run_quotes_concurrent(ctr_paths: list[str | Path],
+def run_quotes_concurrent(ctr_paths: Sequence[str | Path],
                           basis: Any,
                           assump: Any,
                           out_dir: str | Path,

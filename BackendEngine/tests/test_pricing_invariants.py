@@ -5,17 +5,8 @@ from dataclasses import replace
 
 import polars as pl
 import pytest
-
 from pricing_engine import engine
 from pricing_engine.engine import build_context
-
-from .golden_pricing_fixtures import (
-    golden_ctr,
-    golden_priced_result,
-    golden_totals,
-    pricing_bundles,
-)
-
 
 TOTAL_COMPONENTS = (
     "basic_technical_premium",
@@ -195,7 +186,7 @@ def test_zero_escalation_matches_unescalated_technical_premium(
         ("tip", golden_priced_result.ctr_bundle.scheme.tip_escalation_pct),
     ):
         frame = golden_priced_result.per_product_results[product]
-        enabled_category_differences = []
+        enabled_category_differences: list[bool] = []
         for category, percentage in selections.items():
             selected = frame.filter(
                 (pl.col("category_number") == category)

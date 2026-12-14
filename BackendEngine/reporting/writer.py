@@ -85,7 +85,9 @@ def write_pricing_report(
 
     t = perf_counter()
     wb = openpyxl.Workbook()
-    wb.remove(wb.active)
+    active_sheet = wb.active
+    if active_sheet is not None:
+        wb.remove(active_sheet)
 
     write_category_breakdown(wb, cb_data)
     write_pricing_outputs(wb, po_data)
@@ -110,4 +112,8 @@ def write_pricing_report(
 def _reorder_sheets(wb: openpyxl.Workbook, desired_order: list[str]) -> None:
     known  = [name for name in desired_order  if name in wb.sheetnames]
     others = [name for name in wb.sheetnames if name not in known]
-    wb._sheets = [wb[name] for name in known + others]
+    for position, name in enumerate(known + others):
+        sheet = wb[name]
+        current_position = wb.index(sheet)
+        if current_position != position:
+            wb.move_sheet(sheet, offset=position - current_position)

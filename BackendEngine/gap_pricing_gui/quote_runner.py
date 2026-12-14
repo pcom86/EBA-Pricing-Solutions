@@ -12,9 +12,10 @@ import polars as pl
 from ctr_loader.assumption_loader import get_assumptions
 from ctr_loader.basis_loader import get_basis
 from ctr_loader.ctr_loader_v2 import load_ctr
-from gap_config import get_settings
 from gap_config.storage import Storage, is_s3, join_location
 from pricing_engine.engine import build_context, price_all_products
+
+from gap_config import get_settings
 
 from .config import snapshot_folders
 from .file_access import input_file, output_directory
@@ -70,8 +71,10 @@ class QuoteResult:
 
     total_runtime_s: float | None = None
 
-    xlsx_path:    Path | None = None
-    parquet_path: Path | None = None
+    xlsx_path:    str | Path | None = None
+    parquet_path: str | Path | None = None
+    html_path:    str | Path | None = None
+    _db_load_started: bool = field(default=False, init=False, repr=False)
 
     def summary_text(self) -> str:
         lines: list[str] = [
@@ -306,11 +309,13 @@ def save_report(
     fname_parts.append(ts)
 
     filename = "_".join(fname_parts)
-    xlsx_path = join_location(out_dir, filename + ".xlsx")
-    parquet_path = join_location(out_dir, filename + "_calc.parquet")
-    html_path = join_location(out_dir, filename + ".html")
+    xlsx_path: str | Path = join_location(out_dir, filename + ".xlsx")
+    parquet_path: str | Path = join_location(out_dir, filename + "_calc.parquet")
+    html_path: str | Path = join_location(out_dir, filename + ".html")
     if not is_s3(out_dir):
-        xlsx_path, parquet_path, html_path = map(Path, (xlsx_path, parquet_path, html_path))
+        xlsx_path = Path(xlsx_path)
+        parquet_path = Path(parquet_path)
+        html_path = Path(html_path)
 
     import uuid as _uuid_local
     local_dir = settings.staging_dir / f"{scheme_clean}_{ts}_{_uuid_local.uuid4().hex[:8]}"
@@ -357,11 +362,11 @@ def save_report(
     if write_html:
         result.html_path = html_path if local_html_ok else None
 
-    _will_db_load = settings.db_enabled and local_parquet_ok and not getattr(result, "_db_load_started", False)
+    _will_db_load = settings.db_enabled and local_parquet_ok and not result._db_load_started
     _consumer_count = 1 if _will_db_load else 0
     _warm_state_cleanup.register_local_dir(str(local_dir), _consumer_count)
 
-    if settings.db_enabled and local_parquet_ok and not getattr(result, "_db_load_started", False):
+    if settings.db_enabled and local_parquet_ok and not result._db_load_started:
         result._db_load_started = True
         import threading
 

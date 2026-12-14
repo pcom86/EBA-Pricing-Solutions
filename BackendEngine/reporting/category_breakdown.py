@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from collections.abc import Callable
+from typing import Any
+
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.styles.cell_style import StyleArray
 
@@ -23,6 +26,13 @@ _TOTAL_FONT        = _HIGHLIGHT_FONT
 _TOTAL_FILL        = _HIGHLIGHT_FILL
 
 _TABLE_HEADER_FONT = Font(bold=True, color="FFFFFF")
+
+
+def _value_for_key(key: str) -> Callable[[dict[str, Any]], Any]:
+    def value(data: dict[str, Any]) -> Any:
+        return data.get(key, 0.0)
+
+    return value
 _TABLE_HEADER_FILL = PatternFill("solid", fgColor="92D050")
 _ITALIC            = Font(italic=True)
 _COL2_BOLD         = Font(bold=True)
@@ -193,23 +203,23 @@ def _write_header_row(ws, row: int, title: str) -> int:
 
 
 def _write_full_table(ws, row: int, scheme: dict, cats: dict, addons) -> int:
-    rows = [
-        ("Basic Premium",        lambda m: m.get("basic_premium", 0.0),       "money"),
-        ("Total Salary pa R",    lambda m: m.get("total_salary_annual", 0.0), "money"),
-        ("Member count",         lambda m: m.get("n_members", 0),             "int"),
-        ("Salary weighted age",  lambda m: m.get("salary_weighted_age", 0.0), "age"),
-        ("Total Cover",          lambda m: m.get("total_cover", 0.0),         "money"),
-        ("Cover weighted age",   lambda m: m.get("cover_weighted_age", 0.0),  "age"),
-        ("Percentage MALES",     lambda m: m.get("pct_males", 0.0),           "pct"),
+    rows: list[tuple[str, Callable[[dict[str, Any]], Any] | None, str]] = [
+        ("Basic Premium",        _value_for_key("basic_premium"),       "money"),
+        ("Total Salary pa R",    _value_for_key("total_salary_annual"), "money"),
+        ("Member count",         _value_for_key("n_members"),           "int"),
+        ("Salary weighted age",  _value_for_key("salary_weighted_age"), "age"),
+        ("Total Cover",          _value_for_key("total_cover"),         "money"),
+        ("Cover weighted age",   _value_for_key("cover_weighted_age"),  "age"),
+        ("Percentage MALES",     _value_for_key("pct_males"),           "pct"),
         ("Additional Selections", None, "header"),
     ]
     for label, engine_col in addons:
-        rows.append((label, lambda m, c=engine_col: m.get(c, 0.0), "money"))
+        rows.append((label, _value_for_key(engine_col), "money"))
     rows += [
-        ("Premium Sub - Total", lambda m: m.get("sub_total", 0.0),     "money"),
-        ("Commission ",         lambda m: m.get("commission", 0.0),    "money"),
-        ("VAT @ 15%",           lambda m: m.get("vat", 0.0),           "money"),
-        ("Total Premium",       lambda m: m.get("total_premium", 0.0), "money"),
+        ("Premium Sub - Total", _value_for_key("sub_total"),     "money"),
+        ("Commission ",         _value_for_key("commission"),    "money"),
+        ("VAT @ 15%",           _value_for_key("vat"),           "money"),
+        ("Total Premium",       _value_for_key("total_premium"), "money"),
     ]
 
     for label, fn, kind in rows:
@@ -256,45 +266,66 @@ def _write_ratio_table(ws, row: int, scheme: dict, cats: dict, addons,
     def _cat_val(m, comp, cat_no):
         return _ratio(m.get(comp, 0.0), _den_cat(comp, cat_no))
 
-    def _scheme_total(m):
+    def _scheme_total(m: dict[str, Any]) -> Any:
         if _use_gla:
             return (_scheme_val(m, "sub_total")
                     + _scheme_val(m, "commission")
                     + _scheme_val(m, "vat"))
         return _scheme_val(m, "total_premium")
 
-    def _cat_total(m, cat_no):
+    def _cat_total(m: dict[str, Any], cat_no: int) -> Any:
         if _use_gla:
             return (_cat_val(m, "sub_total", cat_no)
                     + _cat_val(m, "commission", cat_no)
                     + _cat_val(m, "vat", cat_no))
         return _cat_val(m, "total_premium", cat_no)
 
-    rows = [
-        ("Basic Premium", lambda m: _scheme_val(m, "basic_premium"),
-         lambda m, i: _cat_val(m, "basic_premium", i), _kind),
+    def _scheme_value_for(comp: str) -> Callable[[dict[str, Any]], Any]:
+        def value(data: dict[str, Any]) -> Any:
+            return _scheme_val(data, comp)
+
+        return value
+
+    def _category_value_for(
+        comp: str,
+    ) -> Callable[[dict[str, Any], int], Any]:
+        def value(data: dict[str, Any], cat_no: int) -> Any:
+            return _cat_val(data, comp, cat_no)
+
+        return value
+
+    rows: list[
+        tuple[
+            str,
+            Callable[[dict[str, Any]], Any] | None,
+            Callable[[dict[str, Any], int], Any] | None,
+            str,
+        ]
+    ] = [
+        ("Basic Premium", _scheme_value_for("basic_premium"),
+         _category_value_for("basic_premium"), _kind),
         ("Additional Selections", None, None, "header"),
     ]
     for label, engine_col in addons:
         rows.append((
             label,
-            lambda m, c=engine_col: _scheme_val(m, c),
-            lambda m, i, c=engine_col: _cat_val(m, c, i),
+            _scheme_value_for(engine_col),
+            _category_value_for(engine_col),
             _kind,
         ))
     rows += [
         ("Premium Sub-Total",
-         lambda m: _scheme_val(m, "sub_total"),
-         lambda m, i: _cat_val(m, "sub_total", i), _kind),
+         _scheme_value_for("sub_total"),
+         _category_value_for("sub_total"), _kind),
         ("Commission ",
-         lambda m: _scheme_val(m, "commission"),
-         lambda m, i: _cat_val(m, "commission", i), _kind),
+         _scheme_value_for("commission"),
+         _category_value_for("commission"), _kind),
         ("VAT @ 15%",
-         lambda m: _scheme_val(m, "vat"),
-         lambda m, i: _cat_val(m, "vat", i), _kind),
+         _scheme_value_for("vat"),
+         _category_value_for("vat"), _kind),
         ("Total Premium",
-         lambda m: _scheme_total(m),
-         lambda m, i: _cat_total(m, i), _kind),
+         _scheme_total,
+         _cat_total, _kind),
     ]
 
     for label, scheme_fn, cat_fn, kind in rows:
